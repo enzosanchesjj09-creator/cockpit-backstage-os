@@ -34,10 +34,10 @@ function loadMain(options = {}) {
   }
   mkdir(HOME);
   for (const dir of options.directories || []) mkdir(dir);
-  // o servidor, os robôs e o vault saem do ~/.cockpit/pessoal.json (fora do código); o teste semeia um
+  // o servidor, os robôs e o vault saem do ~/.cockpit-sanches/pessoal.json (fora do código); o teste semeia um
   if (options.pessoal !== null) {
-    mkdir(HOME + '/.cockpit');
-    files.set(HOME + '/.cockpit/pessoal.json', Buffer.from(JSON.stringify(options.pessoal || {
+    mkdir(HOME + '/.cockpit-sanches');
+    files.set(HOME + '/.cockpit-sanches/pessoal.json', Buffer.from(JSON.stringify(options.pessoal || {
       vps: { host: 'vps', usuario: 'homero', nome: 'VPS' },
       rotinasPrefixos: ['com.homero.', 'com.homeromotti.', 'com.adsure.'],
       rotinasNaoDisparar: ['wa-ponte', 'executor-mac'],
@@ -110,6 +110,7 @@ function loadMain(options = {}) {
       whenReady: () => ({ then() { /* não roda o callback de boot */ } }),
       on: (name, fn) => appEvents.set(name, fn),
       quit: forbidden('app.quit'),
+      setName() {}, setPath() {},
     },
     ipcMain: { handle(name, fn) { ipc.set(name, fn); } },
     BrowserWindow: forbidden('BrowserWindow'),

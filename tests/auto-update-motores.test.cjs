@@ -11,7 +11,7 @@ function montar(cenario) {
   const ctx = {
     EH_WIN: false, HOME: '/casa', fs: { existsSync: (p) => p === '/casa/.local/bin/claude' }, path: path.posix,
     NPM_DOS_MOTORES: { claude: '@anthropic-ai/claude-code', codex: '@openai/codex' },
-    CLAUDE_BIN: '/casa/.cockpit/bin/claude',
+    CLAUDE_BIN: '/casa/.cockpit-sanches/bin/claude',
     loadConfig: () => cenario.config || {},
     anota: (...a) => log.push(a.join(' ')),
     // R2-031: a chamada de dentro de atualizarMotoresSozinho passou a ser a versão async

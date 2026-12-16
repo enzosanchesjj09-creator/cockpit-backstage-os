@@ -3,7 +3,7 @@
    Ajustes › Segurança, ao lado do iMessage.
 
    Quem manda NÃO é o Cockpit: é uma ponte do Telegram que já roda no Mac (a pasta dela é o
-   ajuste telegramPonte; o padrão é ~/.cockpit/telegram-ponte). Ela tem uma caixa de saída: qualquer programa
+   ajuste telegramPonte; o padrão é ~/.cockpit-sanches/telegram-ponte). Ela tem uma caixa de saída: qualquer programa
    da máquina grava um .txt em avisos/ e, a cada minuto, a ponte entrega o texto no chat de avisos
    dela (cfg.chatAvisos) pelo sendMessage, em ordem de nome, com nova tentativa se a rede cair, e
    apaga o arquivo. O texto passa pelo formatador dela (markdown simples → HTML do Telegram).
@@ -21,8 +21,9 @@
    (aviso-imessage.js: só com a janela fora da frente, 2 min esperando, 1 por pedido, teto/hora). */
 
 const path = require('path');
+const { dadosHome } = require('./identidade');
 
-const pastaPadrao = (home) => path.join(String(home || ''), '.cockpit', 'telegram-ponte');
+const pastaPadrao = (home) => path.join(dadosHome(home), 'telegram-ponte');
 /* a pasta da ponte: o ajuste telegramPonte (caminho absoluto) ou a de sempre */
 function pastaDaPonte(cfg, home) {
   const p = cfg && typeof cfg.telegramPonte === 'string' ? cfg.telegramPonte.trim() : '';

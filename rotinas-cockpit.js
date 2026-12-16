@@ -2,10 +2,10 @@
 /* ================= Leva 12 (ideia 1 + 2): rotinas criadas pelo Cockpit (19/10/2026) =================
    O painel Rotinas só via e mexia no que já existia. Agora ele CRIA: "Nova rotina" pede nome, pasta,
    o que pedir, modelo e gatilho, e daqui sai
-     ~/Library/LaunchAgents/com.cockpit.rotina.<slug>.plist     (o launchd chama na hora certa)
-     ~/.cockpit/rotinas/<Nome da Rotina>/rotina.json                  (o que pedir, pasta, modelo…)
-     ~/.cockpit/rotinas/<Nome da Rotina>/rodar.cjs                    (cópia do rotina-robo.js)
-     ~/.cockpit/rotinas/<Nome da Rotina>/saida.log  e  Resultados/    (o que ele fez)
+     ~/Library/LaunchAgents/com.cockpit-sanches.rotina.<slug>.plist     (o launchd chama na hora certa)
+     ~/.cockpit-sanches/rotinas/<Nome da Rotina>/rotina.json                  (o que pedir, pasta, modelo…)
+     ~/.cockpit-sanches/rotinas/<Nome da Rotina>/rodar.cjs                    (cópia do rotina-robo.js)
+     ~/.cockpit-sanches/rotinas/<Nome da Rotina>/saida.log  e  Resultados/    (o que ele fez)
    O resultado de cada execução cai na Caixa de revisão (rotina-robo.js explica).
    A pasta leva o nome do jeito de sempre ("Resumo da Manhã"); o label leva o slug (sem espaço nem
    acento), porque é ele que vira caminho de domínio no launchctl.
@@ -36,9 +36,10 @@
    nunca carrega nada no launchd de verdade). */
 
 const pathPadrao = require('path');
+const { dadosHome, PASTA_DADOS } = require('./identidade');
 
-const PREFIXO = 'com.cockpit.rotina.';
-const RE_LABEL = /^com\.cockpit\.rotina\.[a-z0-9][a-z0-9-]{0,39}$/;
+const PREFIXO = 'com.cockpit-sanches.rotina.';
+const RE_LABEL = /^com\.cockpit-sanches\.rotina\.[a-z0-9][a-z0-9-]{0,39}$/;
 const MODELOS = [
   { id: 'sonnet', nome: 'Sonnet (padrão)' },
   { id: 'opus', nome: 'Opus' },
@@ -162,7 +163,7 @@ function validarPedido(p0, deps) {
         : vDentro ? 'A pasta vigiada fica dentro da pasta onde o robô trabalha: o que ele gravar ali viraria "arquivo novo" e dispararia a rotina sem parar. Escolha uma pasta de trabalho que não contenha a vigiada.'
           : 'A pasta vigiada fica acima da pasta onde o robô trabalha: o que ele gravar viraria "arquivo novo" e dispararia a rotina sem parar. Escolha uma pasta vigiada fora da pasta de trabalho.' };
     }
-    if (dentro(pathPadrao.join(home, '.cockpit')) || dentro(pathPadrao.join(home, win ? 'AppData' : 'Library'))) {
+    if (dentro(dadosHome(home)) || dentro(pathPadrao.join(home, win ? 'AppData' : 'Library'))) {
       return { erro: 'Essa pasta é do sistema ou do próprio Cockpit (o robô grava lá): escolha outra.' };
     }
     gatilho = { tipo: 'pasta', vigiar: v };
@@ -285,7 +286,7 @@ function acharNodeWindows({ fs, home, path: PATH, env }) {
 }
 
 /* ---------------------------------------------------------------- as rotinas que já existem
-   Lê ~/.cockpit/rotinas/<Nome>/rotina.json de cada pasta. label → { dir, nome, gatilho, ... } */
+   Lê ~/.cockpit-sanches/rotinas/<Nome>/rotina.json de cada pasta. label → { dir, nome, gatilho, ... } */
 function lerRegistro({ fs, pastaRotinas }) {
   const mapa = new Map();
   let nomes = [];
@@ -317,7 +318,7 @@ async function criar(pedido, deps) {
   if (fs.existsSync(dir)) {
     let dono = '';
     try { dono = JSON.parse(fs.readFileSync(pathPadrao.join(dir, 'rotina.json'), 'utf8')).label; } catch {}
-    if (dono !== r.label || fs.existsSync(pathPadrao.join(dir, 'rodar.cjs'))) return { error: 'Já existe a pasta "' + r.pastaNome + '" em ~/.cockpit/rotinas. Escolha outro nome.' };
+    if (dono !== r.label || fs.existsSync(pathPadrao.join(dir, 'rodar.cjs'))) return { error: 'Já existe a pasta "' + r.pastaNome + '" em ~/.cockpit-sanches/rotinas. Escolha outro nome.' };
   }
   const runner = pathPadrao.join(dir, 'rodar.cjs');
   const log = pathPadrao.join(dir, 'saida.log');
@@ -438,10 +439,10 @@ function modeloResumoDaManha({ home, logCockpit, windows }) {
     'Monte o resumo da manhã: o que aconteceu neste Mac desde ontem nesta mesma hora.',
     '',
     'Leia (só leia: não mude, não mova e não apague nada):',
-    '1. A Caixa de revisão: os arquivos .json em ' + h('.cockpit/revisao') + ' (ignore a subpasta "arquivo"). Cada um é algo que um robô produziu ou onde falhou e que ainda espera decisão.',
+    '1. A Caixa de revisão: os arquivos .json em ' + h(PASTA_DADOS + '/revisao') + ' (ignore a subpasta "arquivo"). Cada um é algo que um robô produziu ou onde falhou e que ainda espera decisão.',
     '2. O log do Cockpit: ' + logCockpit + ' (as últimas 400 linhas; ele mostra chats, turnos, rotinas e erros).',
     '3. As conversas do Claude mexidas nas últimas 24 horas: os .jsonl em ' + h('.claude/projects') + ' (find -mtime -1). Leia só o começo e o fim de cada um: o assunto e onde parou.',
-    '4. O que as rotinas fizeram: ' + h('.cockpit/rotinas') + '/*/saida.log (as últimas linhas de cada).',
+    '4. O que as rotinas fizeram: ' + h(PASTA_DADOS + '/rotinas') + '/*/saida.log (as últimas linhas de cada).',
     '',
     'Responda em português simples, curto, em tópicos:',
     '- O que foi feito (um chat ou robô por linha)',
@@ -462,10 +463,10 @@ function modeloResumoDaManhaWindows({ home, logCockpit }) {
     'Monte o resumo da manhã: o que aconteceu neste computador desde ontem nesta mesma hora.',
     '',
     'Leia (só leia: não mude, não mova e não apague nada):',
-    '1. A Caixa de revisão: os arquivos .json em ' + h('.cockpit', 'revisao') + ' (ignore a subpasta "arquivo"). Cada um é algo que um robô produziu ou onde falhou e que ainda espera decisão.',
+    '1. A Caixa de revisão: os arquivos .json em ' + h(PASTA_DADOS, 'revisao') + ' (ignore a subpasta "arquivo"). Cada um é algo que um robô produziu ou onde falhou e que ainda espera decisão.',
     '2. O log do Cockpit: ' + logCockpit + ' (as últimas 400 linhas; ele mostra chats, turnos, rotinas e erros).',
     '3. As conversas do Claude mexidas nas últimas 24 horas: os .jsonl em ' + h('.claude', 'projects') + ' (os modificados nas últimas 24 horas). Leia só o começo e o fim de cada um: o assunto e onde parou.',
-    '4. O que as rotinas fizeram: o saida.log de cada pasta em ' + h('.cockpit', 'rotinas') + ' (as últimas linhas de cada).',
+    '4. O que as rotinas fizeram: o saida.log de cada pasta em ' + h(PASTA_DADOS, 'rotinas') + ' (as últimas linhas de cada).',
     '',
     'Responda em português simples, curto, em tópicos:',
     '- O que foi feito (um chat ou robô por linha)',

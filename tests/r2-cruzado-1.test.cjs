@@ -197,7 +197,7 @@ test('R2-017 plataforma.js: tokenClaude() é assíncrono e não bloqueia o laço
         execFile: (bin, args, opts, cb) => { setTimeout(() => cb(new Error('security: acesso negado'), ''), 15); },
       };
     }
-    return require(name);
+    return require(name === './identidade' ? '../identidade' : name);
   };
   // eslint-disable-next-line no-new-func
   const fn = new Function('require', 'module', 'exports', '__dirname', '__filename', src);

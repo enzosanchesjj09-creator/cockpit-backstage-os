@@ -9290,7 +9290,7 @@ function entrarNaConta(engine, outra, extra) {
 /* ---- IAs de chave: colar, trocar e remover a chave (06/10) ----
    DeepSeek, MiMo e Muse Spark não têm login por navegador: a conta é uma chave de API. Uma janela
    só serve aos três: colar → o Cockpit confere com uma mensagem de 1 token → guarda no Mac
-   (~/.cockpit/provedores.json, só o dono lê) e acende o anel do topo. Com chave: mostra o final
+   (~/.cockpit-sanches/provedores.json, só o dono lê) e acende o anel do topo. Com chave: mostra o final
    dela e o saldo, e troca ou remove. Sem frase explicativa: rótulo e número. */
 const semChaveDoProvedor = (engine) => { const c = contaCache[engine]; return !!c && c.entrou === false; };
 async function abrirChaveProvedor(engine) {
@@ -9347,7 +9347,7 @@ async function abrirChaveProvedor(engine) {
 }
 
 /* ---- IA de LOGIN (Jus IA, 05/11): não tem chave. "Entrar" relê o login do site no Chrome da
-   conta (~/.cockpit/jusia-renovar.py, sem senha nem clique) e confere. Rótulo e número, sem frase. */
+   conta (~/.cockpit-sanches/jusia-renovar.py, sem senha nem clique) e confere. Rótulo e número, sem frase. */
 async function abrirLoginProvedor(engine) {
   const p = PROVEDORES_UI[engine];
   fecharMenus();
@@ -12975,7 +12975,7 @@ function naPintar() {
   $('.na-cx').style.setProperty('--motor', 'var(--' + naEstado.motor + ')');
 }
 
-// atalhos das pastas mais usadas no servidor, para nao precisar digitar (vem do ~/.cockpit/pessoal.json)
+// atalhos das pastas mais usadas no servidor, para nao precisar digitar (vem do ~/.cockpit-sanches/pessoal.json)
 let PASTAS_VPS = [];
 function naPintarAtalhos() {
   const cx = $('#naAtalhos');
@@ -13583,7 +13583,7 @@ const versaoMaisNova = (a, b) => {
   return false;
 };
 /* No Mac o Cockpit NÃO executa o Claude que o `claude update` atualiza: ele roda uma cópia
-   congelada em ~/.cockpit/bin/claude, refeita só no arranque do app (é o que faz o macOS
+   congelada em ~/.cockpit-sanches/bin/claude, refeita só no arranque do app (é o que faz o macOS
    parar de pedir permissão de disco a cada versão nova). Por isso o recado daqui é diferente
    do fork de origem: atualizar sem fechar e abrir o Cockpit não muda nada na tela.
    Aqui fica so o comando cru — ele vai para o botao "copiar comando" da faixa de avisos,
@@ -14129,7 +14129,7 @@ document.addEventListener('keydown', (e) => {
   // Sem "return" no catch: HOME/cfg já nascem com padrão no topo do arquivo e o boot segue.
   try {
     HOME = await window.api.home();
-    // servidor, atalhos e nome saem do ~/.cockpit/pessoal.json de quem instalou; sem ele, "No servidor" some
+    // servidor, atalhos e nome saem do ~/.cockpit-sanches/pessoal.json de quem instalou; sem ele, "No servidor" some
     const pe = (window.api.pessoal ? await window.api.pessoal().catch(() => null) : null) || {};
     PASTAS_VPS = Array.isArray(pe.pastasServidor) ? pe.pastasServidor : [];
     PESSOAL_NOME = pe.nome || '';
@@ -14245,7 +14245,7 @@ document.addEventListener('keydown', (e) => {
     // as abas sumirem sem explicacao e o pior dos mundos: melhor dizer o que houve
     voltou = false;
     console.error('nao consegui restaurar as abas:', e);
-    setTimeout(() => alert('Não consegui trazer suas abas de antes.\n\nMotivo: ' + ((e && e.message) || e) + '\n\nO trabalho não foi apagado: ele está em ~/Library/Application Support/cockpit/config.json'), 300);
+    setTimeout(() => alert('Não consegui trazer suas abas de antes.\n\nMotivo: ' + ((e && e.message) || e) + '\n\nO trabalho não foi apagado: ele está em ~/Library/Application Support/cockpit-sanches/config.json'), 300);
   }
   if (!voltou) telaNovaAba(true);
   /* leva 10.4: o chip do git em TODOS os chats, não só no que está em foco — cada aba pode

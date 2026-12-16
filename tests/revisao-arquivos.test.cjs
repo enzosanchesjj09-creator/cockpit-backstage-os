@@ -1,6 +1,7 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { criar, responderArquivo } = require('../revisao-arquivos');
+require('./ligar-recursos.cjs');
 const { criar: criarWeb } = require('../servidor-web');
 function pasta(t) { const p = fs.mkdtempSync(path.join(os.tmpdir(), 'ck-revisao-')); t.after(() => fs.rmSync(p, { force: true, recursive: true })); return p; }
 test('Revisao preserva original, detecta versao alterada e abre Word antigo pelo conversor', async t => {

@@ -65,8 +65,8 @@ test('R1-008: nas outras falhas (sai 255, sem estourar) a 2a tentativa ganha um 
 // mesmos caminhos e mesmo remendo de fs que tests/f3-main-js.test.cjs usa: o harness nao sabe
 // ler arquivo de pedaco em pedaco (openSync/fstatSync/readSync/closeSync), que e o que
 // varrerTexto (chamada por compactarTexto) precisa pra funcionar de verdade.
-const TEXTO_INDICE = '/cockpit-test/home/.cockpit/indice-texto.ndjson';
-const CARIMBOS_INDICE = '/cockpit-test/home/.cockpit/indice-carimbos.json';
+const TEXTO_INDICE = '/cockpit-test/home/.cockpit-sanches/indice-texto.ndjson';
+const CARIMBOS_INDICE = '/cockpit-test/home/.cockpit-sanches/indice-carimbos.json';
 function prepararLeituraDeArquivoReal(h) {
   h.evaluate(`
     globalThis.setImmediate = (fn) => Promise.resolve().then(fn);

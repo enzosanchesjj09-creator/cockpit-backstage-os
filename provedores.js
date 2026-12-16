@@ -4,9 +4,10 @@
    Spark (Meta). Todas falam o "idioma" da Anthropic, então o motor delas é o próprio Claude Code
    apontado para outro endereço, com a chave de cada uma (ANTHROPIC_BASE_URL + ANTHROPIC_AUTH_TOKEN).
    Mesmas ferramentas, mesmas pastas, mesmo histórico. O Muse Spark entra pelo OpenRouter, o único
-   caminho público que a Meta tem hoje. A chave mora em ~/.cockpit/provedores.json (só o dono lê). */
+   caminho público que a Meta tem hoje. A chave mora em ~/.cockpit-sanches/provedores.json (só o dono lê). */
 const fs = require('fs');
 const path = require('path');
+const { dadosHome } = require('./identidade');
 
 const PROVEDORES = {
   deepseek: {
@@ -64,14 +65,14 @@ const VARIAVEIS_ANTHROPIC = ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHR
   'ANTHROPIC_SMALL_FAST_MODEL', 'CLAUDE_CODE_OAUTH_TOKEN', 'CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX'];
 
 function criarProvedores({ HOME, fetchFn, spawnFn, buildEnv, jusia }) {
-  const arquivo = () => path.join(HOME, '.cockpit', 'provedores.json');
+  const arquivo = () => path.join(dadosHome(HOME), 'provedores.json');
   const f = () => fetchFn || globalThis.fetch;
 
   /* Saldo do plano da Xiaomi (07/10): ela não tem endereço de saldo por chave, mas o painel dela
      tem (`/api/v1/tokenPlan/usage`) e só abre com o login da conta. Guardamos esse login uma vez
-     em ~/.cockpit/xiaomi-sessao.json (cookies, só o dono lê) e lemos por ele. Vencido, o
-     ~/.cockpit/xiaomi-renovar.py refaz o login sozinho pelo perfil guardado. */
-  const sessaoXiaomi = () => path.join(HOME, '.cockpit', 'xiaomi-sessao.json');
+     em ~/.cockpit-sanches/xiaomi-sessao.json (cookies, só o dono lê) e lemos por ele. Vencido, o
+     ~/.cockpit-sanches/xiaomi-renovar.py refaz o login sozinho pelo perfil guardado. */
+  const sessaoXiaomi = () => path.join(dadosHome(HOME), 'xiaomi-sessao.json');
   function cookiesXiaomi() {
     try {
       const j = JSON.parse(fs.readFileSync(sessaoXiaomi(), 'utf8'));
@@ -81,7 +82,7 @@ function criarProvedores({ HOME, fetchFn, spawnFn, buildEnv, jusia }) {
     } catch { return ''; }
   }
   function renovarSessaoXiaomi() {
-    const script = path.join(HOME, '.cockpit', 'xiaomi-renovar.py');
+    const script = path.join(dadosHome(HOME), 'xiaomi-renovar.py');
     if (!fs.existsSync(script)) return false;
     try {
       const filho = (spawnFn || require('child_process').spawn)('python3', [script], { stdio: 'ignore', detached: true });

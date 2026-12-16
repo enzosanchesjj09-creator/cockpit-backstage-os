@@ -3,7 +3,7 @@
    na barra da esquerda e o número no selo do ícone (este Cockpit não tem o painel Rotinas da
    referência). Sem nada para revisar, a coluna diz isso e o selo some.
    Mostra o que os robôs deste Mac produziram ou onde falharam: o .json que um robô gravou em
-   ~/.cockpit/revisao/, a rotina do painel Rotinas que falhou e o vídeo do robô do canal
+   ~/.cockpit-sanches/revisao/, a rotina do painel Rotinas que falhou e o vídeo do robô do canal
    esperando aprovação (o main monta tudo: revisao.js). Cada item: de onde veio, quando, resumo,
    miniaturas dos arquivos, os botões do robô, "Concluído" e "Descartar" (os dois arquivam).
 
@@ -444,7 +444,7 @@
       let x = null;
       try { x = await api().revisaoAbrirPasta(); } catch (e) { x = { error: String((e && e.message) || e) }; }
       if (x && x.error) aviso('pasta', 'Não consegui abrir a pasta: ' + x.error, 'erro');
-    }, cache.pasta || '~/.cockpit/revisao'));
+    }, cache.pasta || '~/.cockpit-sanches/revisao'));
     return r;
   }
 

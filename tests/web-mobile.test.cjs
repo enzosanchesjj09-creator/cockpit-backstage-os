@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const { once } = require('node:events');
 const WebSocket = require('ws');
+require('./ligar-recursos.cjs');
 const { criar } = require('../servidor-web');
 
 async function servidor(t, extras = {}) {

@@ -11,9 +11,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadMain } = require('./main-harness.cjs');
 
-const CARIMBOS = '/cockpit-test/home/.cockpit/indice-carimbos.json';
-const TEXTO = '/cockpit-test/home/.cockpit/indice-texto.ndjson';
-const VELHO = '/cockpit-test/home/.cockpit/indice-busca.json';
+const CARIMBOS = '/cockpit-test/home/.cockpit-sanches/indice-carimbos.json';
+const TEXTO = '/cockpit-test/home/.cockpit-sanches/indice-texto.ndjson';
+const VELHO = '/cockpit-test/home/.cockpit-sanches/indice-busca.json';
 
 /* O harness troca o sistema de arquivos por um de mentira, que nao sabe ler pedaco de arquivo
    nem tem setImmediate. Estas duas pecas sao so isso: o basico para o codigo de verdade rodar. */

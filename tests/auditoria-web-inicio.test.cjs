@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const vm = require('node:vm');
+require('./ligar-recursos.cjs');
 const { criar } = require('../servidor-web');
 const { loadMain } = require('./main-harness.cjs');
 const opts = { pastaRenderer: path.join(__dirname, '../renderer'), handlers: {}, ouvintes: new Set(), porta: 0, senha: 'teste', somenteTailscale: true, endereco: 'https://teste' };
@@ -22,7 +23,7 @@ test('servidor real fecha antes de listening e encerra a promessa de abertura', 
 });
 
 test('main liga-desliga-liga durante listen real recupera uma única instância', async t => {
-  const h = loadMain(), servidores = [];
+  const h = loadMain(), servidores = []; h.evaluate('RECURSOS.modoWeb = true');
   t.after(() => servidores.forEach(s => s.fechar()));
   h.evaluate('globalThis').__criarReal = opcoes => {
     const s = criar({ ...opcoes, porta: 0 }); servidores.push(s); return s;
@@ -52,7 +53,7 @@ test('abertura sem listening nem erro vence o prazo sem deixar promessa pendente
     clearTimeout(timer) { timers.delete(timer); },
     require(name) {
       if (name === 'http') return { ...http, createServer(...args) { const s = http.createServer(...args); s.listen = () => s; return s; } };
-      return require(name);
+      return require(name === './identidade' ? '../identidade' : name);
     },
     module: mod, exports: mod.exports,
   });
@@ -69,7 +70,7 @@ test('abertura sem listening nem erro vence o prazo sem deixar promessa pendente
 });
 
 test('falha real de abertura não vira repetição automática e novo clique pode tentar', async () => {
-  const h = loadMain();
+  const h = loadMain(); h.evaluate('RECURSOS.modoWeb = true');
   h.evaluate(`globalThis.tentativas=0;const req=require;require=n=>n==='./servidor-web.js'?{criar:()=>{tentativas++;return {fechar(){},pronto:Promise.reject(new Error('falhou'))};}}:req(n);enderecoTailscale=async()=> 'https://teste';manterAcordado=()=>{};`);
   const primeiro = await limitado(h.call('web:ligar', true));
   assert.equal(primeiro.error, 'falhou'); assert.equal(h.evaluate('tentativas'), 1);

@@ -37,7 +37,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
     const tela = await pagina.evaluate(() => ({ titulo: document.title, texto: document.body.innerText.slice(0, 300) }));
     console.log('tela:', JSON.stringify(tela));
     await pagina.screenshot({ path: path.join(saida, 'cockpit-' + process.platform + '.png') });
-    if (tela.titulo !== 'Cockpit') throw new Error('título inesperado: ' + tela.titulo);
+    if (tela.titulo !== 'Cockpit Sanches') throw new Error('título inesperado: ' + tela.titulo);
     if (!/Nova aba|Claude|Codex/.test(tela.texto)) throw new Error('a tela abriu vazia');
     if (process.platform === 'win32' && !tela.texto.includes('Neste computador')) throw new Error('no Windows o botão ainda diz Mac');
 

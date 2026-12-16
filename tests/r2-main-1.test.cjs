@@ -28,7 +28,7 @@ test('R2-031: atualizarMotoresSozinho AGUARDA a copia async do Claude antes de c
   const ctx = {
     EH_WIN: false, HOME: '/casa', fs: { existsSync: (p) => p === '/casa/.local/bin/claude' }, path,
     NPM_DOS_MOTORES: { claude: '@anthropic-ai/claude-code', codex: '@openai/codex' },
-    CLAUDE_BIN: '/casa/.cockpit/bin/claude',
+    CLAUDE_BIN: '/casa/.cockpit-sanches/bin/claude',
     loadConfig: () => ({}),
     anota: () => {},
     // simula a copia REAL: so termina num tick futuro (setImmediate), como fs.promises.copyFile faria

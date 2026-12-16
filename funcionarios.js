@@ -2,9 +2,9 @@
 /* ======================= leva 19: monitor enxuto dos funcionários (06/11/2026) =======================
    Os funcionários (agentes construídos para o cliente, no PC ou na VPS dele) contam ao Cockpit o que fizeram pelo
    contrato `<marca>-funcionario/1` (o arquivo FORMATO do contrato; NÃO muda daqui):
-     - a ficha:      ~/.cockpit/funcionarios/<Nome>.json   (o NOME DO ARQUIVO é a identidade)
+     - a ficha:      ~/.cockpit-sanches/funcionarios/<Nome>.json   (o NOME DO ARQUIVO é a identidade)
      - as entregas:  o arquivo do campo `entregas` da ficha (JSONL, só acrescenta; cada rodada termina numa linha `rodada`)
-     - as respostas: ~/.cockpit/funcionarios/<Nome>.respostas.jsonl  (o ÚNICO arquivo que o Cockpit escreve, só acrescenta)
+     - as respostas: ~/.cockpit-sanches/funcionarios/<Nome>.respostas.jsonl  (o ÚNICO arquivo que o Cockpit escreve, só acrescenta)
 
    O dono recusou a tela grande por funcionário ("tenho 35 automações, não quero ver o que cada um vai fazer"). O
    painel Rotinas mostra só a EXCEÇÃO: o que precisa dele (precisa_de_voce sem resolvido) e quem parou, mais uma linha
@@ -27,6 +27,7 @@
 const fsPadrao = require('fs');
 const pathPadrao = require('path');
 const { URL } = require('url');
+const { dadosHome } = require('./identidade');
 const { ehCaminhoDeRede, nomeDe, decidirAbertura, ehOfficeAntigoOuMacro } = require('./abrir-seguro');
 
 // o campo `formato` da ficha: "<marca>-funcionario/1" (a marca não vai no código do instalador)
@@ -188,7 +189,7 @@ function criar(opts) {
   const o = opts || {};
   const fs = o.fs || fsPadrao, path = o.path || pathPadrao;
   const agoraDe = typeof o.agora === 'function' ? o.agora : () => Date.now();
-  const pasta = () => path.join(o.home, '.cockpit', 'funcionarios');
+  const pasta = () => path.join(dadosHome(o.home), 'funcionarios');
   const arqFicha = (nome) => path.join(pasta(), nome + '.json');
   const arqRespostas = (nome) => path.join(pasta(), nome + '.respostas.jsonl');
 

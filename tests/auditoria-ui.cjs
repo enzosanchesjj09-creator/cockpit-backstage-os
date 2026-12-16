@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const http = require('node:http');
+require('./ligar-recursos.cjs');
 const { criar } = require('../servidor-web');
 const root = path.resolve(__dirname, '..');
 const output = process.env.COCKPIT_QA_OUT || fs.mkdtempSync(path.join(os.tmpdir(), 'cockpit-ui-'));

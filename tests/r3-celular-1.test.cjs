@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
+require('./ligar-recursos.cjs');
 const { criar } = require('../servidor-web');
 
 const mobileSrc = fs.readFileSync(path.join(__dirname, '../renderer/mobile.js'), 'utf8');

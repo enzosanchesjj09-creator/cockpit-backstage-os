@@ -115,6 +115,8 @@ test('R1-055: rotina da lista negra (wa-ponte) nunca chama launchctl kickstart',
 test('R1-055: rotina que reabre o próprio Cockpit (com.adsure.cockpit) é recusada', async () => {
   const h = loadMain();
   const r = await h.call('rotinas:disparar', { nome: 'com.adsure.cockpit-push' });
+  const nosso = await h.call('rotinas:disparar', { nome: 'application.com.sanchesbastidores.cockpit.123' });
+  assert.ok(nosso.error, 'o id deste app também é recusado');
   assert.ok(r.error);
   assert.equal(launchctlChamado(h), false);
 });
@@ -184,7 +186,8 @@ test('R1-054: todo require local de main.js e dos módulos está coberto por bui
     vistos.add(nomeArquivo);
     const abs = path.join(raiz, nomeArquivo);
     if (!fs.existsSync(abs)) return; // módulo citado no contexto mas que não existe mais neste ramo
-    if (!coberto(nomeArquivo)) faltando.push(nomeArquivo);
+    // desligados em identidade.js: ficam no repositório, mas não vão no app (o main só os carrega com a chave ligada)
+    if (!coberto(nomeArquivo) && !['servidor-web.js', 'jusia.js'].includes(nomeArquivo)) faltando.push(nomeArquivo);
     const src = fs.readFileSync(abs, 'utf8');
     for (const m of src.matchAll(/require\(\s*['"]\.\/([^'"]+)['"]\s*\)/g)) {
       let alvo = m[1];

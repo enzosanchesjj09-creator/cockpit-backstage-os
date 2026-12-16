@@ -19,13 +19,13 @@ jobs:
         include:
           - os: macos-latest
             comando: npm run build
-            app: dist/mac-arm64/Cockpit.app/Contents/MacOS/Cockpit
+            app: dist/mac-arm64/Cockpit Sanches.app/Contents/MacOS/Cockpit Sanches
             arquivos: |
               dist/*.dmg
               dist/*.zip
           - os: windows-latest
             comando: npm run build:win
-            app: dist/win-unpacked/Cockpit.exe
+            app: dist/win-unpacked/Cockpit Sanches.exe
             arquivos: dist/*.exe
     runs-on: ${{ matrix.os }}
     steps:
@@ -49,10 +49,10 @@ jobs:
         run: |
           $inst = Get-ChildItem dist\*-Windows.exe | Select-Object -First 1
           Start-Process $inst.FullName -ArgumentList '/S' -Wait
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Cockpit.exe | Select-Object -First 1
-          if (-not $exe) { throw 'o instalador nao deixou o Cockpit.exe instalado' }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Cockpit Sanches.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'o instalador nao deixou o Cockpit Sanches.exe instalado' }
           Write-Host "instalado em $($exe.FullName)"
-          $atalho = Test-Path "$env:USERPROFILE\Desktop\Cockpit.lnk"
+          $atalho = Test-Path "$env:USERPROFILE\Desktop\Cockpit Sanches.lnk"
           Write-Host "atalho na area de trabalho: $atalho"
           node tests/fumaca-app.cjs $exe.FullName dist
       - uses: actions/upload-artifact@v4
@@ -70,6 +70,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Cockpit $GITHUB_REF_NAME" --notes "Instaladores do Mac (Apple Silicon) e do Windows (64 bits). Como instalar: ver o README."
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Cockpit Sanches $GITHUB_REF_NAME" --notes "Instaladores do Mac (Apple Silicon) e do Windows (64 bits). Como instalar: ver o README."
           shopt -s nullglob
           gh release upload "$GITHUB_REF_NAME" dist/*.dmg dist/*.zip dist/*.exe --clobber

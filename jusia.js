@@ -6,14 +6,15 @@
    POST https://ia.jusbrasil.com.br/web/wingman/api/jusia/stream e recebe a resposta aos pedaços.
    Esta ponte é um servidorzinho local (127.0.0.1) que finge ser a Anthropic: o motor é o Claude
    Code de sempre (mesma tela, mesmo histórico), só que cada pergunta vai para a Jus IA.
-   - O login: cookies do site guardados em ~/.cockpit/jusia-sessao.json (só o dono lê).
-     Vencido, o ~/.cockpit/jusia-renovar.py relê do Chrome da conta e tenta de novo, sozinho.
+   - O login: cookies do site guardados em ~/.cockpit-sanches/jusia-sessao.json (só o dono lê).
+     Vencido, o ~/.cockpit-sanches/jusia-renovar.py relê do Chrome da conta e tenta de novo, sozinho.
    - A memória: cada conversa do Cockpit vira UMA conversa da Jus IA (ela guarda o histórico do
-     lado dela). O mapa fica em ~/.cockpit/jusia-conversas.json.
+     lado dela). O mapa fica em ~/.cockpit-sanches/jusia-conversas.json.
    - A Jus IA não usa as ferramentas do Mac (ler arquivo, terminal): ela só conversa. */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { dadosHome, RECURSOS } = require('./identidade');
 
 const PORTA = 20131;
 const SITE = 'https://ia.jusbrasil.com.br';
@@ -94,9 +95,9 @@ function textoDe(conteudo) {
 
 function criarJusia({ HOME, fetchFn, spawnFn, buildEnv }) {
   const f = () => fetchFn || globalThis.fetch;
-  const arqSessao = () => path.join(HOME, '.cockpit', 'jusia-sessao.json');
-  const arqConversas = () => path.join(HOME, '.cockpit', 'jusia-conversas.json');
-  const scriptRenovar = () => path.join(HOME, '.cockpit', 'jusia-renovar.py');
+  const arqSessao = () => path.join(dadosHome(HOME), 'jusia-sessao.json');
+  const arqConversas = () => path.join(dadosHome(HOME), 'jusia-conversas.json');
+  const scriptRenovar = () => path.join(dadosHome(HOME), 'jusia-renovar.py');
 
   const lerJson = (arq, padrao) => { try { const j = JSON.parse(fs.readFileSync(arq, 'utf8')); return j && typeof j === 'object' ? j : padrao; } catch { return padrao; } };
   function gravar(arq, obj) {
@@ -141,7 +142,7 @@ function criarJusia({ HOME, fetchFn, spawnFn, buildEnv }) {
     if (renovando) return renovando;
     renovando = new Promise((resolve) => {
       const script = scriptRenovar();
-      if (!fs.existsSync(script)) return resolve({ ok: false, erro: 'Falta o ~/.cockpit/jusia-renovar.py.' });
+      if (!fs.existsSync(script)) return resolve({ ok: false, erro: 'Falta o ~/.cockpit-sanches/jusia-renovar.py.' });
       let saida = '', feito = false;
       // o python do sistema já tem o playwright (o caminho do Chrome escondido precisa dele)
       const py = fs.existsSync('/usr/bin/python3') ? '/usr/bin/python3' : 'python3';
@@ -367,6 +368,7 @@ function criarJusia({ HOME, fetchFn, spawnFn, buildEnv }) {
   }
   // liga a ponte se ainda não estiver de pé (outra cópia do Cockpit pode já ter ligado: serve igual)
   async function garantir() {
+    if (!RECURSOS.jusIa) return false;   // desligada no Cockpit Sanches: nunca abre porta
     if (servidor) return true;
     if (subindo) return subindo;
     subindo = (async () => {

@@ -124,7 +124,7 @@ test('R3-009: ptyMac.matar() (terminal embutido) so resolve quando o processo fe
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../plataforma.js'), 'utf8'), {
     module: modulo, process: { platform: 'darwin', env: {} }, setTimeout, clearTimeout, Buffer,
     require: nome => nome === 'child_process' ? { spawn: () => proc } : nome === 'fs'
-      ? { statSync: () => ({ isFile: () => true }), accessSync() {}, constants: fs.constants } : require(nome),
+      ? { statSync: () => ({ isFile: () => true }), accessSync() {}, constants: fs.constants } : require(nome === './identidade' ? '../identidade' : nome),
   });
   const pty = modulo.exports.abrirPty({ linha: 'teste', cols: 80, rows: 24, cwd: '/teste', env: {}, ptyBridge: '/teste.py' });
   const resultado = pty.matar();

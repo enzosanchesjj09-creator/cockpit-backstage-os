@@ -4,7 +4,7 @@
    robô do canal subiu um vídeo ou se uma rotina quebrou de madrugada, o usuário tinha de perguntar
    ou abrir log. Agora três fontes viram itens na mesma lista:
 
-   1. A PASTA ABERTA ~/.cockpit/revisao/ — qualquer robô grava ali um <nome>.json:
+   1. A PASTA ABERTA ~/.cockpit-sanches/revisao/ — qualquer robô grava ali um <nome>.json:
         { id, origem, titulo, resumo, quando, arquivos?: [caminhos], link?,
           acoes?: [{ rotulo, comando: [argv...], pasta?, perigosa?, pedeTexto?, confirmacao? }] }
       (o README do Cockpit tem o exemplo em shell e em Python). Gravar como .tmp e renomear.

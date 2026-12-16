@@ -1,12 +1,12 @@
 'use strict';
-/* Link cockpit:// e pasta solta no ícone do Dock (leva 9, 4c). Só leitura e validação: quem
+/* Link cockpit-sanches:// e pasta solta no ícone do Dock (leva 9, 4c). Só leitura e validação: quem
    abre a janela e o chat é o main (e a tela). Nada aqui roda comando nem manda mensagem.
 
    Os dois links:
-     cockpit://nova?pasta=<caminho>&texto=<texto>&motor=<claude|codex|gemini|grok>
+     cockpit-sanches://nova?pasta=<caminho>&texto=<texto>&motor=<claude|codex|gemini|grok>
        abre (ou traz) o Cockpit, abre um chat naquela pasta (na aba que já é dela, ou numa aba
        nova) e ESCREVE o texto no campo. Nunca envia: ele confere e aperta Enter.
-     cockpit://abrir?pasta=<caminho>
+     cockpit-sanches://abrir?pasta=<caminho>
        só traz a aba daquela pasta (ou abre uma, com um chat vazio).
 
    Quem chama o link pode ser qualquer programa do Mac (Atalhos, Raycast, uma página da web que
@@ -36,7 +36,7 @@ const ehWindows = (ctx) => (ctx && typeof ctx.windows === 'boolean' ? ctx.window
 
 /* Caminho de rede no Windows (22/10/2026, auditoria do porte, achado 2): \\servidor\pasta,
    //servidor/pasta e os de dispositivo \\?\… e \\.\… (e o \??\… do NT). Antes o link aceitava
-   \\servidor\…: uma página com <a href="cockpit://nova?pasta=%5C%5Cservidor%5Cx"> fazia o main
+   \\servidor\…: uma página com <a href="cockpit-sanches://nova?pasta=%5C%5Cservidor%5Cx"> fazia o main
    olhar a pasta com fs.statSync. Só olhar já abre SMB para o servidor de quem fez a página (o
    Windows manda junto o hash NTLM do login) e, por ser síncrono, congela o app até a rede
    desistir. Agora link, pasta solta, argv, Terminal do + e OCR só aceitam LETRA DE DISCO
@@ -79,10 +79,10 @@ function lerLinkCockpit(url, ctx) {
   if (s.length > TETO_LINK) return { ok: false, erro: 'O link do Cockpit é grande demais.' };
   let u;
   try { u = new URL(s); } catch { return { ok: false, erro: 'Esse link do Cockpit não está bem escrito.' }; }
-  if (u.protocol !== 'cockpit:') return { ok: false, erro: 'Esse link não é do Cockpit.' };
-  // cockpit://nova?… (host) e cockpit:nova?… ou cockpit:///nova (caminho) dão no mesmo
+  if (u.protocol !== 'cockpit-sanches:') return { ok: false, erro: 'Esse link não é do Cockpit.' };
+  // cockpit-sanches://nova?… (host) e cockpit-sanches:nova?… ou cockpit-sanches:///nova (caminho) dão no mesmo
   const acao = (u.hostname || u.pathname.replace(/^\/+|\/+$/g, '')).toLowerCase();
-  if (!ACOES.includes(acao)) return { ok: false, erro: 'O Cockpit não conhece o link “' + String(acao).slice(0, 30) + '”. Use cockpit://nova ou cockpit://abrir.' };
+  if (!ACOES.includes(acao)) return { ok: false, erro: 'O Cockpit não conhece o link “' + String(acao).slice(0, 30) + '”. Use cockpit-sanches://nova ou cockpit-sanches://abrir.' };
   const pastaCrua = primeiro(u.searchParams, 'pasta');
   if (pastaCrua == null || !String(pastaCrua).trim()) return { ok: false, erro: 'O link do Cockpit precisa da pasta (pasta=…).' };
   const win = ehWindows(c);

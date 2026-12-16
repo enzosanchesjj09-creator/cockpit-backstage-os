@@ -1,7 +1,7 @@
 'use strict';
 
 /* ================= 30/11/2026: ouvir a resposta com a voz clonada do ElevenLabs =================
-   Liga só com ~/.cockpit/pessoal.json → "vozEleven": { "voz": "<voice_id>", "modelo"?, "chave"? }
+   Liga só com ~/.cockpit-sanches/pessoal.json → "vozEleven": { "voz": "<voice_id>", "modelo"?, "chave"? }
    e a chave de API no arquivo (padrão ~/.elevenlabs_api_key). Sem isso, tudo segue na voz do Mac.
 
    - Um "pedido" por texto: o áudio vem do ElevenLabs em pedaços (stream) e já vai tocando. Os pedaços

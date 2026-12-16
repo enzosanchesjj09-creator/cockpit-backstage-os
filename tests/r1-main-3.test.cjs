@@ -18,7 +18,7 @@ const { loadMain } = require('./main-harness.cjs');
 
 test('R1-011: duas ditacoes ao mesmo tempo (2 paineis, ou Mac + celular) usam arquivo .webm DIFERENTE cada uma', async () => {
   const h = loadMain();
-  h.put(path.posix.join(h.HOME, '.cockpit', 'modelos', 'ggml-small.bin'), 'modelo-fake');
+  h.put(path.posix.join(h.HOME, '.cockpit-sanches', 'modelos', 'ggml-small.bin'), 'modelo-fake');
   h.evaluate(`
     // o harness nao simula os.tmpdir(); so este handler usa
     os.tmpdir = () => '/cockpit-test/tmp';
@@ -156,7 +156,7 @@ test('R1-046: tipo comum (.png) continua abrindo direto, sem pergunta nova na te
 // ---------- R1-013/R1-047: enderecoTailscale nao pode travar o processo principal ----------
 
 test('R1-013/R1-047: enderecoTailscale() virou assincrona (Promise) — nao trava mais o boot nem o "ligar celular"', async () => {
-  const h = loadMain();
+  const h = loadMain(); h.evaluate('RECURSOS.modoWeb = true');
   h.evaluate(`
     globalThis.__rodarChamado = null;
     rodar = async (bin, args) => {
@@ -178,7 +178,7 @@ test('R1-013/R1-047: enderecoTailscale() virou assincrona (Promise) — nao trav
 });
 
 test('R1-013/R1-047: se o tailscale nao estiver servindo a porta 7788, devolve o aviso sem travar nem quebrar', async () => {
-  const h = loadMain();
+  const h = loadMain(); h.evaluate('RECURSOS.modoWeb = true');
   h.evaluate(`rodar = async () => ({ err: null, out: JSON.stringify({ Web: {} }), errout: '' });`);
   const endereco = await h.evaluate('enderecoTailscale()');
   assert.match(endereco, /Sem endereço/i);

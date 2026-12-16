@@ -7,6 +7,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const http = require('http');
+require('./ligar-recursos.cjs');
 const { criarJusia, criarLimpador, textoDe, citacaoEmLink } = require('../jusia.js');
 
 const TAG = '<mention-inline kind="law" id="1" ><span data-inline-ref="https://x.com/1" data-source="{&quot;title&quot;:&quot;Art. 42 da Lei&quot;,&quot;url&quot;:&quot;https://x.com/1&quot;}">&nbsp;</span></mention-inline>';
@@ -45,8 +46,8 @@ function sse(eventos) {
 }
 function montar(respostas) {
   const HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'jusia-'));
-  fs.mkdirSync(path.join(HOME, '.cockpit'));
-  fs.writeFileSync(path.join(HOME, '.cockpit', 'jusia-sessao.json'), JSON.stringify({ conta: 'teste@exemplo.com', nome: 'Fulano', ua: 'UA', cookies: [{ name: 'user', value: 'abc', domain: '.jusbrasil.com.br' }] }));
+  fs.mkdirSync(path.join(HOME, '.cockpit-sanches'));
+  fs.writeFileSync(path.join(HOME, '.cockpit-sanches', 'jusia-sessao.json'), JSON.stringify({ conta: 'teste@exemplo.com', nome: 'Fulano', ua: 'UA', cookies: [{ name: 'user', value: 'abc', domain: '.jusbrasil.com.br' }] }));
   const pedidos = [];
   const fetchFn = async (url, op = {}) => {
     if (String(url).includes('127.0.0.1')) return globalThis.fetch(url, op);
@@ -61,7 +62,7 @@ function montar(respostas) {
     setTimeout(() => ee.emit('close', 0), 5);
     return ee;
   };
-  fs.writeFileSync(path.join(HOME, '.cockpit', 'jusia-renovar.py'), '# falso');
+  fs.writeFileSync(path.join(HOME, '.cockpit-sanches', 'jusia-renovar.py'), '# falso');
   const j = criarJusia({ HOME, fetchFn, spawnFn });
   return { j, HOME, pedidos, renovou: () => renovou };
 }
@@ -140,6 +141,6 @@ test('ler(): sem sessão = não entrou; com sessão mostra a conta', () => {
   assert.strictEqual(j.ler().entrou, true);
   assert.strictEqual(j.ler().email, 'teste@exemplo.com');
   j.sair();
-  assert.strictEqual(fs.existsSync(path.join(HOME, '.cockpit', 'jusia-sessao.json')), false);
+  assert.strictEqual(fs.existsSync(path.join(HOME, '.cockpit-sanches', 'jusia-sessao.json')), false);
   assert.strictEqual(j.ler().entrou, false);
 });

@@ -11,6 +11,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { once } = require('node:events');
 const WebSocket = require('ws');
+require('./ligar-recursos.cjs');
 const { criar } = require('../servidor-web');
 
 function temporaria(t) {

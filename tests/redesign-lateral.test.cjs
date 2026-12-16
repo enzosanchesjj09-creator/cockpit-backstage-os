@@ -85,14 +85,15 @@ test('Ajustes em cartões sem perder nenhum controle que o app.js liga', () => {
   const grupos = (html) => [...html.matchAll(/<div class="aj-gtit">([^<]+)<\/div>/g)].map((m) => m[1]);
   const mac = ler('renderer/index.html'), web = ler('renderer/index-web.html');
   // 22/11 (index.html: "um cartão por assunto (era Geral com 11 linhas e Entrada com 10)"); Contas segue no topo (26/09)
-  assert.deepEqual(grupos(mac), ['Contas', 'Aparência', 'Respostas', 'Estudar', 'Pastas', 'Celular e voz', 'Segurança e avisos', 'Avançado'], 'Contas no topo: vincular conta num botão só (26/09)');
+  assert.deepEqual(grupos(mac), ['Contas', 'Aparência', 'Respostas', 'Estudar', 'Pastas', 'Voz', 'Segurança e avisos', 'Avançado'], 'Contas no topo: vincular conta num botão só (26/09)');
   assert.deepEqual(grupos(web), ['Neste aparelho', 'Geral', 'Avançado'], 'login salvo e Sair ficam no topo dos ajustes do celular');
   assert.match(web, /<form action="\/sair" method="post" id="formSairCelular">/);
   const ids = (html) => ['fotoPrev', 'btnFoto', 'btnFotoTirar', 'btnDefCwd', 'defCwd', 'inboxBloco', 'inboxPasta',
     'btnInboxAbrir', 'chkRobos', 'verLine'].filter((id) => !html.includes('id="' + id + '"'));
   assert.deepEqual(ids(mac), [], 'Mac: sumiu controle');
   assert.deepEqual(ids(web), [], 'celular: sumiu controle');
-  for (const id of ['chkWeb', 'webInfo', 'chkAtalhosGlobais', 'atalhosAviso']) assert.ok(mac.includes('id="' + id + '"'), id);
+  for (const id of ['chkWeb', 'webInfo']) assert.ok(!mac.includes('id="' + id + '"'), id + ': o acesso pelo celular saiu do Cockpit Sanches');
+  for (const id of ['chkAtalhosGlobais', 'atalhosAviso']) assert.ok(mac.includes('id="' + id + '"'), id);
   // 26/09 (pedido dele): no Mac a Aparência são as miniaturas dos Ajustes do Mac + o Liquid Glass
   for (const t of ['auto', 'clara', 'escura']) assert.match(mac, new RegExp('<button class="mini-op" type="button" role="radio" data-aparencia="' + t + '">'));
   assert.match(mac, />Automático<\/span>[\s\S]*>Tom claro<\/span>[\s\S]*>Tom escuro<\/span>/);

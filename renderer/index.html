@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https: http:; img-src 'self' data: blob: https: http:; font-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' ws: wss: file:; media-src 'self' cockpit-midia:;">
-<title>Cockpit</title>
+<title>Cockpit Sanches</title>
 <!-- põe o data-theme certo no <html> antes do primeiro quadro pintado (ver aparencia.js) -->
 <script src="aparencia.js"></script>
 <link rel="stylesheet" href="vendor/xterm.css">
@@ -238,13 +238,8 @@
           </div>
         </div>
         <div class="aj-grupo">
-          <div class="aj-gtit">Celular e voz</div>
+          <div class="aj-gtit">Voz</div>
           <div class="aj-cartao">
-            <section class="aj">
-              <div class="aj-tit">Celular<button class="info" type="button" aria-label="Como funciona" data-dica="No iPhone, ligue o Tailscale e abra o endereço abaixo no Safari. Depois toque em Compartilhar › Adicionar à Tela de Início. As conversas são as mesmas do Mac, então deixe o Mac ligado."></button></div>
-              <label class="chave"><input type="checkbox" id="chkWeb"><span>Liberar acesso</span></label>
-              <div id="webInfo" class="web-info hidden"></div>
-            </section>
             <section class="aj">
               <div class="aj-tit">Voz<button class="info" type="button" aria-label="Como funciona" data-dica="Ligado, aperte ⌃⌥Espaço em qualquer programa: o Cockpit vem para a frente e o microfone liga. Enquanto fala, diga “manda” para enviar, “cancela” para parar, “apaga isso” ou “próximo painel”."></button></div>
               <label class="chave"><input type="checkbox" id="chkAtalhosGlobais"><span>Atalho de voz</span></label>
@@ -264,7 +259,7 @@
               <div class="aj-seg-linha"><span class="aj-seg-caminho" id="travaListaCaminho"></span><button class="aj-seg-bt" type="button" id="btnTravaLista">Abrir a lista</button></div>
             </section>
             <section class="aj">
-              <div class="aj-tit">Aviso no iMessage<button class="info" type="button" aria-label="Como funciona" data-dica="Com você longe do Mac, um chat esperando seu OK há 2 minutos manda um iMessage para você, com o link que abre o pedido no celular. No máximo 6 por hora."></button></div>
+              <div class="aj-tit">Aviso no iMessage<button class="info" type="button" aria-label="Como funciona" data-dica="Com você longe do Mac, um chat esperando seu OK há 2 minutos manda um iMessage para você. No máximo 6 por hora."></button></div>
               <label class="chave"><input type="checkbox" id="chkAvisoIMessage"><span>Aviso no iMessage</span></label>
             </section>
             <section class="aj aj-filho aj-seg-linha hidden" id="ajIMessageLinha">

@@ -13,6 +13,7 @@ const handlers=Object.fromEntries(mapping.map(([,nome])=>[nome,(_e,arg)=>{
  return {ok:true};
 }]));
 Object.assign(handlers,{'arquivo:revisar':(_e,f)=>docs.abrir(f),'arquivo:revisaoConferir':(_e,o)=>docs.conferir(o),'arquivo:revisaoConteudo':(_e,o)=>docs.conteudo(o)});
+require('./ligar-recursos.cjs');
 const web=require('../servidor-web').criar({pastaRenderer:path.join(root,'renderer'),handlers,ouvintes,porta:0,senha:'qa',somenteTailscale:true});
 const results=[];let browser,recusar=false;
 async function selecionar(page,tipo){

@@ -1,15 +1,18 @@
-# Cockpit
+# Cockpit Sanches
+
+Versão da Sanches Bastidores, derivada do **Cockpit** de Homero Motti (licença MIT, ver `LICENSE`).
+Tem nome, id e pasta de dados próprios (`~/.cockpit-sanches` e `Application Support/cockpit-sanches`):
+convive com o Cockpit original no mesmo Mac sem dividir nada.
 
 Codex e Claude lado a lado, numa tela só. Roda no Mac e no Windows.
 
-App de mesa (Electron) que abre vários painéis de terminal com agentes de IA rodando ao mesmo tempo. Dá pra falar com cada um, ver o gasto de tokens de cada conversa e continuar do celular pelo navegador.
+App de mesa (Electron) que abre vários painéis de terminal com agentes de IA rodando ao mesmo tempo. Dá pra falar com cada um e ver o gasto de tokens de cada conversa.
 
 ## O que tem dentro
 
 - **Painéis lado a lado** — Claude Code e Codex abertos juntos, cada um no seu terminal
 - **Histórico de conversa** — as sessões ficam salvas e dá pra voltar nelas
 - **Medidor de tokens** — mostra quanto da janela de contexto já foi usada
-- **Acesso pelo celular** — liga um servidor local protegido por senha e você continua do iPhone, na mesma rede ou via Tailscale
 
 ## Instalar
 
@@ -24,10 +27,10 @@ Depois entre na sua conta pelo próprio Cockpit: **Ajustes › Contas › Vincul
 
 ### Mac (Apple Silicon: M1, M2, M3, M4)
 
-1. Baixe o `Cockpit-...-Mac.dmg`, abra e arraste o Cockpit para **Aplicativos**.
+1. Baixe o `Cockpit-Sanches-...-Mac.dmg`, abra e arraste o Cockpit para **Aplicativos**.
 2. Na primeira vez o Mac avisa que não conhece o desenvolvedor. Abra o **Terminal** e rode:
    ```bash
-   xattr -cr /Applications/Cockpit.app
+   xattr -cr "/Applications/Cockpit Sanches.app"
    ```
    Depois abra normalmente. (Ou: botão direito no app › Abrir › Abrir.)
 3. Para o Cockpit enxergar todas as suas pastas: **Ajustes do Sistema › Privacidade e
@@ -36,7 +39,7 @@ Depois entre na sua conta pelo próprio Cockpit: **Ajustes › Contas › Vincul
 
 ### Windows (10 ou 11, 64 bits)
 
-1. Baixe o `Cockpit-...-Windows.exe` e abra.
+1. Baixe o `Cockpit-Sanches-...-Windows.exe` e abra.
 2. O Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações ›
    Executar assim mesmo** (o app não tem certificado pago, é só isso).
 3. Siga o instalador. O atalho aparece na Área de Trabalho e no Menu Iniciar.
@@ -50,7 +53,7 @@ Mude o `version` do `package.json`, grave e suba uma etiqueta:
 
 ```bash
 git tag v1.2.0
-git push homero main v1.2.0
+git push <seu-repositorio> main v1.2.0
 ```
 
 O GitHub monta sozinho o instalador do Mac e o do Windows e publica em Releases
@@ -98,7 +101,7 @@ O resultado sai na pasta `dist/`.
 
 ## Segurança
 
-O acesso pelo celular é desligado por padrão. Quando ligado, gera uma senha aleatória a cada instalação e escuta só na rede local (ou só no Tailscale, se você marcar). Nada de senha ou chave fica dentro deste repositório — as configurações ficam na pasta de dados do app, no seu computador.
+O acesso pelo celular, a ponte da Jus IA e a "tela viva" do projeto original estão desligados em `identidade.js`: o app não abre porta nenhuma e só carrega a interface do próprio pacote. Nada de senha ou chave fica dentro deste repositório — as configurações ficam na pasta de dados do app, no seu computador.
 
 ## Licença
 

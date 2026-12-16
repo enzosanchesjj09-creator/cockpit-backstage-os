@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const { once } = require('node:events');
 const { spawnSync } = require('node:child_process');
 const WebSocket = require('ws');
+require('./ligar-recursos.cjs');
 const { criar } = require('../servidor-web');
 
 function temporaria(t) {
@@ -130,6 +131,7 @@ test('JSON null e quadro acima do limite não derrubam o processo do servidor', 
   // o Node com exceção não tratada, em vez de fechar só aquele telefone.
   for (const carga of ['null', 'grande']) {
     const codigo = `
+      require('./tests/ligar-recursos.cjs');
       const { criar } = require('./servidor-web');
       const WebSocket = require('ws');
       const { once } = require('events');
@@ -229,7 +231,7 @@ test('Erro de pipe ao fechar terminal é entregue ao tratador sem derrubar app',
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../plataforma.js'), 'utf8'), {
     module: modulo, process: { platform: 'darwin', env: {} }, setTimeout, Buffer,
     require: nome => nome === 'child_process' ? { spawn: () => proc } : nome === 'fs'
-      ? { statSync: () => ({ isFile: () => true }), accessSync() {}, constants: fs.constants } : require(nome),
+      ? { statSync: () => ({ isFile: () => true }), accessSync() {}, constants: fs.constants } : require(nome === './identidade' ? '../identidade' : nome),
   });
   const pty = modulo.exports.abrirPty({ linha: 'teste', cols: 80, rows: 24, cwd: '/teste', env: {}, ptyBridge: '/teste.py' });
   const erros = []; pty.onErro(e => erros.push(e.message));

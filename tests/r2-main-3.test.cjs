@@ -168,7 +168,7 @@ test('R2-034: before-quit segura o quit ate o SIGKILL de garantia, e so entao ch
 // web:ligar nao pode gravar por cima de um config que mudou DURANTE os awaits do handler.
 
 test('R2-038: web:ligar não apaga config gravado durante a espera do Tailscale/servidor', async () => {
-  const h = loadMain();
+  const h = loadMain(); h.evaluate('RECURSOS.modoWeb = true');
   const cfgPath = path.posix.join(h.HOME, 'app-data', 'config.json');
   const abasIniciais = [
     { cwd: '/a', chats: [{ sessao: 's1' }] },

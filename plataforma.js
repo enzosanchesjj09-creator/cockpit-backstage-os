@@ -11,6 +11,7 @@
  *      no Windows é o ConPTY, via node-pty (binário pronto, não compila nada).
  */
 const { spawn, execFileSync, execFile } = require('child_process');
+const { PASTA_USERDATA } = require('./identidade');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -24,9 +25,9 @@ const SEP = EH_WIN ? ';' : ':';
    App de janela não herda o PATH do terminal (vale nos dois sistemas), então
    montamos um PATH completo na mão com os lugares onde as ferramentas moram. */
 function pastasExtras() {
-  const dadosCockpit = EH_WIN ? path.join(process.env.APPDATA || path.join(HOME, 'AppData', 'Roaming'), 'cockpit')
-    : process.platform === 'darwin' ? path.join(HOME, 'Library', 'Application Support', 'cockpit')
-    : path.join(process.env.XDG_CONFIG_HOME || path.join(HOME, '.config'), 'cockpit');
+  const dadosCockpit = EH_WIN ? path.join(process.env.APPDATA || path.join(HOME, 'AppData', 'Roaming'), PASTA_USERDATA)
+    : process.platform === 'darwin' ? path.join(HOME, 'Library', 'Application Support', PASTA_USERDATA)
+    : path.join(process.env.XDG_CONFIG_HOME || path.join(HOME, '.config'), PASTA_USERDATA);
   const ferramentasLocais = path.join(dadosCockpit, 'ferramentas', 'node_modules', '.bin');
   const ferramentasNativas = path.join(dadosCockpit, 'ferramentas', 'bin');
   if (EH_WIN) {

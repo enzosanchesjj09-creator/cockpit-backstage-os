@@ -94,7 +94,7 @@ function pastaDeColados(caminho) {
     const { app } = require('electron');
     if (app && typeof app.getPath === 'function') return path.join(app.getPath('userData'), 'colados');
   } catch {}
-  return path.join(os.homedir(), 'Library', 'Application Support', 'cockpit', 'colados');
+  return path.join(os.homedir(), 'Library', 'Application Support', require('./identidade').PASTA_USERDATA, 'colados');
 }
 
 /* O que os primeiros bytes DIZEM que o arquivo e'. O nome e a extensao que vem do telefone
@@ -295,6 +295,8 @@ function receberUpload(req, res, { temSessao, pasta, endereco }) {
 }
 
 function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, aoLog, somenteTailscale = false, endereco = '', pastaColados = '', arquivoSessoes }) {
+  // Cockpit Sanches: o acesso pelo celular é desligado de vez (identidade.js). Nenhuma porta abre.
+  if (!require('./identidade').RECURSOS.modoWeb) throw new Error('O acesso pelo celular está desligado neste Cockpit.');
   const { WebSocketServer } = require('ws');
   // R2-041: o main.js sobe com endereco placeholder e troca depois (web.endereco = end),
   // ja que o tailscale responde so depois do boot. Antes esse valor ficava preso no

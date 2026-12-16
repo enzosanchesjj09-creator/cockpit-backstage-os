@@ -18,6 +18,7 @@ const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { execFile } = require('child_process');
+const { dadosHome } = require('./identidade');
 
 const LIMITE_PADRAO = 90;
 const USO_URL = 'https://api.anthropic.com/api/oauth/usage';
@@ -70,7 +71,7 @@ function criarContasClaude({ HOME, pastaDados, EH_WIN = process.platform === 'wi
   chaveiro, buscar = (...a) => fetch(...a), rodarCli, agora = () => Date.now(), anota = () => {} }) {
 
   const ARQ = () => path.join(pastaDados(), 'contas-claude.json');
-  const RAIZ = path.join(HOME, '.cockpit', 'contas-claude');
+  const RAIZ = path.join(dadosHome(HOME), 'contas-claude');
   const PRINCIPAL = 'principal';
 
   /* ---------- registro das contas ---------- */
