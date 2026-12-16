@@ -115,7 +115,7 @@ test('R1-055: rotina da lista negra (wa-ponte) nunca chama launchctl kickstart',
 test('R1-055: rotina que reabre o próprio Cockpit (com.adsure.cockpit) é recusada', async () => {
   const h = loadMain();
   const r = await h.call('rotinas:disparar', { nome: 'com.adsure.cockpit-push' });
-  const nosso = await h.call('rotinas:disparar', { nome: 'application.com.sanchesbastidores.cockpit.123' });
+  const nosso = await h.call('rotinas:disparar', { nome: 'application.com.sanchesbastidores.cockpit-backstage-os.123' });
   assert.ok(nosso.error, 'o id deste app também é recusado');
   assert.ok(r.error);
   assert.equal(launchctlChamado(h), false);

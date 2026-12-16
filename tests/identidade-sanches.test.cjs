@@ -1,5 +1,5 @@
 'use strict';
-// Cockpit Sanches: identidade própria e nada de porta aberta. Estes testes NÃO ligam os recursos.
+// Cockpit Backstage OS: identidade própria e nada de porta aberta. Estes testes NÃO ligam os recursos.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -15,11 +15,11 @@ const fontes = () => [...fs.readdirSync(raiz).filter((f) => f.endsWith('.js')),
 
 test('nome, id e pasta de dados são os nossos', () => {
   const id = require('../identidade');
-  assert.equal(pkg.name, 'cockpit-sanches');
+  assert.equal(pkg.name, 'cockpit-backstage-os');
   assert.equal(pkg.build.appId, id.APP_ID);
   assert.equal(pkg.build.productName, id.NOME);
   assert.ok(pkg.build.files.includes('identidade.js'));
-  assert.match(ler('scripts/assinar-mac.cjs'), /identifier "com\.sanchesbastidores\.cockpit"/);
+  assert.match(ler('scripts/assinar-mac.cjs'), /identifier "com\.sanchesbastidores\.cockpit-backstage-os"/);
 });
 
 test('o main troca nome e userData antes da trava de instância e de qualquer leitura', () => {
@@ -34,12 +34,12 @@ test('o main troca nome e userData antes da trava de instância e de qualquer le
 test('nenhum código aponta para a pasta de dados do Cockpit original', () => {
   const achados = [];
   for (const f of fontes()) ler(f).split('\n').forEach((l, i) => {
-    const s = f === 'leitura-mcp.js' ? l.replace("'.cockpit', '.cockpit-sanches'", '') : l;   // lista de pastas secretas: as duas
+    const s = f === 'leitura-mcp.js' ? l.replace("'.cockpit', '.cockpit-backstage-os'", '') : l;   // lista de pastas secretas: as duas
     if (/['"`/]\.cockpit(?![-\w])|Application Support\/cockpit(?!-)|cockpit:\/\//.test(s)) achados.push(f + ':' + (i + 1) + ' ' + l.trim().slice(0, 120));
   });
   assert.deepEqual(achados, []);
   const { PASTAS_SECRETAS_LISTA } = require('../leitura-mcp');
-  for (const p of ['.cockpit', '.cockpit-sanches']) assert.ok(PASTAS_SECRETAS_LISTA.includes(p));
+  for (const p of ['.cockpit', '.cockpit-backstage-os']) assert.ok(PASTAS_SECRETAS_LISTA.includes(p));
 });
 
 test('acesso pelo celular e Jus IA: desligados, sem abrir porta e fora do pacote', async () => {

@@ -64,7 +64,7 @@ func quemMaisUsaMicrofone() -> [String] {
         if pid == eu || pid == pai { continue }
         let bundle = lerTexto(o, kAudioProcessPropertyBundleID) ?? ""
         let b = bundle.lowercased()
-        if b.hasPrefix("com.sanchesbastidores.cockpit") || b.hasPrefix("com.adsure.cockpit") || sistema.contains(where: { b.hasPrefix($0) }) { continue }
+        if b.hasPrefix("com.sanchesbastidores.cockpit-backstage-os") || b.hasPrefix("com.adsure.cockpit") || sistema.contains(where: { b.hasPrefix($0) }) { continue }
         var nome = NSRunningApplication(processIdentifier: pid)?.localizedName ?? ""
         if nome.isEmpty, !bundle.isEmpty {
             // "com.google.Chrome.helper.Renderer" -> "Chrome"

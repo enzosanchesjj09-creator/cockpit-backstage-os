@@ -183,7 +183,7 @@ test('R3-019: limitesDoCodex junta pedidos simultaneos e reaproveita leitura rec
 
 test('R3-023: quando o ffmpeg nao converte o audio, o .webm temporario e apagado mesmo assim', async () => {
   const h = loadMain();
-  h.put(h.HOME + '/.cockpit-sanches/modelos/ggml-small.bin', 'modelo-fake');
+  h.put(h.HOME + '/.cockpit-backstage-os/modelos/ggml-small.bin', 'modelo-fake');
   // o os fake do harness nao tem tmpdir(): o voz:transcrever usa os.tmpdir() pra montar o base
   h.evaluate(`os.tmpdir = () => ${JSON.stringify(h.HOME + '/tmp')}`);
   const audio = Buffer.from('audio-fake-de-teste').toString('base64');

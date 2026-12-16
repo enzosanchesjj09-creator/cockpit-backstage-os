@@ -15,7 +15,7 @@
         troca de conta não resolveu espera a hora de liberar e manda "continue".
      3. Conectores desta aba e o diagnóstico dos conectores (itens novos no "/").
      4. Continuar no Terminal (item novo no "/").
-     5. O que chega de fora: link cockpit-sanches:// e pasta solta no ícone do Dock.
+     5. O que chega de fora: link cockpit-backstage-os:// e pasta solta no ícone do Dock.
      6. Os Ajustes novos (grupo "Automação"). */
 (function (raiz) {
   'use strict';
@@ -31,7 +31,7 @@
   /* ====================================================================== 1. painel Robôs */
   const est = { itens: [], doCockpit: [], aberta: '', logs: new Map(), ocupadas: new Set(), form: null, modelos: null, lendo: false, erro: '', geracao: 0, outros: null, rodandoNaMao: new Set() };
   raiz.rotinasCockpitCache = { itens: [] };   // o funcionarios.js cruza os funcionários com esta lista
-  const PREFIXO = 'com.cockpit-sanches.rotina.';        // = PREFIXO de rotinas-cockpit.js
+  const PREFIXO = 'com.cockpit-backstage-os.rotina.';        // = PREFIXO de rotinas-cockpit.js
   const visivel = () => { const v = q('.side-view[data-view="robos"]'), lat = q('#sidebar'); return !!v && !v.classList.contains('hidden') && !!lat && !lat.classList.contains('hidden'); };
   function quando(iso) {
     if (!iso) return '';
@@ -1042,7 +1042,7 @@
     return out;
   }
 
-  /* ====================================================================== 5. o que chega de fora (cockpit-sanches:// e Dock) */
+  /* ====================================================================== 5. o que chega de fora (cockpit-backstage-os:// e Dock) */
   function abrirPastaDeFora(a) {
     if (!a || typeof a !== 'object') return;
     if (a.tipo === 'recado') { aviso('fora', String(a.texto || ''), 'alerta'); return; }

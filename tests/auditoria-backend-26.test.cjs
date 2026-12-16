@@ -144,8 +144,8 @@ test('índice antigo é reconstruído mesmo sem mudar data ou tamanho da convers
   const h = loadMain(), file = h.HOME + '/indexada.jsonl';
   const conteudo = JSON.stringify({type:'response_item',payload:{type:'message',role:'user',content:[{text:'Checkout precisa corrigir'}]}});
   h.put(file, conteudo);
-  h.put(h.HOME + '/.cockpit-sanches/indice-carimbos.json',JSON.stringify({[file]:{m:1,t:Buffer.byteLength(conteudo),b:100}}));
-  h.put(h.HOME + '/.cockpit-sanches/indice-texto.ndjson',JSON.stringify({f:file,m:1,t:Buffer.byteLength(conteudo),x:'instrução técnica contaminada'})+'\n');
+  h.put(h.HOME + '/.cockpit-backstage-os/indice-carimbos.json',JSON.stringify({[file]:{m:1,t:Buffer.byteLength(conteudo),b:100}}));
+  h.put(h.HOME + '/.cockpit-backstage-os/indice-texto.ndjson',JSON.stringify({f:file,m:1,t:Buffer.byteLength(conteudo),x:'instrução técnica contaminada'})+'\n');
   assert.equal((await h.call('sessions:buscar',{termo:'checkout',itens:[{id:'1',file}]})).achados.length,1);
   assert.equal((await h.call('sessions:buscar',{termo:'contaminada',itens:[{id:'1',file}]})).achados.length,0);
 });
@@ -230,7 +230,7 @@ test('grupo Unix real: filho que ignora TERM é morto antes do encerramento fina
 test('cache legado contaminado não vence a linha reconstruída com os mesmos carimbos', async () => {
   const h=loadMain(),file=h.HOME+'/legado.jsonl';
   h.put(file,JSON.stringify({type:'user',message:{content:'Conversa correta'}}));
-  h.put(h.HOME+'/.cockpit-sanches/indice-busca.json',JSON.stringify({[file]:{m:1,t:h.files.get(file).length,x:'instrução contaminada'}}));
+  h.put(h.HOME+'/.cockpit-backstage-os/indice-busca.json',JSON.stringify({[file]:{m:1,t:h.files.get(file).length,x:'instrução contaminada'}}));
   assert.equal((await h.call('sessions:buscar',{termo:'contaminada',itens:[{id:'1',file}]})).achados.length,0);
   assert.equal((await h.call('sessions:buscar',{termo:'correta',itens:[{id:'1',file}]})).achados.length,1);
 });

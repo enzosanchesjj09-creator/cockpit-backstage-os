@@ -34,7 +34,7 @@ const LIMITES = Object.freeze({ lista: 400, linhas: 2000, bytesLer: 200 * 1024, 
    contas do gh (~/.config/gh), Docker e Kubernetes, as pastas de dados do Cockpit original e deste (pessoal.json,
    contas guardadas, o claude de caminho fixo) e a conta do Grok. Tudo em minuscula:
    o disco do Mac nao diferencia ".SSH" de ".ssh", e a comparacao tambem nao. */
-const PASTAS_SECRETAS_LISTA = ['.ssh', '.gnupg', '.aws', '.azure', '.kube', '.docker', '.password-store', '.cockpit', '.cockpit-sanches', '.claude', '.codex', '.gemini', '.grok'];
+const PASTAS_SECRETAS_LISTA = ['.ssh', '.gnupg', '.aws', '.azure', '.kube', '.docker', '.password-store', '.cockpit', '.cockpit-backstage-os', '.claude', '.codex', '.gemini', '.grok'];
 const PARES_SECRETOS = [['.config', 'gcloud'], ['.config', 'gh'], ['library', 'keychains'], ['library', 'cookies'], ['library', 'application support'],
   ['library', 'mail'], ['library', 'messages']];
 const ARQUIVOS_SECRETOS = ['.env*', '*.pem', '*.key', '*.p8', '*.p12', '*.pfx', '*.keychain', '*.keychain-db', '*.keystore', '*.jks', '*.kdbx',

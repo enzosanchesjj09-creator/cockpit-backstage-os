@@ -86,7 +86,7 @@
   function escopo(l, cwd) {
     if (l.leitura) return { curto: pastaCurta(cwd) + ' · só leitura', longo: 'Os dois leem os arquivos de ' + pastaCurta(cwd) + ' (só leitura, nada é alterado).' };
     if (l.semLeitura === 'remoto') return { curto: 'sem leitura · servidor', longo: 'Este chat é de um servidor. O debate roda neste ' + (typeof MAQUINA === 'string' ? MAQUINA : 'Mac') + ' e não lê os arquivos de lá: os dois discutem só com o texto.' };   // Windows (22/10/2026): MAQUINA do app.js
-    if (l.semLeitura === 'ampla') return { curto: 'sem leitura · pasta sensível', longo: 'A pasta deste chat guarda chaves, senhas ou contas (pasta pessoal, raiz do disco, ~/.ssh, Chaveiro, .claude, .codex, ~/.cockpit-sanches). Aqui os dois não leem arquivos: escolha uma pasta de projeto.' };
+    if (l.semLeitura === 'ampla') return { curto: 'sem leitura · pasta sensível', longo: 'A pasta deste chat guarda chaves, senhas ou contas (pasta pessoal, raiz do disco, ~/.ssh, Chaveiro, .claude, .codex, ~/.cockpit-backstage-os). Aqui os dois não leem arquivos: escolha uma pasta de projeto.' };
     return { curto: 'sem leitura', longo: 'A pasta deste chat não foi encontrada: os dois discutem só com o texto.' };
   }
   /* uma rodada = uma fala de cada. As que faltam aparecem como passos apagados (até 6). */

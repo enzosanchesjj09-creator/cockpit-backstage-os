@@ -150,7 +150,7 @@ contextBridge.exposeInMainWorld('api', {
   robosRodar: (o) => ipcRenderer.invoke('robos:rodar', o),
   rotinasDisparar: (o) => ipcRenderer.invoke('rotinas:disparar', o),
   /* g6-automacao: rotinas criadas pelo Cockpit, funcionários, conectores por aba, diagnóstico,
-     Continuar no Terminal, cockpit-sanches:// e contas cifradas. Todos fora do Wi-Fi no main, menos
+     Continuar no Terminal, cockpit-backstage-os:// e contas cifradas. Todos fora do Wi-Fi no main, menos
      funcionarios:listar e funcionarios:resolvi (só leitura e "Já resolvi"). */
   rotinasCriar: (o) => ipcRenderer.invoke('rotinas:criar', o),
   rotinasApagar: (o) => ipcRenderer.invoke('rotinas:apagar', o),

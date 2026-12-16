@@ -9,7 +9,7 @@
      3. o retrato pequeno dos chats para o main avisar de longe (só no Mac);
      4. "Planejar primeiro" no Claude: ⌥↩ com texto, ou a dica ao lado do enviar em mensagem
         grande, manda SÓ esta mensagem no modo Plano; o plano aprovado vira a lista de passos e
-        fica guardado em .cockpit-sanches/planos/ na pasta do projeto.
+        fica guardado em .cockpit-backstage-os/planos/ na pasta do projeto.
    Nada aqui troca função do app.js: os três pontos de contato lá são linhas marcadas
    "g4-seguranca" que chamam planejarDoEnvio e aoAprovarPlanoG4 quando existem. */
 (function () {

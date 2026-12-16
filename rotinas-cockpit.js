@@ -2,10 +2,10 @@
 /* ================= Leva 12 (ideia 1 + 2): rotinas criadas pelo Cockpit (19/10/2026) =================
    O painel Rotinas só via e mexia no que já existia. Agora ele CRIA: "Nova rotina" pede nome, pasta,
    o que pedir, modelo e gatilho, e daqui sai
-     ~/Library/LaunchAgents/com.cockpit-sanches.rotina.<slug>.plist     (o launchd chama na hora certa)
-     ~/.cockpit-sanches/rotinas/<Nome da Rotina>/rotina.json                  (o que pedir, pasta, modelo…)
-     ~/.cockpit-sanches/rotinas/<Nome da Rotina>/rodar.cjs                    (cópia do rotina-robo.js)
-     ~/.cockpit-sanches/rotinas/<Nome da Rotina>/saida.log  e  Resultados/    (o que ele fez)
+     ~/Library/LaunchAgents/com.cockpit-backstage-os.rotina.<slug>.plist     (o launchd chama na hora certa)
+     ~/.cockpit-backstage-os/rotinas/<Nome da Rotina>/rotina.json                  (o que pedir, pasta, modelo…)
+     ~/.cockpit-backstage-os/rotinas/<Nome da Rotina>/rodar.cjs                    (cópia do rotina-robo.js)
+     ~/.cockpit-backstage-os/rotinas/<Nome da Rotina>/saida.log  e  Resultados/    (o que ele fez)
    O resultado de cada execução cai na Caixa de revisão (rotina-robo.js explica).
    A pasta leva o nome do jeito de sempre ("Resumo da Manhã"); o label leva o slug (sem espaço nem
    acento), porque é ele que vira caminho de domínio no launchctl.
@@ -38,8 +38,8 @@
 const pathPadrao = require('path');
 const { dadosHome, PASTA_DADOS } = require('./identidade');
 
-const PREFIXO = 'com.cockpit-sanches.rotina.';
-const RE_LABEL = /^com\.cockpit-sanches\.rotina\.[a-z0-9][a-z0-9-]{0,39}$/;
+const PREFIXO = 'com.cockpit-backstage-os.rotina.';
+const RE_LABEL = /^com\.cockpit-backstage-os\.rotina\.[a-z0-9][a-z0-9-]{0,39}$/;
 const MODELOS = [
   { id: 'sonnet', nome: 'Sonnet (padrão)' },
   { id: 'opus', nome: 'Opus' },
@@ -286,7 +286,7 @@ function acharNodeWindows({ fs, home, path: PATH, env }) {
 }
 
 /* ---------------------------------------------------------------- as rotinas que já existem
-   Lê ~/.cockpit-sanches/rotinas/<Nome>/rotina.json de cada pasta. label → { dir, nome, gatilho, ... } */
+   Lê ~/.cockpit-backstage-os/rotinas/<Nome>/rotina.json de cada pasta. label → { dir, nome, gatilho, ... } */
 function lerRegistro({ fs, pastaRotinas }) {
   const mapa = new Map();
   let nomes = [];
@@ -318,7 +318,7 @@ async function criar(pedido, deps) {
   if (fs.existsSync(dir)) {
     let dono = '';
     try { dono = JSON.parse(fs.readFileSync(pathPadrao.join(dir, 'rotina.json'), 'utf8')).label; } catch {}
-    if (dono !== r.label || fs.existsSync(pathPadrao.join(dir, 'rodar.cjs'))) return { error: 'Já existe a pasta "' + r.pastaNome + '" em ~/.cockpit-sanches/rotinas. Escolha outro nome.' };
+    if (dono !== r.label || fs.existsSync(pathPadrao.join(dir, 'rodar.cjs'))) return { error: 'Já existe a pasta "' + r.pastaNome + '" em ~/.cockpit-backstage-os/rotinas. Escolha outro nome.' };
   }
   const runner = pathPadrao.join(dir, 'rodar.cjs');
   const log = pathPadrao.join(dir, 'saida.log');

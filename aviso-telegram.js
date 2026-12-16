@@ -3,7 +3,7 @@
    Ajustes › Segurança, ao lado do iMessage.
 
    Quem manda NÃO é o Cockpit: é uma ponte do Telegram que já roda no Mac (a pasta dela é o
-   ajuste telegramPonte; o padrão é ~/.cockpit-sanches/telegram-ponte). Ela tem uma caixa de saída: qualquer programa
+   ajuste telegramPonte; o padrão é ~/.cockpit-backstage-os/telegram-ponte). Ela tem uma caixa de saída: qualquer programa
    da máquina grava um .txt em avisos/ e, a cada minuto, a ponte entrega o texto no chat de avisos
    dela (cfg.chatAvisos) pelo sendMessage, em ordem de nome, com nova tentativa se a rede cair, e
    apaga o arquivo. O texto passa pelo formatador dela (markdown simples → HTML do Telegram).

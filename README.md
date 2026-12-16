@@ -1,7 +1,7 @@
-# Cockpit Sanches
+# Cockpit Backstage OS
 
-Versão da Sanches Bastidores, derivada do **Cockpit** de Homero Motti (licença MIT, ver `LICENSE`).
-Tem nome, id e pasta de dados próprios (`~/.cockpit-sanches` e `Application Support/cockpit-sanches`):
+Versão da Sanches Bastidores. Licença MIT (ver o arquivo LICENSE).
+Tem nome, id e pasta de dados próprios (`~/.cockpit-backstage-os` e `Application Support/cockpit-backstage-os`):
 convive com o Cockpit original no mesmo Mac sem dividir nada.
 
 Codex e Claude lado a lado, numa tela só. Roda no Mac e no Windows.
@@ -27,10 +27,10 @@ Depois entre na sua conta pelo próprio Cockpit: **Ajustes › Contas › Vincul
 
 ### Mac (Apple Silicon: M1, M2, M3, M4)
 
-1. Baixe o `Cockpit-Sanches-...-Mac.dmg`, abra e arraste o Cockpit para **Aplicativos**.
+1. Baixe o `Cockpit-Backstage-OS-...-Mac.dmg`, abra e arraste o Cockpit para **Aplicativos**.
 2. Na primeira vez o Mac avisa que não conhece o desenvolvedor. Abra o **Terminal** e rode:
    ```bash
-   xattr -cr "/Applications/Cockpit Sanches.app"
+   xattr -cr "/Applications/Cockpit Backstage OS.app"
    ```
    Depois abra normalmente. (Ou: botão direito no app › Abrir › Abrir.)
 3. Para o Cockpit enxergar todas as suas pastas: **Ajustes do Sistema › Privacidade e
@@ -39,7 +39,7 @@ Depois entre na sua conta pelo próprio Cockpit: **Ajustes › Contas › Vincul
 
 ### Windows (10 ou 11, 64 bits)
 
-1. Baixe o `Cockpit-Sanches-...-Windows.exe` e abra.
+1. Baixe o `Cockpit-Backstage-OS-...-Windows.exe` e abra.
 2. O Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações ›
    Executar assim mesmo** (o app não tem certificado pago, é só isso).
 3. Siga o instalador. O atalho aparece na Área de Trabalho e no Menu Iniciar.

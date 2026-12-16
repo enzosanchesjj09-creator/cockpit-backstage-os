@@ -37,16 +37,16 @@ if (typeof app.requestSingleInstanceLock === 'function' && !app.requestSingleIns
 }
 
 const HOME = os.homedir();
-const DADOS_HOME = identidade.dadosHome(HOME);   // ~/.cockpit-sanches
+const DADOS_HOME = identidade.dadosHome(HOME);   // ~/.cockpit-backstage-os
 /* O que é só do dono DESTA máquina (servidor, vault, robôs, nome) mora fora do código, em
-   ~/.cockpit-sanches/pessoal.json. O app é mandado para outras pessoas: nada de nome, servidor ou pasta
+   ~/.cockpit-backstage-os/pessoal.json. O app é mandado para outras pessoas: nada de nome, servidor ou pasta
    de ninguém pode vir cravado aqui. Sem o arquivo, tudo isso fica desligado. */
 const PESSOAL = (() => {
   try { const j = JSON.parse(fs.readFileSync(path.join(DADOS_HOME, 'pessoal.json'), 'utf8')); return j && typeof j === 'object' ? j : {}; }
   catch { return {}; }
 })();
 const listaPessoal = (k) => (Array.isArray(PESSOAL[k]) ? PESSOAL[k].filter((x) => typeof x === 'string' && x) : []);
-/* 07/12/2026: link http(s) abre no navegador e no perfil escolhidos em ~/.cockpit-sanches/pessoal.json →
+/* 07/12/2026: link http(s) abre no navegador e no perfil escolhidos em ~/.cockpit-backstage-os/pessoal.json →
    "navegadorLinks": {"app": "Google Chrome", "perfil": "Profile 18"}. Sem isso, vale o navegador padrão.
    Motivo: com mais de um Chrome aberto (robôs com outro --user-data-dir), o macOS mandava o link
    para a instância errada. Chamar o binário com --profile-directory entrega o link ao Chrome do dia
@@ -76,7 +76,7 @@ const contasCli = require('./contas-cli').criarContasCli({ HOME, pastaDados: () 
 /* DeepSeek, MiMo e Muse Spark: chave de API, motor é o Claude Code apontado para outro endereço */
 const provedoresMod = require('./provedores');
 /* Jus IA (05/11): sem API. A ponte local (jusia.js) fala com o chat do site pelo login da conta */
-// desligada no Cockpit Sanches (identidade.js): sem ela nada carrega o jusia.js nem abre porta
+// desligada no Cockpit Backstage OS (identidade.js): sem ela nada carrega o jusia.js nem abre porta
 const jusia = RECURSOS.jusIa ? require('./jusia').criarJusia({ HOME, buildEnv: () => plataforma.buildEnv() }) : null;
 const provedores = provedoresMod.criarProvedores({ HOME, buildEnv: () => plataforma.buildEnv(), jusia });
 const ehProvedor = provedoresMod.ehProvedor;
@@ -92,7 +92,7 @@ let CLAUDE_BIN = EH_WIN ? acharBin('claude') : path.join(HOME, '.local/bin/claud
 
    A permissao que o Mac grava nao esta presa a versao, e sim a assinatura da Anthropic
    (identifier "com.anthropic.claude-code", equipe Q6L2SF6YDW) — conferido no banco do TCC.
-   Entao basta o CAMINHO parar de mudar: mantemos uma copia em ~/.cockpit-sanches/bin/claude, sempre
+   Entao basta o CAMINHO parar de mudar: mantemos uma copia em ~/.cockpit-backstage-os/bin/claude, sempre
    igual a versao atual. Ele libera uma vez e acabou. A copia preserva a assinatura original. */
 const CLAUDE_FIXO = path.join(DADOS_HOME, 'bin', 'claude');
 function usarClaudeDeCaminhoFixo() {
@@ -5776,7 +5776,7 @@ function copiarPasta(de, para) {
 }
 function prepararTelaViva() {
   telaVivaPasta = null;
-  if (!RECURSOS.telaViva) return;   // Cockpit Sanches: a tela é sempre a do pacote
+  if (!RECURSOS.telaViva) return;   // Cockpit Backstage OS: a tela é sempre a do pacote
   if (!app.isPackaged && process.env.COCKPIT_TELA_VIVA !== '1') return;   // rodando da pasta do projeto: ja e a quente
   try {
     const raiz = TELA_VIVA_DIR(), pasta = path.join(raiz, 'renderer'), marca = path.join(raiz, 'carimbo');
@@ -6245,7 +6245,7 @@ handle('voz:transcrever', async (_e, { audio }) => {
   try {
     // o audio do celular viaja no MESMO quadro de 8 MB do ws: mesmo teto do anexo
     if (String(audio || '').length > IMG_MAX_TXT) return { error: 'gravação longa demais (o limite é ~6 MB)' };
-    if (!fs.existsSync(VOZ_MODELO)) return { error: 'falta o modelo de voz em ~/.cockpit-sanches/modelos' };
+    if (!fs.existsSync(VOZ_MODELO)) return { error: 'falta o modelo de voz em ~/.cockpit-backstage-os/modelos' };
     const whisper = acharBin('whisper-cli');
     const ff = acharBin('ffmpeg');
     if (!whisper || !ff) return { error: 'falta o whisper-cli ou o ffmpeg' };
@@ -7915,7 +7915,7 @@ const ROT_CODIGOS = {
 };
 /* Lista-negra do disparo. Não é conservadorismo: cada uma destas derruba algo que está sendo
    usado NESTE instante.
-   - com.sanchesbastidores.cockpit (este app) e com.adsure.cockpit (o original) são
+   - com.sanchesbastidores.cockpit-backstage-os (este app) e com.adsure.cockpit (o original) são
      `open -a Cockpit.app`: dispará-las relança o próprio app por cima e mata a sessão de quem clicou. A segunda linha pega qualquer outra rotina que aponte para o
      Cockpit.app, venha ela com o nome que vier.
    - wa-ponte é o motor de WhatsApp de TODOS os robôs; executor-mac executa tarefa remota;
@@ -7928,7 +7928,7 @@ const ROT_CODIGOS = {
    - `application.*` é todo programa que o dono está com ABERTO agora (Chrome, Notes, Obsidian,
      WhatsApp, Terminal). Não é rotina: é app em uso. rotEhDele já trata esse prefixo como
      "não é dele". */
-const ROT_NAO_DISPARAR = [/com\.sanchesbastidores\.cockpit/, /com\.adsure\.cockpit/, /^application\./, /tailscaled/]
+const ROT_NAO_DISPARAR = [/com\.sanchesbastidores\.cockpit-backstage-os/, /com\.adsure\.cockpit/, /^application\./, /tailscaled/]
   .concat(listaPessoal('rotinasNaoDisparar').map((t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))));
 
 const ROT_SEP_DES = '===COCKPIT-ROT-DESLIGADOS===';
@@ -8115,7 +8115,7 @@ ipcMain.handle('robos:rodar', async (e, o) => {
     if (!t || !t.dele || !t.falhou) return { error: 'esse robô não está mais com problema: atualize a lista' };
     let cru = '';
     try { if (t.caminho) cru = fs.readFileSync(t.caminho, 'utf8'); } catch {}
-    if (/Cockpit(?:\\? Sanches)?\.app/i.test(cru)) return { error: 'este robô reabre o próprio Cockpit: rodar daqui mataria esta janela' };
+    if (/Cockpit(?:\\? Backstage\\? OS)?\.app/i.test(cru)) return { error: 'este robô reabre o próprio Cockpit: rodar daqui mataria esta janela' };
     const inicio = Date.now();
     const r = await rodar('/bin/launchctl', ['kickstart', 'gui/' + ROT_UID() + '/' + label], 30000);
     if (r.err) return { error: (String(r.errout || '') + String(r.out || '')).trim().slice(0, 160) || 'o launchd não confirmou' };
@@ -8266,7 +8266,7 @@ ipcMain.handle('rotinas:disparar', async (_e, { nome } = {}) => {
     // a rotina que aponta para o próprio Cockpit fica de fora venha com o nome que vier
     const plist = path.join(HOME, 'Library/LaunchAgents', label + '.plist');
     const cru = fs.existsSync(plist) ? fs.readFileSync(plist, 'utf8') : '';
-    if (/Cockpit(?:\\? Sanches)?\.app/i.test(cru)) return { error: 'esta rotina reabre o próprio Cockpit: disparar aqui mataria esta janela' };
+    if (/Cockpit(?:\\? Backstage\\? OS)?\.app/i.test(cru)) return { error: 'esta rotina reabre o próprio Cockpit: disparar aqui mataria esta janela' };
   } catch {}
   try {
     const r = await rodar('/bin/launchctl', ['kickstart', 'gui/' + ROT_UID() + '/' + label], 30000);
@@ -8523,7 +8523,7 @@ function limparColadosAntigos() {
    escrever o arquivo la basta, nao ha API para aprender.
 
    A pasta MUDA de nome conforme o app: rodando por `npm start` o Electron usa o campo
-   "name" do package.json (~/Library/Application Support/cockpit-sanches/inbox) e no app
+   "name" do package.json (~/Library/Application Support/cockpit-backstage-os/inbox) e no app
    instalado e' a mesma (o setPath do topo fixa). Por isso nenhum script pode cravar o
    caminho: quem quiser escrever aqui pergunta em `inbox:pasta`, ou olha o caminho que os
    Ajustes mostram.
@@ -8704,7 +8704,7 @@ app.on('before-quit', (event) => {
    projeto do painel, so' leitura. Quem guarda, ordena e corta e' o cockpit-debate.js; quem fala
    com cada motor e' o cockpit-debate-adapters.js; o Codex le pelo leitura-mcp.js (o terminal
    dele fica desligado no debate). Pasta pessoal, raiz de disco, ~/.ssh, ~/Library/Keychains,
-   contas dos motores e o ~/.cockpit-sanches rodam SEM leitura.
+   contas dos motores e o ~/.cockpit-backstage-os rodam SEM leitura.
    Os motores sao os MESMOS dos paineis, por caminho proprio e sem tocar em painel nenhum: o
    Claude e' um processo novo do CLAUDE_BIN (na conta ativa), sem sessao gravada; o Codex e' uma
    thread efemera no app-server local que ja esta de pe, presa a um painel de mentira (ouvinte
@@ -9435,7 +9435,7 @@ ipcMain.handle('trava:conferir', (e, o) => {
 
 /* ---------- 2. caixa de revisão ----------
    O que os robôs produziram ou onde falharam (revisao.js explica as fontes e as travas). A pasta
-   aberta é ~/.cockpit-sanches/revisao/ (fixa: robô em Python ou shell sabe onde gravar sem perguntar). */
+   aberta é ~/.cockpit-backstage-os/revisao/ (fixa: robô em Python ou shell sabe onde gravar sem perguntar). */
 const PASTA_REVISAO = () => path.join(DADOS_HOME, 'revisao');
 const revisaoSimulados = [];   // teste: as ações que TERIAM rodado (nada roda de verdade)
 function executarRevisao(bin, args, o) {
@@ -9792,8 +9792,8 @@ function modoDaVezClaudeG4(paneId, planejar) {
   const ok = escreverClaude(paneId, { type: 'control_request', request_id: 'g4-modo-' + crypto.randomUUID(), request: { subtype: 'set_permission_mode', mode: alvo } });
   if (!ok && alvo === 'plan') { st.modo = planoDaVezG4.get(paneId) || st.modo; planoDaVezG4.delete(paneId); }
 }
-/* o plano aprovado fica guardado na pasta do projeto, em `.cockpit-sanches/planos/AAAA-MM-DD HHMM <Título>.md`.
-   Só no Mac e só em pasta deste Mac. Nunca escreve por cima de outro plano. A pasta .cockpit-sanches ganha
+/* o plano aprovado fica guardado na pasta do projeto, em `.cockpit-backstage-os/planos/AAAA-MM-DD HHMM <Título>.md`.
+   Só no Mac e só em pasta deste Mac. Nunca escreve por cima de outro plano. A pasta .cockpit-backstage-os ganha
    um .gitignore: o plano é anotação, não muda o git do projeto. */
 ipcMain.handle('plano:guardar', async (e, o = {}) => {
   if (souRemoto(e)) return { ok: false };
@@ -9829,7 +9829,7 @@ ipcMain.handle('plano:guardar', async (e, o = {}) => {
      2. Modelo reserva (modelo-reserva.js) e o limite de uso lido na nota (quedas.js).
      3. Conectores por aba (conectores-aba.js) e o diagnóstico do conector (mcp-diagnostico.js).
      4. Continuar no Terminal (continuar-terminal.js).
-     5. Link cockpit-sanches:// e pasta solta no ícone do Dock (link-cockpit.js).
+     5. Link cockpit-backstage-os:// e pasta solta no ícone do Dock (link-cockpit.js).
      6. Contas guardadas cifradas no Chaveiro (contas-guardadas.js), só se ele ligar nos Ajustes.
    Regra de segurança: todo canal que executa comando, abre janela/Terminal, mexe no launchd ou
    no Chaveiro entra por ipcMain.handle DIRETO (só o Mac), nunca pelo handle() do Wi-Fi.
@@ -10172,9 +10172,9 @@ ipcMain.handle('terminal:aberto', async (_e, o) => {
   });
 });
 
-/* ---------------------------------------------------------------- 5. cockpit-sanches:// e pasta no Dock
-   cockpit-sanches://nova?pasta=…&texto=…&motor=…  abre um chat naquela pasta e ESCREVE o texto (nunca envia).
-   cockpit-sanches://abrir?pasta=…                 só traz a aba daquela pasta.
+/* ---------------------------------------------------------------- 5. cockpit-backstage-os:// e pasta no Dock
+   cockpit-backstage-os://nova?pasta=…&texto=…&motor=…  abre um chat naquela pasta e ESCREVE o texto (nunca envia).
+   cockpit-backstage-os://abrir?pasta=…                 só traz a aba daquela pasta.
    Pasta solta no ícone do Dock = chat novo nela. Tudo é conferido em link-cockpit.js; o que não
    passa vira recado. O menu do Dock (Nova janela) não é tocado. */
 const g6FilaDeFora = g6Mod('link-cockpit').criarFila(5);
@@ -10199,7 +10199,7 @@ function g6ReceberDeFora(r, origem) {
 }
 app.on('open-url', (ev, url) => {
   try { ev.preventDefault(); } catch {}
-  g6ReceberDeFora(g6Mod('link-cockpit').lerLinkCockpit(url, { home: HOME, ehPasta: g6EhPastaLocal, windows: false }), 'link cockpit-sanches://');
+  g6ReceberDeFora(g6Mod('link-cockpit').lerLinkCockpit(url, { home: HOME, ehPasta: g6EhPastaLocal, windows: false }), 'link cockpit-backstage-os://');
 });
 app.on('open-file', (ev, caminho) => {
   try { ev.preventDefault(); } catch {}
@@ -10213,7 +10213,7 @@ ipcMain.handle('deFora:pronto', (e) => {
   return { ok: true };
 });
 /* O registro de verdade é o Info.plist (build.protocols no package.json). Isto só garante que o
-   Cockpit INSTALADO em /Applications é o dono do cockpit-sanches://, nunca uma cópia de teste. */
+   Cockpit INSTALADO em /Applications é o dono do cockpit-backstage-os://, nunca uma cópia de teste. */
 if (app && typeof app.whenReady === 'function') {
   try {
     app.whenReady().then(() => {
@@ -10221,14 +10221,14 @@ if (app && typeof app.whenReady === 'function') {
         if (!app.isPackaged || typeof app.setAsDefaultProtocolClient !== 'function') return;
         if (!String(app.getPath('exe') || '').startsWith('/Applications/')) return;
         if (!app.isDefaultProtocolClient || !app.isDefaultProtocolClient(identidade.PASTA_USERDATA)) app.setAsDefaultProtocolClient(identidade.PASTA_USERDATA);
-      } catch (e) { anota('protocolo cockpit-sanches://:', g6Erro(e)); }
+      } catch (e) { anota('protocolo cockpit-backstage-os://:', g6Erro(e)); }
     });
   } catch {}
 }
 
 /* ---------------------------------------------------------------- 1. rotinas criadas pelo Cockpit
-   "Nova rotina": .plist com.cockpit-sanches.rotina.<slug> em ~/Library/LaunchAgents e a pasta
-   ~/.cockpit-sanches/rotinas/<Nome>/ com o robô. NASCE DESLIGADA: o .plist é gravado e o launchctl
+   "Nova rotina": .plist com.cockpit-backstage-os.rotina.<slug> em ~/Library/LaunchAgents e a pasta
+   ~/.cockpit-backstage-os/rotinas/<Nome>/ com o robô. NASCE DESLIGADA: o .plist é gravado e o launchctl
    `disable` impede que ele suba sozinho (nem no próximo login). Só liga se ele marcar "Ligar
    agora" no formulário, ou depois, pelo botão Ligar. COCKPIT_ROTINAS_SIMULADO=1 não toca no launchd. */
 const PASTA_ROTINAS_COCKPIT = () => path.join(DADOS_HOME, 'rotinas');
@@ -10306,7 +10306,7 @@ ipcMain.handle('rotinas:modelos', async () => {
   return { pastaPadrao: HOME, modelos: rc.MODELOS, resumoDaManha: rc.modeloResumoDaManha({ home: HOME, logCockpit: LOG(), windows: false }),
     temNode: !!deps.node, node: deps.node || '', pastasProtegidas: rc.pastasProtegidas(HOME, false) };
 });
-/* A lista das rotinas que o Cockpit criou (o registro em ~/.cockpit-sanches/rotinas) com o último
+/* A lista das rotinas que o Cockpit criou (o registro em ~/.cockpit-backstage-os/rotinas) com o último
    resultado. Só leitura, mas leva caminhos: fica no Mac (o celular recebe vazio pelo web.js). */
 ipcMain.handle('rotinas:doCockpit', async () => {
   const rc = g6Mod('rotinas-cockpit');
@@ -10431,7 +10431,7 @@ ipcMain.handle('rotinas:itensDeInicio', async () => {
 
 /* ---------------------------------------------------------------- 1b. funcionários
    Agentes que contam ao Cockpit o que fizeram pelo contrato <marca>-funcionario/1 (a ficha em
-   ~/.cockpit-sanches/funcionarios/<Nome>.json). listar e resolvi vão também ao celular (sem caminho);
+   ~/.cockpit-backstage-os/funcionarios/<Nome>.json). listar e resolvi vão também ao celular (sem caminho);
    abrir e link mandam ESTE Mac abrir alguma coisa: ipcMain direto. */
 let g6Funcionarios = null;
 const g6Fun = () => (g6Funcionarios || (g6Funcionarios = g6Mod('funcionarios').criar({ fs, path, home: HOME })));

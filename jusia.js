@@ -6,10 +6,10 @@
    POST https://ia.jusbrasil.com.br/web/wingman/api/jusia/stream e recebe a resposta aos pedaços.
    Esta ponte é um servidorzinho local (127.0.0.1) que finge ser a Anthropic: o motor é o Claude
    Code de sempre (mesma tela, mesmo histórico), só que cada pergunta vai para a Jus IA.
-   - O login: cookies do site guardados em ~/.cockpit-sanches/jusia-sessao.json (só o dono lê).
-     Vencido, o ~/.cockpit-sanches/jusia-renovar.py relê do Chrome da conta e tenta de novo, sozinho.
+   - O login: cookies do site guardados em ~/.cockpit-backstage-os/jusia-sessao.json (só o dono lê).
+     Vencido, o ~/.cockpit-backstage-os/jusia-renovar.py relê do Chrome da conta e tenta de novo, sozinho.
    - A memória: cada conversa do Cockpit vira UMA conversa da Jus IA (ela guarda o histórico do
-     lado dela). O mapa fica em ~/.cockpit-sanches/jusia-conversas.json.
+     lado dela). O mapa fica em ~/.cockpit-backstage-os/jusia-conversas.json.
    - A Jus IA não usa as ferramentas do Mac (ler arquivo, terminal): ela só conversa. */
 const fs = require('fs');
 const path = require('path');
@@ -142,7 +142,7 @@ function criarJusia({ HOME, fetchFn, spawnFn, buildEnv }) {
     if (renovando) return renovando;
     renovando = new Promise((resolve) => {
       const script = scriptRenovar();
-      if (!fs.existsSync(script)) return resolve({ ok: false, erro: 'Falta o ~/.cockpit-sanches/jusia-renovar.py.' });
+      if (!fs.existsSync(script)) return resolve({ ok: false, erro: 'Falta o ~/.cockpit-backstage-os/jusia-renovar.py.' });
       let saida = '', feito = false;
       // o python do sistema já tem o playwright (o caminho do Chrome escondido precisa dele)
       const py = fs.existsSync('/usr/bin/python3') ? '/usr/bin/python3' : 'python3';
@@ -368,7 +368,7 @@ function criarJusia({ HOME, fetchFn, spawnFn, buildEnv }) {
   }
   // liga a ponte se ainda não estiver de pé (outra cópia do Cockpit pode já ter ligado: serve igual)
   async function garantir() {
-    if (!RECURSOS.jusIa) return false;   // desligada no Cockpit Sanches: nunca abre porta
+    if (!RECURSOS.jusIa) return false;   // desligada no Cockpit Backstage OS: nunca abre porta
     if (servidor) return true;
     if (subindo) return subindo;
     subindo = (async () => {

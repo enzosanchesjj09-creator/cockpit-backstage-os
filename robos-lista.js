@@ -1,7 +1,7 @@
 'use strict';
 /* Robôs que não são do launchd: os do servidor (cron, systemd, contêiner) e os deste computador que
    disparam por gancho. Lê, diz quem parou (robos-saude.js) e roda na mão o que o dono pedir. O que é
-   dele mora em ~/.cockpit-sanches/pessoal.json (robosLista); sem essa chave nada aqui roda. Para a tela vai
+   dele mora em ~/.cockpit-backstage-os/pessoal.json (robosLista); sem essa chave nada aqui roda. Para a tela vai
    só id opaco, nome, situação, motivo curto e horário: comando e log ficam aqui. */
 const saude = require('./robos-saude');
 

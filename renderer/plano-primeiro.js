@@ -67,7 +67,7 @@
   }
 
   /* ---------- 2. o arquivo do plano guardado ----------
-     `.cockpit-sanches/planos/AAAA-MM-DD HHMM <Título Curto>.md` na pasta do projeto. O título segue a
+     `.cockpit-backstage-os/planos/AAAA-MM-DD HHMM <Título Curto>.md` na pasta do projeto. O título segue a
      regra de nomes que ele vê: palavras com a primeira letra maiúscula, acento certo,
      conectivos curtos em minúsculo, sigla e marca do jeito delas (IA, WhatsApp, calc.py). */
   const CONECTIVOS = new Set(['a', 'o', 'as', 'os', 'e', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas',

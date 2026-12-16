@@ -1,5 +1,5 @@
 // O Cockpit vai para outras pessoas: nada do dono desta máquina pode ir cravado no que entra no
-// instalador. Servidor, vault, robôs e nome moram no ~/.cockpit-sanches/pessoal.json de cada um.
+// instalador. Servidor, vault, robôs e nome moram no ~/.cockpit-backstage-os/pessoal.json de cada um.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');

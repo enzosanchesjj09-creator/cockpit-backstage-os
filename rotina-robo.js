@@ -1,7 +1,7 @@
 'use strict';
 /* ================= Leva 12 (2 + ideia 1): o robô de uma rotina criada pelo Cockpit =================
    Este arquivo NÃO roda dentro do Cockpit. Na hora de criar a rotina, o Cockpit copia ele para
-   ~/.cockpit-sanches/rotinas/<Nome da Rotina>/rodar.cjs, ao lado do rotina.json (o que pedir, a pasta, o
+   ~/.cockpit-backstage-os/rotinas/<Nome da Rotina>/rodar.cjs, ao lado do rotina.json (o que pedir, a pasta, o
    modelo). Quem chama é o launchd (o .plist em ~/Library/LaunchAgents), com o node de caminho
    absoluto: `node rodar.cjs`. Só usa o que vem com o node — a cópia tem de rodar sozinha, mesmo com
    o Cockpit fechado, atualizado ou apagado.
@@ -17,7 +17,7 @@
    valendo: hook roda no -p também (só o --bare pula hook, e aqui não tem --bare). Quando ela
    responde "perguntar", o --permission-prompts none transforma em "negado".
 
-   No fim grava UM item na Caixa de revisão (~/.cockpit-sanches/revisao/cockpit-rotina-<slug>-<hora>.json)
+   No fim grava UM item na Caixa de revisão (~/.cockpit-backstage-os/revisao/cockpit-rotina-<slug>-<hora>.json)
    com o resultado ou o motivo da falha, e o texto inteiro em Resultados/<hora>.md. A saída do
    processo vai para saida.log (o .plist manda), que o painel Rotinas mostra no "Ver log".
    Sai SEMPRE com 0 quando o Claude falha: a falha já virou item na caixa, e um código de erro faria

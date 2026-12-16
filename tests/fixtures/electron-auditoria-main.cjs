@@ -12,10 +12,10 @@ if (!root || !home || !home.includes('cockpit-native-qa-')) throw new Error('QA 
 os.homedir = () => home;
 process.env.HOME = home;
 app.setName('Cockpit QA');
-fs.mkdirSync(path.join(home, 'cockpit-sanches'), { recursive: true });
-fs.writeFileSync(path.join(home, 'cockpit-sanches/config.json'), JSON.stringify({ autoAtualizarMotores: false, webLigado: false, defCwd: home }));
+fs.mkdirSync(path.join(home, 'cockpit-backstage-os'), { recursive: true });
+fs.writeFileSync(path.join(home, 'cockpit-backstage-os/config.json'), JSON.stringify({ autoAtualizarMotores: false, webLigado: false, defCwd: home }));
 app.setPath('appData', home);   // o main.js monta o userData a partir daqui
-app.setPath('userData', path.join(home, 'cockpit-sanches'));
+app.setPath('userData', path.join(home, 'cockpit-backstage-os'));
 let turn = 0;
 function fakeSpawn(bin, args) {
   const p = new EventEmitter();

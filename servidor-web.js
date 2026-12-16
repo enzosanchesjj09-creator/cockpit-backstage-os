@@ -295,7 +295,7 @@ function receberUpload(req, res, { temSessao, pasta, endereco }) {
 }
 
 function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, aoLog, somenteTailscale = false, endereco = '', pastaColados = '', arquivoSessoes }) {
-  // Cockpit Sanches: o acesso pelo celular é desligado de vez (identidade.js). Nenhuma porta abre.
+  // Cockpit Backstage OS: o acesso pelo celular é desligado de vez (identidade.js). Nenhuma porta abre.
   if (!require('./identidade').RECURSOS.modoWeb) throw new Error('O acesso pelo celular está desligado neste Cockpit.');
   const { WebSocketServer } = require('ws');
   // R2-041: o main.js sobe com endereco placeholder e troca depois (web.endereco = end),

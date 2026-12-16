@@ -92,7 +92,7 @@ test('Ajustes em cartões sem perder nenhum controle que o app.js liga', () => {
     'btnInboxAbrir', 'chkRobos', 'verLine'].filter((id) => !html.includes('id="' + id + '"'));
   assert.deepEqual(ids(mac), [], 'Mac: sumiu controle');
   assert.deepEqual(ids(web), [], 'celular: sumiu controle');
-  for (const id of ['chkWeb', 'webInfo']) assert.ok(!mac.includes('id="' + id + '"'), id + ': o acesso pelo celular saiu do Cockpit Sanches');
+  for (const id of ['chkWeb', 'webInfo']) assert.ok(!mac.includes('id="' + id + '"'), id + ': o acesso pelo celular saiu do Cockpit Backstage OS');
   for (const id of ['chkAtalhosGlobais', 'atalhosAviso']) assert.ok(mac.includes('id="' + id + '"'), id);
   // 26/09 (pedido dele): no Mac a Aparência são as miniaturas dos Ajustes do Mac + o Liquid Glass
   for (const t of ['auto', 'clara', 'escura']) assert.match(mac, new RegExp('<button class="mini-op" type="button" role="radio" data-aparencia="' + t + '">'));

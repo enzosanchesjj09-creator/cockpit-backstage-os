@@ -4,7 +4,7 @@
    Spark (Meta). Todas falam o "idioma" da Anthropic, então o motor delas é o próprio Claude Code
    apontado para outro endereço, com a chave de cada uma (ANTHROPIC_BASE_URL + ANTHROPIC_AUTH_TOKEN).
    Mesmas ferramentas, mesmas pastas, mesmo histórico. O Muse Spark entra pelo OpenRouter, o único
-   caminho público que a Meta tem hoje. A chave mora em ~/.cockpit-sanches/provedores.json (só o dono lê). */
+   caminho público que a Meta tem hoje. A chave mora em ~/.cockpit-backstage-os/provedores.json (só o dono lê). */
 const fs = require('fs');
 const path = require('path');
 const { dadosHome } = require('./identidade');
@@ -70,8 +70,8 @@ function criarProvedores({ HOME, fetchFn, spawnFn, buildEnv, jusia }) {
 
   /* Saldo do plano da Xiaomi (07/10): ela não tem endereço de saldo por chave, mas o painel dela
      tem (`/api/v1/tokenPlan/usage`) e só abre com o login da conta. Guardamos esse login uma vez
-     em ~/.cockpit-sanches/xiaomi-sessao.json (cookies, só o dono lê) e lemos por ele. Vencido, o
-     ~/.cockpit-sanches/xiaomi-renovar.py refaz o login sozinho pelo perfil guardado. */
+     em ~/.cockpit-backstage-os/xiaomi-sessao.json (cookies, só o dono lê) e lemos por ele. Vencido, o
+     ~/.cockpit-backstage-os/xiaomi-renovar.py refaz o login sozinho pelo perfil guardado. */
   const sessaoXiaomi = () => path.join(dadosHome(HOME), 'xiaomi-sessao.json');
   function cookiesXiaomi() {
     try {
