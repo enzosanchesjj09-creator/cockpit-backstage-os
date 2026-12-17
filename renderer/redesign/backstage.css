@@ -1,0 +1,183 @@
+/* ============ Identidade Backstage OS (tema) ============
+   Carrega depois do apple.css. Só pele: cor, vidro, raio, sombra, traço e letra. As regiões (barra de
+   cima, barra de ícones, lateral, painéis, caixa) ficam no mesmo lugar e do mesmo tamanho.
+   Para desfazer: tirar a linha deste arquivo no index.html (a marca do HTML nasce com `hidden`).
+   Vale no Claro e no Escuro. O Jornal e os de contraste (-hc) só recebem a marca, em texto simples.
+   Cores da referência (docs/design-ref): azul oklch(.56 .21 258) = #006dec, tinta #12161f, fundo #f4f6f9,
+   escuro azul-marinho #05060c / #0d1018. Em hex porque o app.js lê o --accent. */
+
+/* ---------- a marca (todos os temas) ----------
+   Contida no que sobra ao lado dos anéis (container): sem espaço, some em vez de empurrar as abas. */
+.bs-marca{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;height:24px;
+  container-type:inline-size;pointer-events:none;user-select:none}
+.bs-nome{display:none;align-items:center;gap:7px;margin-right:18px;white-space:nowrap;
+  font:700 14px/24px var(--font-sans);letter-spacing:-.025em;color:var(--label-1)}
+.bs-nome i{font-style:normal;font-weight:400;color:var(--label-2);margin-left:-3px}
+.bs-nome::before{content:"";flex:none;width:20px;height:20px;background:var(--bs-placas,none) center/contain no-repeat}
+@container (min-width:150px){.bs-nome{display:flex}}
+:root{--bs-placas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-linejoin='round' stroke-width='1.5'%3E%3Cpath d='M12 11.2l9 4.6-9 4.7-9-4.7z' fill='%23fff' stroke='%237a808d'/%3E%3Cpath d='M12 7.2l9 4.6-9 4.7-9-4.7z' fill='%23fff' stroke='%237a808d'/%3E%3Cpath d='M12 3l9 4.6-9 4.7-9-4.7z' fill='%23006dec' stroke='%23006dec'/%3E%3C/svg%3E")}
+
+/* ---------- cores ---------- */
+html:is([data-theme="light"],[data-theme="dark"]){
+  --font-sans:"Geist",-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",sans-serif;
+  --r-panel:20px; --r-flutua:18px; --r-cartao:16px; --r-modal:24px; --r-control:10px;
+  --blur-glass:saturate(170%) blur(22px);
+}
+html[data-theme="light"]{
+  --bg-window:#f4f6f9; --bg-canvas:#f4f6f9; --bg-content:#ffffff; --bg-grouped:#f4f6f9; --bg-elevated:#ffffff; --code-bg:#f4f6f9;
+  --lateral-cor:#ffffff; --bg-sidebar:rgba(255,255,255,.58); --vidro-barra:transparent;
+  --glass-regular:rgba(255,255,255,.76); --vidro-modal:rgba(255,255,255,.88); --glass-edge:rgba(18,28,52,.10);
+  --label-1:#12161f; --label-2:#585e69; --label-3:#7a808d; --label-4:rgba(18,28,52,.26);
+  --fill-1:rgba(18,32,64,.085); --fill-2:rgba(18,32,64,.058); --fill-3:rgba(18,32,64,.038); --fill-4:rgba(18,32,64,.02);
+  --separator:rgba(18,28,52,.09); --separator-strong:rgba(18,28,52,.16);
+  --accent:#006dec; --accent-text:#0054cb; --primario:#006dec; --primario-hover:#1a7df2;
+  --bs-tinta:#12161f; --bs-sobre-tinta:#ffffff; --bs-realce:#ddecff; --bs-realce-txt:#0054cb;
+  --bs-brilho:rgba(255,255,255,.9); --bs-grade:rgba(18,28,52,.065); --bs-aura-1:rgba(0,109,236,.20); --bs-aura-2:rgba(150,84,220,.15);
+  --bs-ilha:rgba(255,255,255,.74); --bs-placa:#ffffff; --bs-lado:#dfe5ee; --bs-fio-placa:rgba(0,109,236,.42);
+  --shadow-float:0 1px 1px rgba(18,28,52,.04),0 18px 40px -18px rgba(18,36,84,.28),0 0 0 .5px rgba(18,28,52,.12);
+  --shadow-window:0 1px 1px rgba(18,28,52,.04),0 40px 90px -30px rgba(18,36,84,.40),0 0 0 .5px rgba(18,28,52,.12);
+  --bs-sombra:0 1px 1px rgba(18,28,52,.03),0 24px 48px -30px rgba(18,36,84,.26);
+}
+html[data-theme="dark"]{
+  --bg-window:#05060c; --bg-canvas:#05060c; --bg-content:#0d1018; --bg-grouped:#151a24; --bg-elevated:#181c26; --code-bg:#080a11;
+  --lateral-cor:#10141e; --bg-sidebar:rgba(20,26,40,.58); --vidro-barra:transparent;
+  --glass-regular:rgba(24,30,44,.76); --vidro-modal:rgba(18,23,35,.90); --glass-edge:rgba(190,212,255,.13);
+  --label-1:#f4f5f8; --label-2:#a2a8b3; --label-3:#7f8695; --label-4:rgba(214,226,255,.22);
+  --fill-1:rgba(190,212,255,.13); --fill-2:rgba(190,212,255,.085); --fill-3:rgba(190,212,255,.055); --fill-4:rgba(190,212,255,.03);
+  --control-selected:rgba(190,212,255,.18); --separator:rgba(190,212,255,.10); --separator-strong:rgba(190,212,255,.18);
+  --accent:#4192ff; --accent-text:#7fb6ff; --primario:#006dec; --primario-hover:#1a7df2;
+  --bs-tinta:#f4f5f8; --bs-sobre-tinta:#0d1018; --bs-realce:#112b50; --bs-realce-txt:#add3ff;
+  --bs-brilho:rgba(255,255,255,.08); --bs-grade:rgba(190,212,255,.06); --bs-aura-1:rgba(30,110,255,.26); --bs-aura-2:rgba(140,80,230,.17);
+  --bs-ilha:rgba(26,33,50,.72); --bs-placa:#1b2232; --bs-lado:#0a0d15; --bs-fio-placa:rgba(65,146,255,.55);
+  --shadow-float:0 1px 1px rgba(0,0,0,.3),0 20px 44px -18px rgba(0,0,0,.75),0 0 0 .5px rgba(190,212,255,.16);
+  --shadow-window:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 .5px rgba(190,212,255,.16);
+  --bs-sombra:0 1px 1px rgba(0,0,0,.3),0 30px 60px -30px rgba(0,0,0,.75);
+}
+html.vidro-tonalizado[data-theme="light"]{--glass-regular:rgba(255,255,255,.98);--vidro-modal:#ffffff;--bg-sidebar:rgba(255,255,255,.97);--vidro-barra:transparent;--bs-ilha:#ffffff}
+html.vidro-tonalizado[data-theme="dark"]{--glass-regular:rgba(22,28,41,.98);--vidro-modal:#121723;--bg-sidebar:rgba(16,20,30,.98);--vidro-barra:transparent;--bs-ilha:#1a2132}
+
+html:is([data-theme="light"],[data-theme="dark"]){
+
+  /* ---------- fundo: brilho nos cantos e grade que some ---------- */
+  & body{background:
+    radial-gradient(62rem 34rem at 14% -10%,var(--bs-aura-1),transparent 64%),
+    radial-gradient(48rem 32rem at 98% -8%,var(--bs-aura-2),transparent 62%),
+    radial-gradient(40rem 26rem at 0% 108%,color-mix(in srgb,var(--bs-aura-1) 55%,transparent),transparent 66%),
+    var(--bg-canvas)}
+  & body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(var(--bs-grade) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--bs-grade) 1px,transparent 1px) 0 0/44px 44px;
+    -webkit-mask-image:radial-gradient(72rem 42rem at 24% 0%,#000,transparent 78%);mask-image:radial-gradient(72rem 42rem at 24% 0%,#000,transparent 78%)}
+  & :is(#shell,.espaco,#panes){background:transparent}
+  & :is(#abasTopo,#activitybar){background:var(--vidro-barra);-webkit-backdrop-filter:none;backdrop-filter:none}
+  & #dragbar.hidden + #panes{border-left-color:transparent}
+
+  /* ---------- barra de cima: a ilha de vidro com as abas em pílula ---------- */
+  & #abasCentro{position:relative;isolation:isolate}
+  & #abasCentro::before{content:"";position:absolute;z-index:-1;inset:-4px -5px;border-radius:999px;background:var(--bs-ilha);
+    -webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass);
+    box-shadow:inset 0 0 0 1px var(--separator),inset 0 1px 0 var(--bs-brilho),var(--bs-sombra)}
+  /* aba aberta: pílula de tinta, como o item ativo da referência. As cores de dentro viram junto. */
+  & :is(.aba.ativa,.aba-provisoria){background:var(--bs-tinta);color:var(--bs-sobre-tinta);
+    --label-1:var(--bs-sobre-tinta);--label-2:color-mix(in srgb,var(--bs-sobre-tinta) 74%,transparent);
+    --label-3:color-mix(in srgb,var(--bs-sobre-tinta) 66%,transparent);
+    --fill-1:color-mix(in srgb,var(--bs-sobre-tinta) 24%,transparent);--fill-2:color-mix(in srgb,var(--bs-sobre-tinta) 16%,transparent)}
+  & .aba.ativa:hover{background:color-mix(in srgb,var(--bs-tinta) 90%,var(--accent))}
+  & body:has(> #novaAba:not(.hidden)) .aba.ativa{background:transparent;color:var(--bs-tinta);--label-3:inherit}
+  & #abasTopo .aba-mais.canto{background:var(--bs-realce);color:var(--bs-realce-txt);font-weight:500}
+  & #abasTopo .aba-mais.canto:hover{background:color-mix(in srgb,var(--bs-realce) 86%,var(--accent));color:var(--bs-realce-txt)}
+  & .ut-feito{stroke:var(--accent)}
+
+  /* ---------- barra de ícones: traço fino, ativo no realce azul ---------- */
+  & #activitybar .act{border-radius:11px}
+  & #activitybar .act svg :is(path,rect,circle,g):not([stroke="none"]),
+  & :is(.cmp-bar,.side-view,.hd-lado,#abasTopo) .ic :is(path,rect,circle,line,polyline,g):not([stroke="none"]){stroke-width:1.15}
+  & .p-send .ic :is(path,g){stroke-width:1.5}
+  & #activitybar .act.active{background:var(--bs-realce);color:var(--bs-realce-txt);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 16%,transparent)}
+  & #activitybar::after{content:"";flex:none;width:24px;height:24px;margin:auto 0 16px;background:var(--bs-placas) center/contain no-repeat}
+
+  /* ---------- lateral: placa de vidro ---------- */
+  & #sidebar{background:var(--bg-sidebar);border-left-color:transparent;
+    box-shadow:inset 0 0 0 1px var(--separator),inset 0 1px 0 var(--bs-brilho),var(--bs-sombra)}
+  & .side-head{font:700 18px/20px var(--font-sans);letter-spacing:-.03em}
+  & .side-view[data-view="settings"] .side-head > span:first-child{font:700 20px/22px var(--font-sans);letter-spacing:-.035em}
+  & .new-chat{background:var(--bs-placa);box-shadow:inset 0 0 0 1px var(--separator),0 1px 2px rgba(18,28,52,.05);font-weight:500}
+  & .new-chat:hover{background:var(--bs-realce);color:var(--bs-realce-txt)}
+  & .new-chat .ic{color:var(--accent)}
+  & :is(.hist-cab,.aj-gtit){font:600 10.5px/14px var(--font-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--label-2)}
+  & #sidebar .hist-cab{background:color-mix(in srgb,var(--lateral-cor) 10%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  &.vidro-tonalizado #sidebar .hist-cab{background:var(--lateral-cor)}
+  & .hist-item.no-foco{background:var(--bs-realce);color:var(--bs-realce-txt)}
+
+  /* ---------- Ajustes: listas agrupadas em cartões ---------- */
+  & .side-view[data-view="settings"] .aj-gtit{font:600 10.5px/16px var(--font-sans);color:var(--label-2)}
+  & .side-view[data-view="settings"] .aj-cartao{border-radius:16px;background:var(--bs-placa);
+    box-shadow:inset 0 0 0 1px var(--separator),inset 0 1px 0 var(--bs-brilho),var(--bs-sombra)}
+  & .side-view[data-view="settings"] .aj + .aj:not(.aj-filho)::before{right:12px}
+  & .chave input:checked{background:var(--accent)}
+  & .mini-op.on .mini-img{outline-color:var(--accent)}
+
+  /* ---------- painel de chat: placa ---------- */
+  & .espaco .pane:not(.ck-aceso){box-shadow:inset 0 0 0 1px var(--separator)}
+  & .pane.focus::after{border-width:1.5px;border-color:color-mix(in srgb,var(--accent) 52%,transparent)}
+  & .pn-txt{font:650 15px/20px var(--font-sans);letter-spacing:-.022em}
+  & .p-chave{border-radius:999px;box-shadow:inset 0 0 0 1px var(--separator)}
+  & .ch-lado{border-radius:999px}
+
+  /* ---------- mensagens ---------- */
+  & .msg.user .msg-body:not(:has(.me-txt)){padding:9px 15px;border-radius:20px;background:var(--primario);color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 24px -16px color-mix(in srgb,var(--primario) 80%,transparent);
+    --label-1:#fff;--label-2:rgba(255,255,255,.82);--label-3:rgba(255,255,255,.7);--accent-text:#fff;--fill-3:rgba(255,255,255,.18);
+    --separator:rgba(255,255,255,.25);--separator-strong:rgba(255,255,255,.5);--code-bg:rgba(0,0,0,.18)}
+  & .msg.user .msg-body ::selection,& .msg.user .msg-body::selection{background:rgba(255,255,255,.35);color:#fff}
+  & .msg.bot .msg-body{font:400 15px/24px var(--font-sans);letter-spacing:-.006em}
+  & .msg.bot .msg-body :is(h1,h2){font:680 21px/27px var(--font-sans);letter-spacing:-.032em}
+  & .msg.bot .msg-body h3{font:650 17px/23px var(--font-sans);letter-spacing:-.022em}
+  & .msg.bot .msg-body :is(h4,h5,h6){font:600 15px/24px var(--font-sans)}
+  & .msg.bot .msg-body li + li{margin-top:6px}
+  & .msg-body pre{border-radius:16px}
+  & .msg-body ol > li::before{color:var(--accent-text);font-weight:600}
+
+  /* ---------- caixa de escrever: cartão de vidro ---------- */
+  & .pane-cmp{box-shadow:inset 0 0 0 1px var(--separator),inset 0 1px 0 var(--bs-brilho),0 1px 2px rgba(18,28,52,.05),0 18px 38px -20px rgba(18,36,84,.34)}
+  & .pane.focus .pane-cmp:focus-within{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),
+    0 0 0 4px color-mix(in srgb,var(--accent) 9%,transparent),0 18px 38px -20px color-mix(in srgb,var(--accent) 46%,transparent)}
+  & .cmp-bar :is(.cb,.p-model,.modo-btn,.p-compactar){border-radius:999px}
+  & .p-input::placeholder{color:var(--label-3)}
+
+  /* ---------- memória da conversa e cartões de uso ---------- */
+  & :is(#memoriaConversa,#usoCartao){box-shadow:var(--shadow-float),inset 0 0 0 1px var(--glass-edge),inset 0 1px 0 var(--bs-brilho)}
+  & #memoriaConversa:not([data-nivel="medio"],[data-nivel="alto"]) .mc-barra span{background:var(--accent)}
+  & #memoriaConversa .mc-tit{font-weight:650;letter-spacing:-.02em}
+  & #memoriaConversa .mc-resumir{border-radius:999px;background:var(--bs-realce);color:var(--bs-realce-txt)}
+
+  /* ---------- conversa nova: a capa ----------
+     O logo da IA fica no mesmo ponto, agora em cima das placas empilhadas. Os textos são enfeite (pseudo-elemento):
+     não entram no DOM nem no copiar. Painel baixo: só o logo. O Estudar tem o texto dele e fica de fora. */
+  & .espaco .pane:has(> .pane-chat > .pane-empty){background:
+      radial-gradient(34rem 22rem at 16% -6%,color-mix(in srgb,var(--bs-aura-1) 78%,transparent),transparent 70%),
+      radial-gradient(30rem 20rem at 100% 0%,color-mix(in srgb,var(--bs-aura-2) 80%,transparent),transparent 68%),var(--bg-content);
+    & > :is(.pane-hd,.pane-nome){background:transparent}
+    & > .pane-nome::after{content:none}
+  }
+  & .espaco .pane-empty{position:relative;container-type:size}
+  & .espaco .pe-logo{position:relative;isolation:isolate}
+  & .espaco .pe-logo::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:104px;height:104px;margin:-52px;border-radius:24px;
+    transform:rotateX(56deg) rotateZ(45deg);background:var(--bs-placa);
+    box-shadow:inset 0 0 0 1px var(--bs-fio-placa),4px 4px 0 var(--bs-lado),15px 15px 0 -1px var(--bs-placa),15px 15px 0 0 var(--bs-fio-placa),
+      19px 19px 0 0 var(--bs-lado),30px 30px 0 -1px var(--primario),34px 34px 0 -1px color-mix(in srgb,var(--primario) 70%,#000),
+      60px 60px 50px -12px color-mix(in srgb,var(--primario) 38%,transparent)}
+  & .espaco .pane-empty::before,& .espaco .pane-empty::after,& .espaco .pe-logo::after{display:none;position:absolute;text-align:center}
+  @container (min-height:380px){
+    & .espaco .pe-logo::after{content:"Backstage OS";display:block;left:50%;bottom:calc(100% + 58px);transform:translateX(-50%);
+      padding:5px 13px;border-radius:999px;background:var(--bs-realce);color:var(--bs-realce-txt);font:600 12.5px/16px var(--font-sans);letter-spacing:-.01em;white-space:nowrap}
+    & .espaco .pane-empty::before{content:"O que vamos fazer agora?";display:block;left:0;right:0;top:calc(50% + 92px);
+      font:700 clamp(24px,6.2cqi,46px)/1.06 var(--font-sans);letter-spacing:-.042em;color:var(--label-1);text-wrap:balance}
+    & .espaco .pane-empty::after{content:"Escreva o pedido aqui embaixo.";display:block;left:0;right:0;top:calc(50% + 104px + clamp(24px,6.2cqi,46px));
+      font:400 clamp(14px,2.4cqi,17px)/1.5 var(--font-sans);color:var(--label-2)}
+  }
+}
+html[data-theme="dark"] .espaco .pane:has(> .pane-chat > .pane-empty){background-color:var(--bg-content)}
+
+@media (prefers-reduced-transparency:reduce){
+  html:is([data-theme="light"],[data-theme="dark"]) #abasCentro::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+}

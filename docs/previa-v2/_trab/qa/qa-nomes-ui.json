@@ -1,0 +1,35 @@
+{
+  "tipo": "Chromium real; motores e geração simulados; persistência main real com disco falso",
+  "resultados": [
+    {
+      "engine": "claude",
+      "titulo": "Criativos Manual Claude",
+      "lista": true,
+      "persistencia": true,
+      "antesAck": "Faxina do Mac"
+    },
+    {
+      "engine": "codex",
+      "titulo": "Criativos Manual Claude",
+      "lista": true,
+      "persistencia": true,
+      "antesAck": "Faxina do Mac"
+    },
+    {
+      "engine": "gemini",
+      "titulo": "Criativos Manual Claude",
+      "lista": true,
+      "persistencia": true,
+      "antesAck": "Faxina do Mac"
+    },
+    {
+      "engine": "grok",
+      "titulo": "Criativos Manual Claude",
+      "lista": true,
+      "persistencia": true,
+      "antesAck": "Faxina do Mac"
+    }
+  ],
+  "manualProtegido": true,
+  "erros": []
+}

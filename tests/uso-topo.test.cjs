@@ -102,7 +102,8 @@ test('"Renova" diz o dia e a hora, como no Codenotch', () => {
 });
 
 test('anéis na barra de cima: IAs à esquerda, computador à direita, fora da área de arrastar', () => {
-  assert.match(html, /<div id="abasEsq">\s*<div id="usoTopo"><\/div>\s*<\/div>/);
+  assert.match(html, /<div id="abasEsq">\s*<div id="usoTopo"><\/div>\s*<div class="bs-marca" hidden><span class="bs-nome">Backstage <i>OS<\/i><\/span><\/div>\s*<\/div>/,
+    'anéis primeiro; depois só a marca, que nasce escondida e quem mostra é o redesign/backstage.css');
   assert.match(html, /<div id="abasDir">\s*<div id="usoPc"><\/div>\s*<button[^>]*id="btnNovoChat"/);
   assert.equal(html.match(/id="uso(?:Topo|Pc)"/g).length, 2);
   assert.match(css, /#usoPc\{[^}]*-webkit-app-region:no-drag/);

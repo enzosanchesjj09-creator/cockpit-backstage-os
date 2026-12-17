@@ -1,0 +1,6616 @@
+{
+ "clara-1440/0-nova-aba": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   663.3,
+   20,
+   0,
+   0
+  ],
+  ".aba.ativa": null,
+  "#btnNovaAba": [
+   752.7,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": null,
+  ".pane-hd": null,
+  ".p-chave": null,
+  ".p-compactar": null,
+  ".p-close": null,
+  ".pane-nome": null,
+  ".pane-chat": null,
+  ".pane-cmp": null,
+  ".p-input": null,
+  ".cmp-bar": null,
+  ".p-send": null,
+  ".p-modo": null,
+  ".p-model": null,
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clara-1440/1-vazio": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   59,
+   46,
+   1375,
+   848
+  ],
+  ".pane-hd": [
+   59,
+   46,
+   1375,
+   36
+  ],
+  ".p-chave": [
+   719.5,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   59,
+   82,
+   1375,
+   32
+  ],
+  ".pane-chat": [
+   59,
+   114,
+   1375,
+   699
+  ],
+  ".pane-cmp": [
+   67,
+   813,
+   1359,
+   73
+  ],
+  ".p-input": [
+   79,
+   823,
+   1335,
+   21
+  ],
+  ".cmp-bar": [
+   73,
+   852,
+   1347,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   396.5,
+   124,
+   700,
+   600
+  ],
+  ".pe-logo": [
+   728.5,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "clara-1440/2-vazio-lateral": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   540,
+   124,
+   700,
+   600
+  ],
+  ".pe-logo": [
+   872,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "clara-1440/3-chat": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clara-1440/4-memoria": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": [
+   1156,
+   81,
+   240,
+   106
+  ]
+ },
+ "clara-1440/5-ajustes": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   48
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": [
+   59,
+   94,
+   280,
+   800
+  ],
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clara-1440/6-atividade": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   50
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clara-1440/7-dois": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   50
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   541.5,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   541.5,
+   36
+  ],
+  ".p-chave": [
+   589.8,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   827.5,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   857.5,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   541.5,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   541.5,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   525.5,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   501.5,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   513.5,
+   28
+  ],
+  ".p-send": [
+   847.5,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   819.5,
+   853,
+   24,
+   26
+  ],
+  ".p-model": [
+   767.5,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   908.5,
+   124,
+   509.5,
+   600
+  ],
+  ".pe-logo": [
+   1145.3,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "escura-1440/0-nova-aba": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   663.3,
+   20,
+   0,
+   0
+  ],
+  ".aba.ativa": null,
+  "#btnNovaAba": [
+   752.7,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": null,
+  ".pane-hd": null,
+  ".p-chave": null,
+  ".p-compactar": null,
+  ".p-close": null,
+  ".pane-nome": null,
+  ".pane-chat": null,
+  ".pane-cmp": null,
+  ".p-input": null,
+  ".cmp-bar": null,
+  ".p-send": null,
+  ".p-modo": null,
+  ".p-model": null,
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "escura-1440/1-vazio": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   59,
+   46,
+   1375,
+   848
+  ],
+  ".pane-hd": [
+   59,
+   46,
+   1375,
+   36
+  ],
+  ".p-chave": [
+   719.5,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   59,
+   82,
+   1375,
+   32
+  ],
+  ".pane-chat": [
+   59,
+   114,
+   1375,
+   699
+  ],
+  ".pane-cmp": [
+   67,
+   813,
+   1359,
+   73
+  ],
+  ".p-input": [
+   79,
+   823,
+   1335,
+   21
+  ],
+  ".cmp-bar": [
+   73,
+   852,
+   1347,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   396.5,
+   124,
+   700,
+   600
+  ],
+  ".pe-logo": [
+   728.5,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "escura-1440/2-vazio-lateral": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   540,
+   124,
+   700,
+   600
+  ],
+  ".pe-logo": [
+   872,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "escura-1440/3-chat": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "escura-1440/4-memoria": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": [
+   1156,
+   81,
+   240,
+   106
+  ]
+ },
+ "escura-1440/5-ajustes": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   48
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": [
+   59,
+   94,
+   280,
+   800
+  ],
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "escura-1440/6-atividade": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   50
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "escura-1440/7-dois": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1166.8,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1366.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   50
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   541.5,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   541.5,
+   36
+  ],
+  ".p-chave": [
+   589.8,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   827.5,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   857.5,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   541.5,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   541.5,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   525.5,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   501.5,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   513.5,
+   28
+  ],
+  ".p-send": [
+   847.5,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   819.5,
+   853,
+   24,
+   26
+  ],
+  ".p-model": [
+   767.5,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   908.5,
+   124,
+   509.5,
+   600
+  ],
+  ".pe-logo": [
+   1145.3,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "clara-960/1-vazio": {
+  "#abasTopo": [
+   0,
+   0,
+   960,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   56,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   26,
+   26
+  ],
+  "#abasLista": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   517.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   784.7,
+   7,
+   86,
+   26
+  ],
+  "#btnNovoChat": [
+   886.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   600
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   59,
+   46,
+   895,
+   588
+  ],
+  ".pane-hd": [
+   59,
+   46,
+   895,
+   36
+  ],
+  ".p-chave": [
+   479.5,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   894,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   924,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   59,
+   82,
+   895,
+   32
+  ],
+  ".pane-chat": [
+   59,
+   114,
+   895,
+   439
+  ],
+  ".pane-cmp": [
+   67,
+   553,
+   879,
+   73
+  ],
+  ".p-input": [
+   79,
+   563,
+   855,
+   21
+  ],
+  ".cmp-bar": [
+   73,
+   592,
+   867,
+   28
+  ],
+  ".p-send": [
+   914,
+   593,
+   26,
+   26
+  ],
+  ".p-modo": [
+   855.8,
+   593,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   803.8,
+   593,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   156.5,
+   124,
+   700,
+   401
+  ],
+  ".pe-logo": [
+   488.5,
+   306.5,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "clara-960/2-vazio-lateral": {
+  "#abasTopo": [
+   0,
+   0,
+   960,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   56,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   26,
+   26
+  ],
+  "#abasLista": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   517.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   784.7,
+   7,
+   86,
+   26
+  ],
+  "#btnNovoChat": [
+   886.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   600
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   588
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   456
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   608,
+   588
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   608,
+   36
+  ],
+  ".p-chave": [
+   623,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   894,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   924,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   608,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   608,
+   439
+  ],
+  ".pane-cmp": [
+   354,
+   553,
+   592,
+   73
+  ],
+  ".p-input": [
+   366,
+   563,
+   568,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   592,
+   580,
+   28
+  ],
+  ".p-send": [
+   914,
+   593,
+   26,
+   26
+  ],
+  ".p-modo": [
+   855.8,
+   593,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   803.8,
+   593,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   374,
+   124,
+   552,
+   401
+  ],
+  ".pe-logo": [
+   632,
+   306.5,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "clara-960/3-chat": {
+  "#abasTopo": [
+   0,
+   0,
+   960,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   56,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   26,
+   26
+  ],
+  "#abasLista": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   517.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   784.7,
+   7,
+   86,
+   26
+  ],
+  "#btnNovoChat": [
+   886.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   600
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   588
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   456
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   608,
+   588
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   608,
+   36
+  ],
+  ".p-chave": [
+   623,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   894,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   924,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   608,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   608,
+   439
+  ],
+  ".pane-cmp": [
+   354,
+   553,
+   592,
+   73
+  ],
+  ".p-input": [
+   366,
+   563,
+   568,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   592,
+   580,
+   28
+  ],
+  ".p-send": [
+   914,
+   593,
+   26,
+   26
+  ],
+  ".p-modo": [
+   855.8,
+   593,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   803.8,
+   593,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clara-960/4-memoria": {
+  "#abasTopo": [
+   0,
+   0,
+   960,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   56,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   26,
+   26
+  ],
+  "#abasLista": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   517.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   784.7,
+   7,
+   86,
+   26
+  ],
+  "#btnNovoChat": [
+   886.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   600
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   588
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   456
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   608,
+   588
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   608,
+   36
+  ],
+  ".p-chave": [
+   623,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   894,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   924,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   608,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   608,
+   439
+  ],
+  ".pane-cmp": [
+   354,
+   553,
+   592,
+   73
+  ],
+  ".p-input": [
+   366,
+   563,
+   568,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   592,
+   580,
+   28
+  ],
+  ".p-send": [
+   914,
+   593,
+   26,
+   26
+  ],
+  ".p-modo": [
+   855.8,
+   593,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   803.8,
+   593,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": [
+   676,
+   81,
+   240,
+   106
+  ]
+ },
+ "clara-960/5-ajustes": {
+  "#abasTopo": [
+   0,
+   0,
+   960,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   56,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   26,
+   26
+  ],
+  "#abasLista": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   517.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   784.7,
+   7,
+   86,
+   26
+  ],
+  "#btnNovoChat": [
+   886.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   600
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   588
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   48
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": [
+   59,
+   94,
+   280,
+   540
+  ],
+  ".pane": [
+   346,
+   46,
+   608,
+   588
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   608,
+   36
+  ],
+  ".p-chave": [
+   623,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   894,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   924,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   608,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   608,
+   439
+  ],
+  ".pane-cmp": [
+   354,
+   553,
+   592,
+   73
+  ],
+  ".p-input": [
+   366,
+   563,
+   568,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   592,
+   580,
+   28
+  ],
+  ".p-send": [
+   914,
+   593,
+   26,
+   26
+  ],
+  ".p-modo": [
+   855.8,
+   593,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   803.8,
+   593,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clara-960/7-dois": {
+  "#abasTopo": [
+   0,
+   0,
+   960,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   56,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   26,
+   26
+  ],
+  "#abasLista": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   418.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   517.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   784.7,
+   7,
+   86,
+   26
+  ],
+  "#btnNovoChat": [
+   886.7,
+   8,
+   61.3,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   600
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   588
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   48
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": [
+   59,
+   94,
+   280,
+   540
+  ],
+  ".pane": [
+   145,
+   46,
+   402,
+   588
+  ],
+  ".pane-hd": [
+   145,
+   46,
+   402,
+   36
+  ],
+  ".p-chave": [
+   319,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   487,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   517,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   145,
+   82,
+   402,
+   32
+  ],
+  ".pane-chat": [
+   145,
+   114,
+   402,
+   439
+  ],
+  ".pane-cmp": [
+   153,
+   553,
+   386,
+   73
+  ],
+  ".p-input": [
+   165,
+   563,
+   362,
+   21
+  ],
+  ".cmp-bar": [
+   159,
+   592,
+   374,
+   28
+  ],
+  ".p-send": [
+   507,
+   593,
+   26,
+   26
+  ],
+  ".p-modo": [
+   479,
+   593,
+   24,
+   26
+  ],
+  ".p-model": [
+   427,
+   593,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   568,
+   124,
+   370,
+   401
+  ],
+  ".pe-logo": [
+   735,
+   306.5,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "jornal-1440/0-nova-aba": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   663.3,
+   20,
+   0,
+   0
+  ],
+  ".aba.ativa": null,
+  "#btnNovaAba": [
+   752.7,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": null,
+  ".pane-hd": null,
+  ".p-chave": null,
+  ".p-compactar": null,
+  ".p-close": null,
+  ".pane-nome": null,
+  ".pane-chat": null,
+  ".pane-cmp": null,
+  ".p-input": null,
+  ".cmp-bar": null,
+  ".p-send": null,
+  ".p-modo": null,
+  ".p-model": null,
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "jornal-1440/1-vazio": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   59,
+   46,
+   1375,
+   848
+  ],
+  ".pane-hd": [
+   59,
+   46,
+   1375,
+   36
+  ],
+  ".p-chave": [
+   719.5,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   59,
+   82,
+   1375,
+   32
+  ],
+  ".pane-chat": [
+   59,
+   114,
+   1375,
+   699
+  ],
+  ".pane-cmp": [
+   67,
+   813,
+   1359,
+   73
+  ],
+  ".p-input": [
+   79,
+   823,
+   1335,
+   21
+  ],
+  ".cmp-bar": [
+   73,
+   852,
+   1347,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   396.5,
+   124,
+   700,
+   600
+  ],
+  ".pe-logo": [
+   728.5,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "jornal-1440/2-vazio-lateral": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   540,
+   124,
+   700,
+   600
+  ],
+  ".pe-logo": [
+   872,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "jornal-1440/3-chat": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "jornal-1440/4-memoria": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": [
+   1156,
+   81,
+   240,
+   106
+  ]
+ },
+ "jornal-1440/5-ajustes": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   48
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": [
+   59,
+   94,
+   280,
+   800
+  ],
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "jornal-1440/6-atividade": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   50
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "jornal-1440/7-dois": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   50
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   541.5,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   541.5,
+   36
+  ],
+  ".p-chave": [
+   589.8,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   827.5,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   857.5,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   541.5,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   541.5,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   525.5,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   501.5,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   513.5,
+   28
+  ],
+  ".p-send": [
+   847.5,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   819.5,
+   853,
+   24,
+   26
+  ],
+  ".p-model": [
+   767.5,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   908.5,
+   124,
+   509.5,
+   600
+  ],
+  ".pe-logo": [
+   1145.3,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "clarahc-1440/0-nova-aba": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   663.3,
+   20,
+   0,
+   0
+  ],
+  ".aba.ativa": null,
+  "#btnNovaAba": [
+   752.7,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": null,
+  ".pane-hd": null,
+  ".p-chave": null,
+  ".p-compactar": null,
+  ".p-close": null,
+  ".pane-nome": null,
+  ".pane-chat": null,
+  ".pane-cmp": null,
+  ".p-input": null,
+  ".cmp-bar": null,
+  ".p-send": null,
+  ".p-modo": null,
+  ".p-model": null,
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clarahc-1440/1-vazio": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": null,
+  ".side-view:not(.hidden) .side-head": null,
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": null,
+  ".pane": [
+   59,
+   46,
+   1375,
+   848
+  ],
+  ".pane-hd": [
+   59,
+   46,
+   1375,
+   36
+  ],
+  ".p-chave": [
+   719.5,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   59,
+   82,
+   1375,
+   32
+  ],
+  ".pane-chat": [
+   59,
+   114,
+   1375,
+   699
+  ],
+  ".pane-cmp": [
+   67,
+   813,
+   1359,
+   73
+  ],
+  ".p-input": [
+   79,
+   823,
+   1335,
+   21
+  ],
+  ".cmp-bar": [
+   73,
+   852,
+   1347,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   396.5,
+   124,
+   700,
+   600
+  ],
+  ".pe-logo": [
+   728.5,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "clarahc-1440/2-vazio-lateral": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   540,
+   124,
+   700,
+   600
+  ],
+  ".pe-logo": [
+   872,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ },
+ "clarahc-1440/3-chat": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clarahc-1440/4-memoria": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   46
+  ],
+  ".side-view:not(.hidden) .new-chat": [
+   67,
+   94,
+   264,
+   28
+  ],
+  "#histTodas": [
+   59,
+   164,
+   280,
+   716
+  ],
+  "#histTodas .hist-item": [
+   67,
+   194,
+   264,
+   28
+  ],
+  ".settings": null,
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": [
+   1156,
+   81,
+   240,
+   106
+  ]
+ },
+ "clarahc-1440/5-ajustes": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   48
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": [
+   59,
+   94,
+   280,
+   800
+  ],
+  ".pane": [
+   346,
+   46,
+   1088,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   1088,
+   36
+  ],
+  ".p-chave": [
+   863,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   1374,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   1404,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   1088,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   1088,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   1072,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   1048,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   1060,
+   28
+  ],
+  ".p-send": [
+   1394,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   1335.8,
+   853,
+   54.2,
+   26
+  ],
+  ".p-model": [
+   1283.8,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": null,
+  ".pe-logo": null,
+  "#memoriaConversa": null
+ },
+ "clarahc-1440/7-dois": {
+  "#abasTopo": [
+   0,
+   0,
+   1440,
+   40
+  ],
+  "#usoTopo": [
+   86,
+   7,
+   89.8,
+   26
+  ],
+  "#usoTopo .ut-ia": [
+   86,
+   7,
+   42.9,
+   26
+  ],
+  "#abasLista": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  ".aba.ativa": [
+   658.1,
+   8,
+   93.7,
+   24
+  ],
+  "#btnNovaAba": [
+   757.9,
+   8,
+   24,
+   24
+  ],
+  "#usoPc": [
+   1167.4,
+   7,
+   184,
+   26
+  ],
+  "#btnNovoChat": [
+   1367.4,
+   8,
+   60.6,
+   24
+  ],
+  "#activitybar": [
+   0,
+   40,
+   52,
+   860
+  ],
+  ".act[data-view=conversas]": [
+   10,
+   46,
+   32,
+   32
+  ],
+  ".act[data-view=settings]": [
+   10,
+   99,
+   32,
+   32
+  ],
+  ".act[data-view=robos]": [
+   10,
+   135,
+   32,
+   32
+  ],
+  ".act[data-view=atividade]": [
+   10,
+   171,
+   32,
+   32
+  ],
+  "#sidebar": [
+   58,
+   46,
+   281,
+   848
+  ],
+  ".side-view:not(.hidden) .side-head": [
+   59,
+   46,
+   280,
+   48
+  ],
+  ".side-view:not(.hidden) .new-chat": null,
+  "#histTodas": null,
+  "#histTodas .hist-item": null,
+  ".settings": [
+   59,
+   94,
+   280,
+   800
+  ],
+  ".pane": [
+   346,
+   46,
+   541.5,
+   848
+  ],
+  ".pane-hd": [
+   346,
+   46,
+   541.5,
+   36
+  ],
+  ".p-chave": [
+   589.8,
+   51,
+   56,
+   26
+  ],
+  ".p-compactar": [
+   827.5,
+   53,
+   22,
+   22
+  ],
+  ".p-close": [
+   857.5,
+   53,
+   22,
+   22
+  ],
+  ".pane-nome": [
+   346,
+   82,
+   541.5,
+   32
+  ],
+  ".pane-chat": [
+   346,
+   114,
+   541.5,
+   699
+  ],
+  ".pane-cmp": [
+   354,
+   813,
+   525.5,
+   73
+  ],
+  ".p-input": [
+   366,
+   823,
+   501.5,
+   21
+  ],
+  ".cmp-bar": [
+   360,
+   852,
+   513.5,
+   28
+  ],
+  ".p-send": [
+   847.5,
+   853,
+   26,
+   26
+  ],
+  ".p-modo": [
+   819.5,
+   853,
+   24,
+   26
+  ],
+  ".p-model": [
+   767.5,
+   853,
+   26,
+   26
+  ],
+  ".pane-empty": [
+   908.5,
+   124,
+   509.5,
+   600
+  ],
+  ".pe-logo": [
+   1145.3,
+   406,
+   36,
+   36
+  ],
+  "#memoriaConversa": null
+ }
+}

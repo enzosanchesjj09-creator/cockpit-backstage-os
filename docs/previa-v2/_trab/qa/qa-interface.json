@@ -1,0 +1,129 @@
+{
+  "tipo": "Navegador real, motores simulados",
+  "resultados": [
+    {
+      "tela": "desktop",
+      "envio": true,
+      "resposta": true,
+      "quadro": {
+        "gesto": "mouse",
+        "pecas": 1,
+        "coresDesenhadas": 80,
+        "desfazer": true,
+        "refazer": true,
+        "paleta": {
+          "coresAcessiveis": 6,
+          "preenchimento": true,
+          "espessura": true,
+          "rolagem": {
+            "horizontal": 0,
+            "vertical": 0,
+            "larguraVisivel": 44,
+            "larguraTotal": 44,
+            "alturaVisivel": 690,
+            "alturaTotal": 775
+          }
+        }
+      },
+      "ajustes": true,
+      "largura": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "erros": []
+    },
+    {
+      "tela": "celular-390",
+      "envio": true,
+      "resposta": true,
+      "quadro": {
+        "gesto": "toque",
+        "pecas": 1,
+        "coresDesenhadas": 163,
+        "desfazer": true,
+        "refazer": true,
+        "paleta": {
+          "coresAcessiveis": 6,
+          "preenchimento": true,
+          "espessura": true,
+          "rolagem": {
+            "horizontal": 674,
+            "vertical": 0,
+            "larguraVisivel": 390,
+            "larguraTotal": 1112,
+            "alturaVisivel": 60,
+            "alturaTotal": 60
+          }
+        }
+      },
+      "ajustes": true,
+      "largura": {
+        "width": 390,
+        "scroll": 390
+      },
+      "erros": []
+    },
+    {
+      "tela": "celular-414",
+      "envio": true,
+      "resposta": true,
+      "quadro": {
+        "gesto": "toque",
+        "pecas": 1,
+        "coresDesenhadas": 165,
+        "desfazer": true,
+        "refazer": true,
+        "paleta": {
+          "coresAcessiveis": 6,
+          "preenchimento": true,
+          "espessura": true,
+          "rolagem": {
+            "horizontal": 662,
+            "vertical": 0,
+            "larguraVisivel": 414,
+            "larguraTotal": 1112,
+            "alturaVisivel": 60,
+            "alturaTotal": 60
+          }
+        }
+      },
+      "ajustes": true,
+      "largura": {
+        "width": 414,
+        "scroll": 414
+      },
+      "erros": []
+    },
+    {
+      "tela": "tablet",
+      "envio": true,
+      "resposta": true,
+      "quadro": {
+        "gesto": "toque",
+        "pecas": 1,
+        "coresDesenhadas": 83,
+        "desfazer": true,
+        "refazer": true,
+        "paleta": {
+          "coresAcessiveis": 6,
+          "preenchimento": true,
+          "espessura": true,
+          "rolagem": {
+            "horizontal": 344,
+            "vertical": 0,
+            "larguraVisivel": 768,
+            "larguraTotal": 1112,
+            "alturaVisivel": 60,
+            "alturaTotal": 60
+          }
+        }
+      },
+      "ajustes": true,
+      "largura": {
+        "width": 768,
+        "scroll": 768
+      },
+      "erros": []
+    }
+  ]
+}
