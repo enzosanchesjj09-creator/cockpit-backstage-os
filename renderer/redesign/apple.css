@@ -1,0 +1,96 @@
+/* ============ Acabamento Apple (tema) ============
+   Último CSS da página. Só cor, vidro, raio, sombra e foco: nenhuma medida, posição ou margem.
+   Vale em Claro e Escuro (e no Automático, que resolve para um dos dois). O Jornal e os temas de
+   contraste aumentado (-hc) ficam como estavam. Liquid Glass: o Tonalizado tem as cores dele aqui. */
+
+html:is([data-theme="light"],[data-theme="dark"]){
+  --r-panel:14px; --r-control:9px; --r-mini:9px;
+  --r-cartao:14px; --r-flutua:16px; --r-modal:20px; --r-pilula:980px;
+  --blur-glass:saturate(170%) blur(22px);
+  --primario:#0071e3; --primario-hover:#0077ed;      /* texto branco legível nos dois temas */
+  --anel-foco:0 0 0 1px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 40%,transparent);
+}
+html[data-theme="light"]{
+  --bg-window:#f5f5f7; --bg-canvas:#f5f5f7; --bg-content:#ffffff; --bg-grouped:#f5f5f7; --bg-elevated:#ffffff;
+  --code-bg:#f5f5f7;
+  --lateral-cor:#ffffff; --bg-sidebar:rgba(255,255,255,.72); --vidro-barra:rgba(245,245,247,.72);
+  --glass-regular:rgba(255,255,255,.78); --vidro-modal:rgba(255,255,255,.86); --glass-edge:rgba(0,0,0,.08);
+  --label-1:#1d1d1f; --label-2:#6e6e73; --label-3:#86868b;
+  --accent:#0071e3; --accent-text:#0066cc;
+  --shadow-float:0 4px 24px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.10);
+  --shadow-window:0 12px 48px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.10);
+}
+html[data-theme="dark"]{
+  --bg-window:#1d1d1f; --bg-canvas:#000000; --bg-content:#1d1d1f; --bg-grouped:#28282a; --bg-elevated:#2a2a2d;
+  --code-bg:#131314;
+  --lateral-cor:#28282b; --bg-sidebar:rgba(40,40,43,.72); --vidro-barra:rgba(29,29,31,.72);
+  --glass-regular:rgba(44,44,47,.76); --vidro-modal:rgba(40,40,43,.86); --glass-edge:rgba(255,255,255,.12);
+  --label-1:#f5f5f7; --label-2:#a1a1a6; --label-3:#86868b;
+  --accent:#2997ff; --accent-text:#2997ff;
+  --shadow-float:0 4px 24px rgba(0,0,0,.40),0 0 0 .5px rgba(255,255,255,.14);
+  --shadow-window:0 12px 48px rgba(0,0,0,.55),0 0 0 .5px rgba(255,255,255,.14);
+}
+html.vidro-tonalizado[data-theme="light"]{--glass-regular:rgba(255,255,255,.98);--vidro-modal:#ffffff;
+  --bg-sidebar:rgba(255,255,255,.98);--vidro-barra:rgba(245,245,247,.98)}
+html.vidro-tonalizado[data-theme="dark"]{--glass-regular:rgba(44,44,47,.98);--vidro-modal:#28282b;
+  --bg-sidebar:rgba(40,40,43,.98);--vidro-barra:rgba(29,29,31,.98)}
+
+html:is([data-theme="light"],[data-theme="dark"]){
+
+  /* ---------- vidro: barras ---------- */
+  & body{background:var(--bg-canvas)}
+  & :is(#abasTopo,#activitybar){background:var(--vidro-barra);
+    -webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass)}
+  & #sidebar{background:var(--bg-sidebar)}
+  /* o cabeçalho que gruda ao rolar é opaco, na cor em que a lateral aparece */
+  & #sidebar .hist-cab{background:color-mix(in srgb,var(--lateral-cor) 72%,var(--bg-canvas))}
+  &.vidro-tonalizado #sidebar .hist-cab{background:var(--lateral-cor)}
+
+  /* ---------- vidro: popovers e cartões flutuantes ---------- */
+  & :is(.side-pastas,.lt-indice,.lt-menu,.exp-menu,#linkEscolha,.qd-toast,#estudoPilula,.bt-responder,
+    .ul-contas,#usoCartao,#avisoConta,.aba-fantasma,.dica,.ef-tip){
+    background:var(--glass-regular);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass)}
+  & :is(.side-pastas,.lt-indice,.lt-menu,.exp-menu,#linkEscolha,.ul-contas,#avisoConta,.pop-global,.menu-fantasma,
+    .p-busca,.qd-ferramentas){border-radius:var(--r-cartao)}
+  & .modal.p-modal.como-menu > .modal-cx{border-radius:var(--r-cartao)}
+  & :is(#usoCartao,#estudoPop,#maisDetalhes,#roboAjuda,#memoriaConversa,.nt-pop){border-radius:18px}
+  & :is(.dica,.ef-tip){border-radius:10px}
+  & :is(.pane-cmp,.pane-perm,.pane-perguntas,.cx-pergunta){border-radius:var(--r-flutua)}
+
+  /* ---------- vidro: modais ---------- */
+  & :is(.na-cx,.at-cx,.ag-cx,.rc-cx,.modal.global > .modal-cx,.p-modal:not(.como-menu) > .modal-cx){
+    border-radius:var(--r-modal);background:var(--vidro-modal);
+    -webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass)}
+  /* leitura e desenho: fundo cheio, só o raio */
+  & :is(.qd-cx,#torreResposta .tr-cx){border-radius:var(--r-modal)}
+
+  /* ---------- cartões dentro da conversa ---------- */
+  & :is(.aj-cartao,.exec-card,.aviso-agente,.ec-baralho,.ec-baralho .ec-cartao,.vb-cartoes .ct-cartao){border-radius:var(--r-cartao)}
+  & :is(.msg-body pre,.msg-body table,.dif,.exec-bd,.vb,.msg.user .msg-body){border-radius:12px}
+
+  /* ---------- botões, chips, campos e linhas ---------- */
+  & :is(.rd-bt,.rd-bt-icone,.mi,.mo-btn,.co,.co-bt,.ct-acao,.cf-seg button,.na-onde,.na-atalho,.na-pasta,
+    .at-busca,.mo-x,.visor-abrir,.visor-x,.visor-marcar,.visor-leitor,.term-cancela,.term-link button,
+    .qd-mini,.qd-zoom-bt,.qd-fer,.qd-esp-bt,.qd-bt,.hist-item,.torre-item,.rot-item,.ri-acao,.grp-cab,.new-chat,
+    .side-filtro,.side-busca-cx,.sp-item,.aj-pop,.btn-wide,.ajc-bt,.ajc-ia,.aj-seg-bt,.cv-uso-entrar,.cv-erro,
+    .fx-acao,.fx-x,.act,.ut-ia,.ul-chefe,.ch-lado,.p-git,.p-close,.pb-bt,.p-estudos,.pp-no,.pp-sempre,.cont-chip,.sug-chip,
+    .cb,.p-model,.modo-btn,.p-compactar,.pq-op,.pq-outra,.pq-x,.sb-op,.md-levar,.md-x,.mo-chip,.menu-filtro,
+    .msg-acoes button,.bt-copiar,.me-bts button,.cx-acao,.dif-abrir,.dif-desfaz,.ag-x,.lt-bt,.lt-busca,.lt-menu-it,
+    .ltc-ler,.vb-bt,.tv-bt,.exp-item,.mp-nav-bt,.rev-nav-bt,.rev-barra button,.rc-x,.ep-min,.ep-x,.ep-bt,.ep-motor,
+    .layout-menu button,.mo-form input,.mo-form select,.rn-in,.na-caminho,.rev-endereco,.pn-input,.anx){border-radius:var(--r-control)}
+  & .cf-seg{border-radius:12px}
+
+  /* ---------- botão principal: pílula no acento ---------- */
+  & :is(.rd-bt.rd-principal,.na-ok,.pp-yes,.p-send,.pq-seguir.destaque,.plx-executar,.mo-btn.destaque,.co-bt.destaque,
+    .me-bts .destaque,.cx-acao.principal,.aj-conta .ajc-bt.destaque,.term-link.destaque button,.qd-mandar,.rc-primario,.mp-principal,.mp-oferta-bt,
+    .mn-caixa button,.est-revisar,.pt-volta){--accent:var(--primario);border-radius:var(--r-pilula)}
+  & :is(.rd-bt.rd-principal,.na-ok,.pp-yes,.pq-seguir.destaque,.plx-executar,.mo-btn.destaque,.co-bt.destaque,.me-bts .destaque,
+    .cx-acao.principal,.aj-conta .ajc-bt.destaque,.term-link.destaque button,.qd-mandar,.rc-primario,.est-revisar
+    ):hover:not(:disabled,:active,[aria-disabled="true"]){background:var(--primario-hover)}
+  & .pane-cmp:not(:has(.p-input:placeholder-shown)) .p-send:hover:not(:disabled,:active){background:var(--primario-hover)}
+
+  /* ---------- foco de teclado: anel do acento ---------- */
+  & :is(button,a[href],summary,[role="button"],[role="tab"],[role="menuitem"]):focus-visible{outline:none;box-shadow:var(--anel-foco)}
+  & :is(.mo-form input,.mo-form select,.rn-in,.na-caminho,.rev-endereco,.pn-input,.aj-seg-linha input):focus-visible{
+    outline:none;box-shadow:var(--anel-foco)}
+}

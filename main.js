@@ -5742,7 +5742,7 @@ function aplicarAparenciaNativa(t) {
    --bg-content dos tokens do tema que vai abrir. Com o #1e1e1e fixo de antes, quem usa claro via
    um clarao escuro a cada abertura. */
 function fundoDaJanela() {
-  try { return nativeTheme && !nativeTheme.shouldUseDarkColors ? (temaDaJanela === 'jornal' ? '#F4ECD8' : '#FFFFFF') : '#161617'; } catch { return '#161617'; }
+  try { return nativeTheme && !nativeTheme.shouldUseDarkColors ? (temaDaJanela === 'jornal' ? '#F4ECD8' : '#FFFFFF') : '#1d1d1f'; } catch { return '#1d1d1f'; }
 }
 
 /* ======================= tela viva =======================

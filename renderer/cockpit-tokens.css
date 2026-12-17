@@ -3,8 +3,8 @@
    No app real, o tema segue a aparência do sistema (ver @media no fim). */
 
 .ck, [data-theme] {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
 
   /* raios — regra concêntrica: interno = externo − distância */
   --r-window: 20px;   /* janela macOS 26 */

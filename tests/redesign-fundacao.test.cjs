@@ -171,5 +171,5 @@ test('Aparência escolhida chega ao Mac: config:set acerta o nativeTheme (e o no
   h.nativeTheme.shouldUseDarkColors = false;
   assert.equal(h.evaluate('fundoDaJanela()'), '#FFFFFF');
   h.nativeTheme.shouldUseDarkColors = true;
-  assert.equal(h.evaluate('fundoDaJanela()'), '#161617');
+  assert.equal(h.evaluate('fundoDaJanela()'), '#1d1d1f');
 });
