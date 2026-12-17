@@ -1182,7 +1182,13 @@ const CLAUDE_MODE = { manual: 'manual', 'auto-edit': 'acceptEdits', plan: 'plan'
 
 /* O settings.json do usuario tem defaultMode: bypassPermissions, que atropela qualquer
    --permission-mode. Para Manual e Auto funcionarem, escrevemos uma copia sem essa linha
-   e carregamos ela por --settings, tirando o global do --setting-sources.            */
+   e carregamos ela por --settings, que continua controlando o defaultMode.
+   C3 (17/12): a fonte "user" VOLTOU ao --setting-sources. Sem ela sumiam os comandos e skills
+   de ~/.claude (as cadeiras da casa: /automacao, /copywriter, /head) e o pedido da Caixa de
+   Ferramentas virava comando desconhecido. Medido no Claude 2.1.352: com user,project,local +
+   este --settings, o modo escolhido vale, o Manual segue perguntando e os hooks rodam uma vez so.
+   IA de chave (provedor) fica fora disso: segue em project,local, sem ajustes pessoais. */
+const FONTES_CLAUDE_SEM_BYPASS = 'user,project,local';
 function claudeSettingsSemBypass() {
   try {
     const src = path.join(HOME, '.claude/settings.json');
@@ -1382,7 +1388,9 @@ function claudeStart(paneId, opts) {
        de antes, e se ele era esse, o Claude precisa poder trocar para ele na mesma conversa */
     args.push('--allow-dangerously-skip-permissions');
     const sf = claudeSettingsSemBypass();
-    if (sf) { args.push('--setting-sources', 'project,local'); args.push('--settings', sf); }
+    // C3: "user" traz os comandos e skills da casa; a IA de chave continua sem os ajustes pessoais
+    const deChave = !!(opts.provedor && ehProvedor(opts.provedor));
+    if (sf) { args.push('--setting-sources', deChave ? 'project,local' : FONTES_CLAUDE_SEM_BYPASS); args.push('--settings', sf); }
     if (sf && !ehRemoto(opts.cwd)) acrescentarTravaNoSettingsG4(sf);   // g4-seguranca: a trava de segurança entra no mesmo --settings
   }
   // g4-seguranca: no "sem pedir permissão" a trava de segurança vai como hook só deste chat (nunca no settings global)
@@ -10143,10 +10151,10 @@ function g6ExtrasDoTerminal(cwd) {
         try {
           const arq = path.join(app.getPath('userData'), 'claude-settings-terminal.json');
           fs.writeFileSync(arq, JSON.stringify(ca.juntarSettings(JSON.parse(fs.readFileSync(sf, 'utf8')), negar)));
-          return ['--setting-sources', 'project,local', '--settings', arq];
+          return ['--setting-sources', FONTES_CLAUDE_SEM_BYPASS, '--settings', arq];
         } catch {}
       }
-      if (sf) return ['--setting-sources', 'project,local', '--settings', sf];
+      if (sf) return ['--setting-sources', FONTES_CLAUDE_SEM_BYPASS, '--settings', sf];
       return negar ? ['--settings', JSON.stringify(negar)] : [];
     }
     if (engine === 'codex') {
