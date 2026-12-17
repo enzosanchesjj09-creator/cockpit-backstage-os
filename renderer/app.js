@@ -13162,14 +13162,46 @@ function pintarCaminho(el, p) {
   el.title = p || '';
 }
 
-async function pintarWeb(st) {
+let webPintado = '';
+function pintarWeb(st) {
   const box = $('#webInfo');
   if (!box) return;                      // no telefone essa parte dos ajustes nem existe
-  if (!st || !st.ligado) { box.classList.add('hidden'); return; }
-  box.classList.remove('hidden');
-  box.innerHTML = '<b></b><br>Senha <b></b>';
-  const [end, senha] = box.querySelectorAll('b');
-  end.textContent = st.endereco || ''; senha.textContent = st.senha || '';
+  const marca = st && st.ligado ? JSON.stringify(st) : '';
+  if (marca === webPintado) return;      // a releitura de 3 em 3 s não pode desmanchar o texto que ele está selecionando
+  webPintado = marca;
+  box.classList.toggle('hidden', !marca);
+  box.textContent = '';
+  if (!marca) return;
+  const linha = (rotulo, valor, copiar) => {
+    const d = document.createElement('div'); d.className = 'web-linha';
+    const r = document.createElement('span'); r.textContent = rotulo;
+    const b = document.createElement('b'); b.textContent = valor;
+    d.append(r, b);
+    if (copiar) d.append(botaoCopiar(copiar, () => valor));
+    box.append(d);
+  };
+  const frase = (texto) => { const p = document.createElement('p'); p.textContent = texto; box.append(p); };
+  const ts = st.tailscale || {}, temEndereco = /^https?:/.test(st.endereco || '');
+  if (temEndereco) linha('Endereço', st.endereco, 'Copiar o endereço');
+  linha('Senha', st.senha || '', 'Copiar a senha');
+  if (ts.funnel) frase('O Funnel do Tailscale está ligado nesta porta (aberto para a internet). O Cockpit recusa quem chega por ele: desligue o Funnel.');
+  if (!temEndereco) {
+    frase(ts.texto || st.endereco || 'Sem endereço do Tailscale.');
+    if (ts.comando) {
+      linha('Para ter o endereço https, rode no Terminal', ts.comando, 'Copiar o comando');
+      if (ts.avisoHttps) frase('O HTTPS da sua conta do Tailscale está desligado. Se o comando mostrar um link, abra e confirme.');
+    }
+    if (ts.direto) linha('Enquanto isso, só na rede Tailscale e sem microfone', ts.direto, 'Copiar o endereço');
+    const bt = document.createElement('button');
+    bt.type = 'button'; bt.className = 'aj-seg-bt'; bt.id = 'btnWebConferir'; bt.textContent = 'Conferir de novo';
+    bt.addEventListener('click', async () => {
+      bt.disabled = true; webMexendo++; webLeitura++;
+      let novo = null;
+      try { novo = await window.api.webLigar(true); } catch {} finally { webMexendo--; bt.disabled = false; }
+      if (novo) { $('#chkWeb').checked = !!novo.ligado; pintarWeb(novo); }
+    });
+    box.append(bt);
+  }
 }
 /* A tela lia a chave uma vez só, no boot, e o acesso do celular sobe uns segundos DEPOIS dela: a
    chave ficava desligada com o acesso ligado. Com os Ajustes à vista ela relê. */
@@ -13194,7 +13226,7 @@ if ($('#chkWeb')) {
     webMexendo++; webLeitura++;
     let st;
     try { st = await window.api.webLigar(e.target.checked); } finally { webMexendo--; }
-    if (st && st.error) { alert('Não consegui abrir: ' + st.error); e.target.checked = false; return; }
+    if (st && st.error) { alert('Não consegui abrir: ' + st.error); e.target.checked = !!st.ligado; pintarWeb(st); return; }
     pintarWeb(st);
   });
 }

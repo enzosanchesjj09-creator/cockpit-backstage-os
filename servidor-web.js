@@ -1,5 +1,5 @@
 /* A mesma interface e os mesmos históricos do Mac, pelo Tailscale.
-   No modo protegido, só escuta no próprio Mac: o Tailscale entrega a conexão ali. */
+   Só escuta no próprio Mac (127.0.0.1): o Tailscale entrega a conexão ali. Nunca na rede local. */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -67,15 +67,9 @@ const PERMITIDOS = new Set([
    'track=abc123', e o servidor lia o valor errado — o telefone ficava pedindo senha mesmo ja
    logado. Agora o nome do cookie tem de comecar de verdade (no inicio ou logo depois do ';')
    e o valor tem o tamanho certo do nosso token. */
+// 'ckbos' e não 'ck': cookie não separa porta, e o Cockpit original no mesmo endereço usa 'ck'.
 const pegarSessao = (cabecalho) =>
-  (String(cabecalho || '').match(/(?:^|;\s*)ck=([a-f0-9]{64})(?:;|$)/) || [])[1];
-
-function ipDaRede() {
-  for (const lista of Object.values(os.networkInterfaces())) {
-    for (const i of lista || []) if (i.family === 'IPv4' && !i.internal) return i.address;
-  }
-  return '127.0.0.1';
-}
+  (String(cabecalho || '').match(/(?:^|;\s*)ckbos=([a-f0-9]{64})(?:;|$)/) || [])[1];
 
 /* ===================== foto e video do telefone (rota /upload) =====================
    Antes TODO anexo do celular ia pelo WebSocket, em base64, e morria de tres jeitos: base64
@@ -295,7 +289,7 @@ function receberUpload(req, res, { temSessao, pasta, endereco }) {
 }
 
 function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, aoLog, somenteTailscale = false, endereco = '', pastaColados = '', arquivoSessoes }) {
-  // Cockpit Backstage OS: o acesso pelo celular é desligado de vez (identidade.js). Nenhuma porta abre.
+  // com a chave geral desligada (identidade.js) nenhuma porta abre
   if (!require('./identidade').RECURSOS.modoWeb) throw new Error('O acesso pelo celular está desligado neste Cockpit.');
   const { WebSocketServer } = require('ws');
   // R2-041: o main.js sobe com endereco placeholder e troca depois (web.endereco = end),
@@ -303,7 +297,7 @@ function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, ao
   // PARAMETRO 'endereco' (fechamento fixo): mesmaOrigem() e receberUpload() nunca viam a
   // troca e o celular ficava travado pra sempre com "origem invalida". Agora e uma variavel
   // que o getter/setter do retorno atualiza, calculada uma unica vez aqui na criacao.
-  let enderecoAtual = endereco || (somenteTailscale ? '' : ('http://' + ipDaRede() + ':' + porta));
+  let enderecoAtual = endereco || (somenteTailscale ? '' : ('http://127.0.0.1:' + porta));
   // O login fica autorizado ate Sair ou trocar a senha, inclusive depois de reabrir o Mac.
   // No disco ficam apenas hashes: copiar este arquivo nao permite entrar no Cockpit.
   if (arquivoSessoes === undefined) {
@@ -335,7 +329,9 @@ function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, ao
   let encerrado = false;
   // Navegadores limitam cookies permanentes; cada abertura renova o prazo do aparelho.
   const MAX_AGE_LOGIN = 400 * 24 * 60 * 60;
-  const cookieLogin = (token) => 'ck=' + token + '; Path=/; Max-Age=' + MAX_AGE_LOGIN + '; HttpOnly; SameSite=Strict';
+  // O serve avisa quando o celular chegou por https: aí o cookie só viaja com cadeado.
+  const cookieLogin = (token, req) => 'ckbos=' + token + '; Path=/; Max-Age=' + MAX_AGE_LOGIN + '; HttpOnly; SameSite=Strict'
+    + (req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '');
   const JANELA_TENTATIVAS = 15 * 60 * 1000;
   const MAX_TENTATIVAS = 5;
   const ip = (req) => String(req.socket && req.socket.remoteAddress || 'desconhecido');
@@ -348,8 +344,10 @@ function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, ao
   // por loopback. Exigir IP 100.x aqui barrava inclusive o iPhone autorizado.
   // Aceitar loopback SÓ é seguro junto do listen em 127.0.0.1 abaixo: a LAN
   // continua sem conseguir chegar ao servidor. Não confiar em headers de proxy.
-  const redePermitida = (req) => !somenteTailscale || ipTailscale(ip(req))
-    || ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(ip(req));
+  // Funnel é o Tailscale aberto para a INTERNET inteira; ele marca cada pedido com este
+  // cabeçalho. Aqui é só a rede Tailscale: pedido de Funnel é recusado sempre.
+  const redePermitida = (req) => !req.headers['tailscale-funnel-request'] && (!somenteTailscale || ipTailscale(ip(req))
+    || ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(ip(req)));
   const igual = (a, b) => {
     const x = Buffer.from(String(a || ''));
     const y = Buffer.from(String(b || ''));
@@ -430,7 +428,7 @@ function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, ao
             return paginaLogin(res, 503, true, 'Não consegui salvar o login. Tente novamente.');
           }
           tentativas.delete(endereco);
-          res.writeHead(302, { 'Set-Cookie': cookieLogin(t), Location: '/', 'Cache-Control': 'no-store' });
+          res.writeHead(302, { 'Set-Cookie': cookieLogin(t, req), Location: '/', 'Cache-Control': 'no-store' });
           return res.end();
         }
         // agora a trava so pega quem erra a senha, e nem isso para quem ja tem sessao valida
@@ -459,18 +457,18 @@ function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, ao
         return res.end('Não consegui encerrar o login. Tente novamente.');
       }
       for (const ws of clientes) if (ws.ck === t) { try { ws.close(1008, 'sessao encerrada'); } catch {} }
-      res.writeHead(303, { Location: '/', 'Set-Cookie': 'ck=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict', 'Cache-Control': 'no-store' });
+      res.writeHead(303, { Location: '/', 'Set-Cookie': 'ckbos=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict', 'Cache-Control': 'no-store' });
       return res.end();
     }
     // Foto e video do celular entram por aqui. Vem ANTES da pagina de senha porque quem perdeu
     // a sessao precisa receber um erro curto em JSON, e nao a tela de login inteira em HTML
     // (o app leria 200 "deu certo" e anexaria a pagina de login no lugar do video).
     if (url.pathname === '/upload') {
-      if (t && sessaoValida(t)) res.setHeader('Set-Cookie', cookieLogin(t));
+      if (t && sessaoValida(t)) res.setHeader('Set-Cookie', cookieLogin(t, req));
       return receberUpload(req, res, { temSessao: !!t && sessaoValida(t), pasta: pastaDeColados(pastaColados), endereco: enderecoAtual });
     }
     if (!t || !sessaoValida(t)) return paginaLogin(res, 200, false);
-    res.setHeader('Set-Cookie', cookieLogin(t));
+    res.setHeader('Set-Cookie', cookieLogin(t, req));
     // espelho (16/11): foto/video que aparece num chat do Mac. Só imagem e video, só arquivo que existe.
     if (url.pathname === '/espelho-arquivo') return mandarMidiaDoMac(req, res, url.searchParams.get('c') || '');
     // rotas extras do main (30/11: /voz, o áudio da voz clonada), só com sessão válida
@@ -561,7 +559,7 @@ function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, ao
   if (varredura.unref) varredura.unref();
   servidor.on('close', () => clearInterval(varredura));
 
-  // O listen() e assincrono e nao havia ninguem ouvindo o erro dele. Com a porta 7788 ocupada,
+  // O listen() e assincrono e nao havia ninguem ouvindo o erro dele. Com a porta ocupada,
   // criar() voltava dizendo "ligado", a tela mostrava endereco e senha, e o telefone nunca
   // conectava. Agora quem chama espera o "listening" de verdade e o erro vira frase em portugues.
   // A ordem importa: o on('error') generico vem ANTES do once, porque o close() de um servidor
@@ -616,7 +614,7 @@ function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, ao
   // o corpo do pedido; o teto de 60 s para os cabecalhos continua igual, que e' o que segura
   // conexao de araque aberta de proposito.
   servidor.requestTimeout = 15 * 60 * 1000;
-  servidor.listen(porta, somenteTailscale ? '127.0.0.1' : '0.0.0.0');
+  servidor.listen(porta, '127.0.0.1');   // nunca outra interface, com ou sem somenteTailscale
 
   // Desligar o acesso so parava de aceitar telefone NOVO: quem ja estava dentro continuava
   // com poder total sobre o Mac. Este fechar() derruba tambem as conexoes abertas.
@@ -740,4 +738,4 @@ details{margin-top:28px;color:var(--ajuda);font-size:13px;line-height:1.6}summar
 </form></body></html>`;
 }
 
-module.exports = { criar, ipDaRede };
+module.exports = { criar };

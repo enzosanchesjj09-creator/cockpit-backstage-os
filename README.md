@@ -101,7 +101,9 @@ O resultado sai na pasta `dist/`.
 
 ## Segurança
 
-O acesso pelo celular, a ponte da Jus IA e a "tela viva" do projeto original estão desligados em `identidade.js`: o app não abre porta nenhuma e só carrega a interface do próprio pacote. Nada de senha ou chave fica dentro deste repositório — as configurações ficam na pasta de dados do app, no seu computador.
+O acesso pelo celular nasce desligado. Quem liga é você, em **Ajustes › Celular › Liberar acesso**: o app gera uma senha aleatória e escuta só em `127.0.0.1:7798`, nunca na rede local. Quem leva a conexão até ali é o Tailscale; se falta o `tailscale serve`, o cartão mostra o comando exato (o app nunca muda o Tailscale sozinho). Desligou, a porta fecha.
+
+A ponte da Jus IA e a "tela viva" do projeto original seguem desligadas em `identidade.js`: o app só carrega a interface do próprio pacote. Nada de senha ou chave fica dentro deste repositório — as configurações ficam na pasta de dados do app, no seu computador.
 
 ## Licença
 

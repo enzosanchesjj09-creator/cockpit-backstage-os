@@ -1,5 +1,5 @@
 'use strict';
-// Cockpit Backstage OS: identidade própria e nada de porta aberta. Estes testes NÃO ligam os recursos.
+// Cockpit Backstage OS: identidade própria e nada de porta aberta sem a pessoa ligar. Estes testes NÃO ligam os recursos.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -42,24 +42,20 @@ test('nenhum código aponta para a pasta de dados do Cockpit original', () => {
   for (const p of ['.cockpit', '.cockpit-backstage-os']) assert.ok(PASTAS_SECRETAS_LISTA.includes(p));
 });
 
-test('acesso pelo celular e Jus IA: desligados, sem abrir porta e fora do pacote', async () => {
+test('Jus IA desligada, sem abrir porta e fora do pacote; a chave geral do celular também fecha tudo', () => {
   // processo limpo: aqui o ligar-recursos.cjs nunca foi carregado
   const r = execFileSync(process.execPath, ['-e', `
     const net = require('net'); let portas = 0;
     net.Server.prototype.listen = function () { portas++; return this; };
+    const { RECURSOS } = require('./identidade'), nasce = { ...RECURSOS };
+    RECURSOS.modoWeb = false;
     let recusou = false;
     try { require('./servidor-web').criar({ handlers: {}, ouvintes: new Set(), porta: 0, senha: 'x', somenteTailscale: true }); } catch { recusou = true; }
-    require('./jusia').criarJusia({ HOME: '/nao-existe' }).garantir().then((ok) => console.log(JSON.stringify({ recusou, ok, portas })));
+    require('./jusia').criarJusia({ HOME: '/nao-existe' }).garantir().then((ok) => console.log(JSON.stringify({ nasce, recusou, ok, portas })));
   `], { cwd: raiz, encoding: 'utf8' });
-  assert.deepEqual(JSON.parse(r), { recusou: true, ok: false, portas: 0 });
-  for (const f of ['servidor-web.js', 'jusia.js']) assert.ok(!pkg.build.files.includes(f), f);
-
-  const h = loadMain();
-  const ligou = await h.call('web:ligar', true);
-  assert.equal(ligou.ligado, false); assert.ok(ligou.error);
-  assert.equal(h.call('web:estado').ligado, false);
-  assert.equal(h.evaluate('jusia'), null);
-  assert.equal(h.spawned.length, 0, 'nem pergunta nada ao Tailscale');
+  assert.deepEqual(JSON.parse(r), { nasce: { modoWeb: true, jusIa: false, telaViva: false }, recusou: true, ok: false, portas: 0 });
+  assert.ok(!pkg.build.files.includes('jusia.js'));
+  assert.equal(loadMain().evaluate('jusia'), null);
 });
 
 test('tela viva desligada e publicar-tela.sh só avisa', { skip: process.platform === 'win32' }, () => {

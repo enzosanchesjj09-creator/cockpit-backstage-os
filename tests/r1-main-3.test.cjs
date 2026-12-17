@@ -163,7 +163,7 @@ test('R1-013/R1-047: enderecoTailscale() virou assincrona (Promise) — nao trav
       globalThis.__rodarChamado = { bin, args };
       return {
         err: null,
-        out: JSON.stringify({ Web: { 'meu-host.ts.net:443': { Handlers: { '/': { Proxy: 'http://127.0.0.1:7788' } } } } }),
+        out: JSON.stringify({ Web: { 'meu-host.ts.net:443': { Handlers: { '/': { Proxy: 'http://127.0.0.1:7798' } } } } }),
         errout: '',
       };
     };
@@ -177,7 +177,7 @@ test('R1-013/R1-047: enderecoTailscale() virou assincrona (Promise) — nao trav
   assert.equal(h.violations.length, 0, 'execFileSync (bloqueado de proposito no harness) nunca pode ter sido chamado');
 });
 
-test('R1-013/R1-047: se o tailscale nao estiver servindo a porta 7788, devolve o aviso sem travar nem quebrar', async () => {
+test('R1-013/R1-047: se o tailscale nao estiver servindo a porta 7798, devolve o aviso sem travar nem quebrar', async () => {
   const h = loadMain(); h.evaluate('RECURSOS.modoWeb = true');
   h.evaluate(`rodar = async () => ({ err: null, out: JSON.stringify({ Web: {} }), errout: '' });`);
   const endereco = await h.evaluate('enderecoTailscale()');

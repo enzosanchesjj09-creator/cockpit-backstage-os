@@ -76,9 +76,12 @@
   /* endereço e senha do celular, um por linha */
   & .aj :is(.web-info,.hint){margin:0}
   & .web-info{padding:9px 10px;border-radius:var(--r-control);background:var(--fill-2);line-height:16px;min-width:0}
-  & .web-info b{display:block;overflow-wrap:anywhere}
-  & .web-info b:first-child{margin-bottom:8px}
-  & .web-info br{display:none}
+  & .web-info:not(.hidden){display:flex;word-break:normal;flex-direction:column;align-items:flex-start;gap:8px}
+  & .web-info p{margin:0;text-wrap:pretty}
+  & .web-linha{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px}
+  & .web-linha > span{grid-column:1/-1}
+  & .web-linha b{overflow-wrap:anywhere}
+  & .web-linha .bt-copiar{opacity:1}
 
   /* o que pertence ao interruptor de cima */
   & .aj-seg-linha{width:100%;flex-wrap:wrap;gap:6px}

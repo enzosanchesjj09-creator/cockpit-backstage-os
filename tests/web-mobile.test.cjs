@@ -91,7 +91,7 @@ test('Login salvo sobrevive ao reinicio e ao tempo; disco nao guarda senha nem c
   const r = await fetch(b.origin, { headers: { Cookie: cookie } });
   assert.doesNotMatch(await r.text(), /Senha do Cockpit/);
   assert.match(r.headers.get('set-cookie'), /Max-Age=34560000/);
-  const roubado = 'ck=' + JSON.parse(gravado).sessoes[0];
+  const roubado = 'ckbos=' + JSON.parse(gravado).sessoes[0];
   assert.match(await (await fetch(b.origin, { headers: { Cookie: roubado } })).text(), /Senha do Cockpit/);
 });
 
@@ -127,8 +127,8 @@ test('Trocar senha invalida login salvo e falha ao gravar nunca informa login co
 
 test('Telefone só alcança os comandos da tela dele, e cookie de outro site não derruba a sessão', async t => {
   const { origin, login, term } = await servidor(t);
-  // 'track=abc123' tem 'ck=' dentro: a busca solta lia esse valor e pedia senha de novo
-  const cookie = 'track=abc123; ' + await login();
+  // 'xckbos=abc123' tem 'ckbos=' dentro: a busca solta lia esse valor e pedia senha de novo
+  const cookie = 'xckbos=abc123; ' + await login();
   assert.doesNotMatch(await (await fetch(origin, { headers: { Cookie: cookie } })).text(), /Senha do Cockpit/);
   const ws = new WebSocket(origin.replace('http:', 'ws:') + '/ws', { headers: { Origin: origin, Cookie: cookie } });
   await once(ws, 'open');

@@ -8386,8 +8386,9 @@ function manterAcordado(ligar) {
 function senhaDoTelefone() {
   if (!RECURSOS.modoWeb) return '';
   const cfg = loadConfig();
-  if (!cfg.senhaWeb || !/^([a-f0-9]{4}-){3}[a-f0-9]{4}$/i.test(cfg.senhaWeb)) {
-    cfg.senhaWeb = crypto.randomBytes(8).toString('hex').match(/.{1,4}/g).join('-');
+  // 24 caracteres sorteados (96 bits); senha mais curta, de versão antiga, é trocada
+  if (!cfg.senhaWeb || !/^([a-f0-9]{4}-){5}[a-f0-9]{4}$/i.test(cfg.senhaWeb)) {
+    cfg.senhaWeb = crypto.randomBytes(12).toString('hex').match(/.{1,4}/g).join('-');
     anotarChaveDoMain('senhaWeb', cfg.senhaWeb);
     saveConfig(cfg);
   }
@@ -8395,42 +8396,58 @@ function senhaDoTelefone() {
 }
 /* Quem atende o telefone é o Tailscale, não o Cockpit: o servidor só escuta dentro do próprio
    Mac (127.0.0.1), de propósito, e quem leva a conexão de fora até ele é o "tailscale serve".
-   Esta função montava "http://IP:7788" na mão, e ninguém atende nessa porta pelo Tailscale: o
-   endereço escrito nos Ajustes só girava no Safari do iPhone até dar tempo esgotado. Agora
-   perguntamos ao próprio Tailscale qual endereço ele está entregando para a porta 7788. */
+   Perguntamos ao próprio Tailscale qual endereço ele entrega para a NOSSA porta. O Cockpit nunca
+   liga nem muda o serve: sem ele, o cartão Celular mostra o comando para a pessoa rodar. */
+const PORTA_WEB = Number(process.env.COCKPIT_PORTA_WEB) || identidade.PORTA_WEB;
+const tailscaleCelular = require('./tailscale-celular');
+let estadoTailscale = null;   // última leitura, para o cartão Celular: { texto, comando, avisoHttps, direto, funnel }
 // R1-013/R1-047: execFileSync trava o processo principal INTEIRO ate' o tailscale responder
 // (ja' registrou ETIMEDOUT de verdade no log) — nenhum IPC, nenhuma janela pinta nesse tempo.
 // rodar() e' o mesmo helper assincrono usado no resto do arquivo: nao bloqueia o event loop.
 async function enderecoTailscale() {
   if (!RECURSOS.modoWeb) return '';
-  try {
-    const bin = acharBin('tailscale');
-    const socket = path.join(HOME, '.tailscale', 'tailscaled.sock');
-    const pre = fs.existsSync(socket) ? ['--socket=' + socket] : [];
-    const r = await rodar(bin, [...pre, 'serve', 'status', '--json'], 5000);
+  const bin = acharBin('tailscale');
+  const perguntar = async (socket, args) => {
+    const r = await rodar(bin, [...(socket ? ['--socket=' + socket] : []), ...args], 5000);
     if (r.err) throw r.err;
-    const sv = JSON.parse(r.out);
-    const web = (sv && sv.Web) || {};
-    for (const alvo of Object.keys(web)) {
-      const hs = (web[alvo] && web[alvo].Handlers) || {};
-      // só vale o destino que aponta para a NOSSA porta
-      if (!Object.keys(hs).some(k => String((hs[k] && hs[k].Proxy) || '').includes(':7788'))) continue;
-      const m = String(alvo).match(/^(.*):(\d+)$/);
-      const host = m ? m[1] : String(alvo);
-      const porta = m ? m[2] : '443';
-      if (porta === '443') return 'https://' + host;
-      if (porta === '80') return 'http://' + host;
-      return 'http://' + host + ':' + porta;
-    }
-    anota('tailscale serve: nada apontando para a porta 7788');
-  } catch (e) { anota('tailscale:', e.message); }
+    return JSON.parse(r.out) || {};
+  };
+  let respondeu = null;   // primeiro tailscaled vivo: é para ele que o comando é montado
+  for (const socket of tailscaleCelular.acharSockets(HOME, fs.existsSync)) {
+    try {
+      const achado = tailscaleCelular.lerServe(await perguntar(socket, ['serve', 'status', '--json']), PORTA_WEB);
+      if (respondeu === null) respondeu = socket;
+      if (achado) { estadoTailscale = { texto: '', comando: '', avisoHttps: false, funnel: achado.funnel }; return achado.endereco; }
+    } catch (e) { anota('tailscale:', e.message); }
+  }
   // nada de endereço inventado: se o Tailscale não está entregando, a tela diz isso
-  return 'Sem endereço: o Tailscale não está servindo a porta 7788';
+  if (respondeu === null) {
+    estadoTailscale = { texto: 'Não encontrei o Tailscale ligado neste Mac. Abra o Tailscale e confira de novo.', comando: '', avisoHttps: false, funnel: false };
+    return 'Sem endereço: o Tailscale não respondeu';
+  }
+  let avisoHttps = false, conectado = true, direto = '';
+  try {
+    const st = await perguntar(respondeu, ['status', '--json']);
+    conectado = !st.BackendState || st.BackendState === 'Running';
+    avisoHttps = !(Array.isArray(st.CertDomains) && st.CertDomains.length);
+    // em modo usuário (sem placa de rede própria) o tailscaled já repassa IP-do-Tailscale:porta para
+    // 127.0.0.1:porta sem serve nenhum. Só a rede Tailscale alcança, mas é http, sem cadeado no navegador.
+    const ip4 = st.TUN === false && ((st.Self && st.Self.TailscaleIPs) || []).find((x) => /^100\.[\d.]+$/.test(x));
+    if (ip4) direto = 'http://' + ip4 + ':' + PORTA_WEB;
+  } catch (e) { anota('tailscale:', e.message); }
+  estadoTailscale = conectado
+    ? { texto: 'O Tailscale ainda não está servindo a porta ' + PORTA_WEB + '.', comando: tailscaleCelular.comandoServe({ bin, socket: respondeu, porta: PORTA_WEB }), avisoHttps, direto, funnel: false }
+    : { texto: 'O Tailscale deste Mac está desconectado. Entre na sua conta do Tailscale e confira de novo.', comando: '', avisoHttps: false, funnel: false };
+  anota('tailscale serve: nada apontando para a porta ' + PORTA_WEB);
+  return 'Sem endereço: o Tailscale não está servindo a porta ' + PORTA_WEB;
 }
+// a senha só existe (e só aparece) com o acesso ligado
 handle('web:estado', () => ({
   ligado: !!web,
   endereco: web ? web.endereco : '',
-  senha: senhaDoTelefone(),
+  senha: web ? senhaDoTelefone() : '',
+  porta: PORTA_WEB,
+  tailscale: web ? estadoTailscale : null,
 }));
 let webDesejado = false;
 let webTransicao = null;
@@ -8471,7 +8488,7 @@ async function reconciliarWeb() {
       tentativa = require('./servidor-web.js').criar({
         pastaRenderer: pastaDaTela(), handlers: HANDLERS, ouvintes: ouvintesWeb,
         rotas: { '/voz': (req, res, url) => vozEleven.servirHttp(req, res, url.searchParams.get('id'), url.searchParams.get('t')) },
-        porta: Number(process.env.COCKPIT_PORTA_WEB) || 7788, senha: senhaDoTelefone(), somenteTailscale: true,
+        porta: PORTA_WEB, senha: senhaDoTelefone(), somenteTailscale: true,
         endereco: process.env.COCKPIT_ENDERECO_WEB || endereco,
       });
       webPendente = tentativa;
@@ -8502,7 +8519,11 @@ handle('web:ligar', async (_e, ligar) => {
     const salvo = salvarEstadoWeb(false);
     return { ...HANDLERS['web:estado'](), ...(!salvo ? { error: 'O acesso foi fechado, mas não consegui salvar a preferência.' } : {}) };
   }
-  if (web) return HANDLERS['web:estado']();
+  if (web) {   // já ligado: é o "Conferir de novo" do cartão, relê o que o Tailscale entrega
+    const instancia = web, achado = await enderecoTailscale();
+    if (web === instancia && !process.env.COCKPIT_ENDERECO_WEB) instancia.endereco = achado;
+    return HANDLERS['web:estado']();
+  }
   // Uma única tentativa pode criar servidor. Os cliques durante os awaits mudam só o destino.
   if (!webTransicao) webTransicao = reconciliarWeb().finally(() => { webTransicao = null; });
   const resultado = await webTransicao;
