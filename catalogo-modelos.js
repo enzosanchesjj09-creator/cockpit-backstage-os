@@ -49,7 +49,7 @@ function modelosClaudeDoMarkdown(markdown) {
     const efforts = familia === 'haiku' ? ['low', 'medium', 'high'] : ['low', 'medium', 'high', 'xhigh', 'max'];
     const comum = { nome, desc: familia === 'haiku' ? 'Rápido e econômico' : 'Versão atual do Claude', efforts,
       padraoEffort: familia === 'haiku' ? 'high' : 'xhigh' };
-    saida.push({ ...comum, id: m.id, ...(familia === 'opus' ? { padrao: true } : {}) });
+    saida.push({ ...comum, id: m.id, ...(familia === 'fable' ? { padrao: true } : {}) });
     if (familia === 'opus' && /\b1M\b/i.test(m.contexto)) {
       saida.push({ ...comum, id: m.id + '[1m]', nome: nome + ' (1M)', desc: 'Memória de até 1 milhão de tokens' });
     }

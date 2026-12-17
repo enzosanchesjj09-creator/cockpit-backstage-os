@@ -202,11 +202,11 @@ const EF_DESC_PT = {
 // esforço com que TODA conversa nova nasce (não muda quando você mexe na barra de um painel)
 const EF_NOVO = 'xhigh';
 /* O que toda conversa NOVA do Claude e do Codex traz marcado (pedido do usuário, 15/09/2026):
-   Codex no Sol, Claude no Opus 5.5 1M (11/11/2026; entre 06/10 e 11/11 foi Sonnet 5.5), os dois no Alto. Vale para aba nova, "nova
+   Codex no Sol, Claude no Fable 5.2, os dois no Alto. Vale para aba nova, "nova
    conversa" e troca de motor no mesmo chat; conversa restaurada mantém o que estava salvo.
    Se o modelo sumir da lista do motor, cai no padrão dele (fillModels). */
 const PADRAO_NOVO = {
-  claude: { model: 'claude-opus-5-5[1m]', effort: 'high' },
+  claude: { model: 'claude-fable-5-2', effort: 'high' },
   codex: { model: 'gpt-6-sol', effort: 'high' },
 };
 const modeloNovo = (eng) => {
@@ -214,7 +214,7 @@ const modeloNovo = (eng) => {
   const salvo = (PADRAO_NOVO[eng] && PADRAO_NOVO[eng].model) || '';
   const lista = eng === 'claude' ? MODELOS_CLAUDE : eng === 'codex' ? MODELOS_CODEX : null;
   if (!lista?.length || lista.some(m => m.id === salvo)) return salvo;
-  const familia = eng === 'claude' ? /^claude-opus-[\d-]+(\[1m\])?$/ : /^gpt-[\d.]+-sol$/;
+  const familia = eng === 'claude' ? /^claude-fable-[\d-]+$/ : /^gpt-[\d.]+-sol$/;
   return (lista.find(m => familia.test(m.id)) || lista[0]).id;
 };
 const esforcoNovo = (eng) => (PADRAO_NOVO[eng] && PADRAO_NOVO[eng].effort) || EF_NOVO;
@@ -231,11 +231,11 @@ const ULTRACODE_MSG = 'MODO ULTRACODE LIGADO PELO USUÁRIO: eu autorizo explicit
 
 let MODELOS_CLAUDE = [
   { id: 'claude-opus-5-5', nome: 'Opus 5.5', desc: 'O mais forte de todos',
-    efforts: ['low','medium','high','xhigh','max'], padraoEffort: 'xhigh', padrao: true },
+    efforts: ['low','medium','high','xhigh','max'], padraoEffort: 'xhigh' },
   { id: 'claude-opus-5-5[1m]', nome: 'Opus 5.5 (1M)', desc: 'Memória de até 1 milhão de tokens',
     efforts: ['low','medium','high','xhigh','max'], padraoEffort: 'xhigh' },
-  { id: 'claude-fable-5-1', nome: 'Fable 5.1', desc: 'Para tarefas mais exigentes',
-    efforts: ['low','medium','high','xhigh','max'], padraoEffort: 'xhigh' },
+  { id: 'claude-fable-5-2', nome: 'Fable 5.2', desc: 'Para tarefas mais exigentes',
+    efforts: ['low','medium','high','xhigh','max'], padraoEffort: 'xhigh', padrao: true },
   { id: 'claude-sonnet-5-5', nome: 'Sonnet 5.5', desc: 'Rápido e bom para o dia a dia',
     efforts: ['low','medium','high','xhigh','max'], padraoEffort: 'xhigh' },
   { id: 'claude-haiku-4-5-20251001', nome: 'Haiku 4.5', desc: 'O mais barato e veloz',
@@ -4776,7 +4776,11 @@ function mostrarAvisoModelos(lista) {
 }
 function aplicarCatalogoModelos(estado) {
   if (!estado || !estado.modelos) return;
-  if (Array.isArray(estado.modelos.claude) && estado.modelos.claude.length) MODELOS_CLAUDE = estado.modelos.claude;
+  if (Array.isArray(estado.modelos.claude) && estado.modelos.claude.length) {
+    MODELOS_CLAUDE = estado.modelos.claude;
+    const novo = modeloNovo('claude');   // o catálogo guardado em disco pode trazer outro marcado como padrão
+    MODELOS_CLAUDE = MODELOS_CLAUDE.map(m => ({ ...m, padrao: m.id === novo }));
+  }
   if (Array.isArray(estado.modelos.codex) && estado.modelos.codex.length) MODELOS_CODEX = traduzCodex(estado.modelos.codex);
   for (const P of panes.values()) if (P.engine === 'claude' || P.engine === 'codex') fillModels(P);
   if (estado.pendentes?.length) mostrarAvisoModelos(estado.pendentes);
@@ -5045,7 +5049,7 @@ async function avisarTrocaDeConta(p) {
     + '<span class="ac-txt"><span class="ac-tit">Conta do Claude trocada</span><span class="ac-email"></span></span>';
   $('.ac-email', el).textContent = 'para ' + (email || 'outra conta');
   // preso no canto direito do topo, em cima do uso do computador (sem ele, no canto da janela)
-  const pc = $('#abasDir'), topo = $('#abasTopo');   // 07/12: o uso do PC desceu pra lateral
+  const pc = $('#abasDir'), topo = $('#abasTopo');
   const rPc = pc && pc.offsetParent ? pc.getBoundingClientRect() : null;
   const rTopo = topo && topo.offsetParent ? topo.getBoundingClientRect() : null;
   el.style.right = (rPc && rPc.width ? Math.max(8, Math.round(window.innerWidth - rPc.right)) : 12) + 'px';
@@ -9657,53 +9661,13 @@ async function pintarContaLateral(engine, forcar) {
    o cartão informa que o limite está indisponível. */
 const nivelDeUso = (pct) => pct >= 90 ? 'alto' : pct >= 75 ? 'medio' : '';
 function pctDeUso(j) { return Math.min(100, Math.max(0, Math.round((j && j.pct) || 0))); }
-/* 07/12: na barra de ícones cada IA vira um grupo: o ícone-chefe (anel da conta em uso, sem número)
-   e a fileira .ul-contas, que abre com o mouse e traz um anel por conta. Os anéis continuam sendo
-   os .ut-ia de antes, só que dentro da fileira do grupo. */
-function grupoDoMotor(topo, engine) {
-  let g = $('.ul-grupo[data-motor="' + engine + '"]', topo);
-  if (!g) {
-    g = document.createElement('div');
-    g.className = 'ul-grupo'; g.dataset.motor = engine;
-    g.innerHTML = '<button class="ul-chefe" type="button" data-motor="' + engine + '"></button><div class="ul-contas"></div>';
-    const depois = MOTORES_VISIVEIS.slice(MOTORES_VISIVEIS.indexOf(engine) + 1)
-      .map(m => $('.ul-grupo[data-motor="' + m + '"]', topo)).find(Boolean);
-    topo.insertBefore(g, depois || null);
-    ligarGrupo(g);
-    $('.ul-chefe', g).addEventListener('click', () => abrirContaDaLateral(engine));
-  }
-  return $('.ul-contas', g);
-}
-/* mouse no grupo abre a fileira (só uma por vez); sair fecha, menos se o mouse foi pro cartão */
-function ligarGrupo(g) {
-  if (!g || g._ligado) return;
-  g._ligado = true;
-  g.addEventListener('mouseenter', () => { clearTimeout(g._fecha); $$('#usoTopo .ul-grupo.aberto').forEach(o => o !== g && o.classList.remove('aberto')); g.classList.add('aberto'); });
-  g.addEventListener('mouseleave', () => { clearTimeout(g._fecha); g._fecha = setTimeout(() => { if (!$('#usoCartao')?.matches(':hover')) g.classList.remove('aberto'); }, 220); });
-}
-/* cartão de uso: na barra lateral abre à DIREITA do anel (a fileira é vertical); no resto, embaixo */
+/* o cartão abre embaixo do anel, sem sair da janela */
 function posicionarCartaoUso(cartao, el, desvio) {
-  const r = el.getBoundingClientRect(), w = cartao.offsetWidth || 268, h = cartao.offsetHeight || 160;
-  if (el.closest('#usoTopo')) {
-    cartao.style.left = Math.round(Math.min(r.right + 10, window.innerWidth - w - 8)) + 'px';
-    cartao.style.top = Math.round(Math.max(8, Math.min(r.top - 10, window.innerHeight - h - 8))) + 'px';
-    return;
-  }
+  const r = el.getBoundingClientRect(), w = cartao.offsetWidth || 268;
   cartao.style.top = Math.round(r.bottom + 8) + 'px';
   cartao.style.left = Math.round(Math.max(8, Math.min(r.left + desvio(r, w), window.innerWidth - w - 8))) + 'px';
 }
-function pintarChefe(topo, engine) {
-  const g = $('.ul-grupo[data-motor="' + engine + '"]', topo); if (!g) return;
-  const anel = $$('.ut-ia', g), ativa = engine === 'claude' && contasTopo.length > 1 ? (contasTopo.find(x => x.ativa) || {}).id : '';
-  const el = (ativa && anel.find(a => a.dataset.conta === ativa)) || anel.find(a => !a.disabled) || anel[0];
-  const chefe = $('.ul-chefe', g);
-  chefe.dataset.nivel = el ? (el.dataset.nivel || '') : '';
-  chefe.innerHTML = el ? ($('.ut-anel', el)?.outerHTML || '') : '';
-  chefe.setAttribute('aria-label', 'Limites do ' + nomeDoMotor(engine) + (anel.length > 1 ? ' · ' + anel.length + ' contas' : ''));
-  g.dataset.varias = anel.length > 1 ? '1' : '';
-}
 function pintarAnelTopo(topo, engine, c, conta = '') {
-  if (topo.id === 'usoTopo') topo = grupoDoMotor(topo, engine);
   let el = $('.ut-ia[data-motor="' + engine + '"]' + (conta ? '[data-conta="' + conta + '"]' : ''), topo);
   if (!el) {
     el = document.createElement('button');
@@ -9720,7 +9684,6 @@ function pintarAnelTopo(topo, engine, c, conta = '') {
     // clicar abre a janela da conta (sair, trocar, contas guardadas), como o bloco antigo
     el.addEventListener('click', () => { if (el.disabled) return; fecharCartaoUso(true); if (el.dataset.entrar) return adicionarContaClaude(); abrirContaDaLateral(engine); });
   }
-  const raiz = el.closest('#usoTopo');
   const entrou = !!(c && c.entrou);
   el.disabled = !entrou;
   const cartaoDeste = (k) => !!k && k.dataset.motor === engine && (k.dataset.conta || '') === conta;
@@ -9742,7 +9705,6 @@ function pintarAnelTopo(topo, engine, c, conta = '') {
   // cartão aberto desta IA: repinta junto, com os números novos
   const cartao = $('#usoCartao');
   if (cartao && !cartao.classList.contains('hidden') && cartaoDeste(cartao)) abrirCartaoUso(el, engine);
-  if (raiz) pintarChefe(raiz, engine);
 }
 /* Várias contas do Claude: um anel por conta, sempre na mesma ordem (trocar a conta em uso não
    embaralha). A em uso aproveita o número da faixa de uso, que é o mais fresco. */
@@ -9764,7 +9726,6 @@ function pintarTopoDaIA(topo, engine, c) {
   }
   if (!varias) return pintarAnelTopo(topo, engine, c);
   for (const x of contasTopo) pintarAnelTopo(topo, engine, dadosDaContaTopo(x), x.id);
-  if (topo.id === 'usoTopo') pintarChefe(topo, engine);
 }
 async function lerContasTopo(atualizar) {
   if (!$('#usoTopo') || !window.api.contasClaudeEstado) return;
@@ -9843,7 +9804,6 @@ function abrirCartaoPc(el, k) {
 }
 function pintarUsoPc(u) {
   const topo = $('#usoPc'); if (!topo) return;
-  ligarGrupo(topo.closest('.ul-grupo'));
   usoPcUltimo = u;
   for (const k of ['cpu', 'ram', 'disco']) {
     let el = $('.ut-ia[data-pc="' + k + '"]', topo);
@@ -9931,8 +9891,7 @@ function abrirCartaoUso(el, engine) {
 }
 function fecharCartaoUso(agora) {
   clearTimeout(cartaoUsoTimer);
-  const fim = () => { const c = $('#usoCartao'); if (c) c.classList.add('hidden');
-    $$('#usoTopo .ul-grupo.aberto').forEach(g => { if (!g.matches(':hover')) g.classList.remove('aberto'); }); };
+  const fim = () => { const c = $('#usoCartao'); if (c) c.classList.add('hidden'); };
   if (agora) fim(); else cartaoUsoTimer = setTimeout(fim, 160);
 }
 function pintarUsoLateral(forcar) {
@@ -13620,6 +13579,7 @@ function abrirVistaLateral(v) {
   if (v === 'conversas') { recarregarConversas(); pintarUsoLateral(true); pintarTorre(); }
   // leva 11: mesma ideia da torre — estado de um minuto atrás não serve para dizer se um robô parou
   if (v === 'settings') pintarContasAjustes();
+  if (v === 'atividade') window.Atividade?.atualizar();
 }
 
 /* ⌘P: abre a coluna das conversas e ja poe o cursor na busca. A coluna que aparece e a do
@@ -13665,6 +13625,7 @@ function toggleSidebar() {
     const v = $$('.side-view').find(x => !x.classList.contains('hidden'));
     // sem forcar: abrir pelo atalho nao pode disparar um "claude auth status" novo toda vez
     if (v && v.dataset.view === 'conversas') { recarregarConversas(); pintarUsoLateral(); pintarTorre(); }
+    if (v && v.dataset.view === 'atividade') window.Atividade?.atualizar();
   }
 }
 

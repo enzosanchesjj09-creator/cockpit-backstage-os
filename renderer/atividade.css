@@ -1,0 +1,17 @@
+/* Vista "Atividade" (renderer/atividade.js): mesmas medidas dos cartões do painel Robôs. */
+.side-view[data-view="atividade"]{display:flex;flex-direction:column;min-height:0}
+.side-view[data-view="atividade"].hidden{display:none}
+.side-view[data-view="atividade"] .side-head > span:first-child{font:700 17px/22px var(--font-sans);letter-spacing:-.2px}
+.side-view[data-view="atividade"] .side-head .mini{position:static;opacity:1;margin:0}
+.atv-lista{flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable;display:flex;flex-direction:column;gap:6px;padding:8px 4px 28px 12px}
+.atv-lista::-webkit-scrollbar{width:8px}
+.atv-dia{flex:none;padding:14px 12px 1px;font:700 13px/16px var(--font-sans);color:var(--label-1)}
+.atv-dia:first-child{padding-top:0}
+.atv-item{flex:none;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--r-panel);
+  background:var(--fill-3);box-shadow:inset 0 0 0 1px var(--separator)}
+.atv-cab{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.atv-tit{min-width:0;font:600 12px/16px var(--font-sans);color:var(--label-1);overflow-wrap:anywhere}
+.atv-item.erro .atv-tit{color:var(--status-error)}
+.atv-hora{flex:none;font:400 11px/16px var(--font-sans);color:var(--label-2);font-variant-numeric:tabular-nums}
+.atv-det{font:400 11px/15px var(--font-sans);color:var(--label-2);overflow-wrap:anywhere}
+.atv-vazio{padding:10px 12px;font:400 11px/15px var(--font-sans);color:var(--label-3)}

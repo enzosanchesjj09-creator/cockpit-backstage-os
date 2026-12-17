@@ -14,6 +14,7 @@
      estado na hora (Entra/Fila, porcentagem, pasta atual). */
   const DICAS_ICONE = [
     ['.act[data-view="conversas"]', 'Conversas', 'Lista das conversas e, no topo, a Torre com o que espera por você.'],
+    ['.act[data-view="atividade"]', 'Atividade', 'Aberturas do app e erros, por dia.'],
     ['.act[data-view="settings"]', 'Ajustes', 'Contas das IAs, aparência e preferências do Cockpit.'],
     ['#btnNovaAba', 'Nova aba', 'Abre uma aba para outra pasta ou projeto. ⌘⇧T'],
     ['.side-head .mini[data-reload]', 'Atualizar', 'Relê a lista de conversas agora.'],

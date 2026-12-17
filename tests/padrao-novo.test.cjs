@@ -1,6 +1,5 @@
 'use strict';
-/* Toda conversa nova: Codex no Sol, Claude no Sonnet 5.5, os dois no Alto
-   (pedido do Homero em 15/09/2026; Sonnet 5.5 desde 06/10/2026). Este teste segura a regra e confere que o modelo do
+/* Toda conversa nova: Codex no Sol, Claude no Fable 5.2, os dois no Alto. Este teste segura a regra e confere que o modelo do
    Claude existe na lista do app, senao o fillModels cairia calado em outro. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -27,12 +26,12 @@ test('Codex nasce no Sol 6, no Alto', () => {
   assert.equal(esforcoNovo('codex'), 'high');
 });
 
-// 11/11/2026 (pedido dele): conversa nova do Claude nasce no Opus 5.5 com 1M de memória
-test('Claude nasce no Opus 5.5 (1M), no Alto, e o modelo existe na lista', () => {
-  assert.equal(modeloNovo('claude'), 'claude-opus-5-5[1m]');
+test('Claude nasce no Fable 5.2, no Alto, e o modelo existe na lista', () => {
+  assert.equal(modeloNovo('claude'), 'claude-fable-5-2');
+  assert.deepEqual(Array.from(MODELOS_CLAUDE).filter((x) => x.padrao).map((x) => x.id), ['claude-fable-5-2']);
   assert.equal(esforcoNovo('claude'), 'high');
   const m = MODELOS_CLAUDE.find((x) => x.id === PADRAO_NOVO.claude.model);
-  assert.ok(m, 'Opus 5.5 (1M) sumiu da lista do Claude');
+  assert.ok(m, 'Fable 5.2 sumiu da lista do Claude');
   assert.ok(m.efforts.includes('high'));
 });
 
@@ -44,4 +43,14 @@ test('as novas conversas usam a regra nos 3 caminhos', () => {
 
 test('a escolha guardada por pasta nao passa por cima no Claude e no Codex', () => {
   assert.match(src, /function aplicarEscolhaDaPasta\(P\) \{[\s\S]{0,400}if \(PADRAO_NOVO\[P\.engine\]\) return false;/);
+});
+
+test('catálogo guardado com o Opus marcado: o padrão vira o Fable, e a escolha do chat não muda', () => {
+  const c = { panes: new Map([['p1', { engine: 'claude', model: 'claude-opus-5-5' }]]), fillModels() {} };
+  vm.runInNewContext(trecho('const EF_NOVO', 'PADRAO_NOVO[eng].effort) || EF_NOVO;') + '\n' + trecho('let MODELOS_CLAUDE = [', '\n];')
+    + '\nlet MODELOS_CODEX = null;\n' + trecho('function aplicarCatalogoModelos(', '\n}')
+    + '\nthis.aplicar = (l) => { aplicarCatalogoModelos({ modelos: { claude: l } }); return MODELOS_CLAUDE.filter(m => m.padrao).map(m => m.id).join(); };', c);
+  assert.equal(c.aplicar([{ id: 'claude-opus-5-5', padrao: true }, { id: 'claude-fable-5-2' }]), 'claude-fable-5-2');
+  assert.equal(c.aplicar([{ id: 'claude-opus-6', padrao: true }, { id: 'claude-fable-6' }]), 'claude-fable-6');
+  assert.equal(c.panes.get('p1').model, 'claude-opus-5-5');
 });

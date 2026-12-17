@@ -48,9 +48,9 @@ html:is([data-theme="light"],[data-theme="dark"]){
 
   /* ---------- vidro: popovers e cartões flutuantes ---------- */
   & :is(.side-pastas,.lt-indice,.lt-menu,.exp-menu,#linkEscolha,.qd-toast,#estudoPilula,.bt-responder,
-    .ul-contas,#usoCartao,#avisoConta,.aba-fantasma,.dica,.ef-tip){
+    #usoCartao,#avisoConta,.aba-fantasma,.dica,.ef-tip){
     background:var(--glass-regular);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass)}
-  & :is(.side-pastas,.lt-indice,.lt-menu,.exp-menu,#linkEscolha,.ul-contas,#avisoConta,.pop-global,.menu-fantasma,
+  & :is(.side-pastas,.lt-indice,.lt-menu,.exp-menu,#linkEscolha,#avisoConta,.pop-global,.menu-fantasma,
     .p-busca,.qd-ferramentas){border-radius:var(--r-cartao)}
   & .modal.p-modal.como-menu > .modal-cx{border-radius:var(--r-cartao)}
   & :is(#usoCartao,#estudoPop,#maisDetalhes,#roboAjuda,#memoriaConversa,.nt-pop){border-radius:18px}
@@ -73,7 +73,7 @@ html:is([data-theme="light"],[data-theme="dark"]){
     .at-busca,.mo-x,.visor-abrir,.visor-x,.visor-marcar,.visor-leitor,.term-cancela,.term-link button,
     .qd-mini,.qd-zoom-bt,.qd-fer,.qd-esp-bt,.qd-bt,.hist-item,.torre-item,.rot-item,.ri-acao,.grp-cab,.new-chat,
     .side-filtro,.side-busca-cx,.sp-item,.aj-pop,.btn-wide,.ajc-bt,.ajc-ia,.aj-seg-bt,.cv-uso-entrar,.cv-erro,
-    .fx-acao,.fx-x,.act,.ut-ia,.ul-chefe,.ch-lado,.p-git,.p-close,.pb-bt,.p-estudos,.pp-no,.pp-sempre,.cont-chip,.sug-chip,
+    .fx-acao,.fx-x,.act,.ut-ia,.ch-lado,.p-git,.p-close,.pb-bt,.p-estudos,.pp-no,.pp-sempre,.cont-chip,.sug-chip,
     .cb,.p-model,.modo-btn,.p-compactar,.pq-op,.pq-outra,.pq-x,.sb-op,.md-levar,.md-x,.mo-chip,.menu-filtro,
     .msg-acoes button,.bt-copiar,.me-bts button,.cx-acao,.dif-abrir,.dif-desfaz,.ag-x,.lt-bt,.lt-busca,.lt-menu-it,
     .ltc-ler,.vb-bt,.tv-bt,.exp-item,.mp-nav-bt,.rev-nav-bt,.rev-barra button,.rc-x,.ep-min,.ep-x,.ep-bt,.ep-motor,

@@ -246,6 +246,8 @@ contextBridge.exposeInMainWorld('api', {
   onMenu: (cb) => ipcRenderer.on('menu', (_e, action) => cb(action)),
   // erro interno do processo principal: em vez de o app sumir da tela, aparece um aviso
   onErroApp: (cb) => ipcRenderer.on('app:erro', (_e, p) => cb(p)),
+  atividadeListar: () => ipcRenderer.invoke('atividade:listar'),
+  atividadeErro: (e) => ipcRenderer.invoke('atividade:erro', e),
 
   /* g3-debate — debate entre motores (Codex e Claude discutem lendo o projeto, só leitura) e
      concurso de agentes (worktree do Claude e do Codex). Rodam IA de verdade e mexem no git:

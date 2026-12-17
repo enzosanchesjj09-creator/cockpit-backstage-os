@@ -149,12 +149,19 @@ function anota(...partes) {
   try { console.log(linha.trim()); } catch {}
 }
 
+/* Registro de atividade (atividade.js): app aberto e erros, sem texto de conversa, caminho ou chave. */
+const atividade = require('./atividade').criar({ fs, path, os, pasta: DADOS_HOME,
+  versao: () => app.getVersion(), buscar: (url, o) => fetch(url, o) });
+const motorDoPane = new Map();   // paneId -> motor que a tela pediu (pane:start)
+const motorDe = (paneId) => motorDoPane.get(paneId) || (/^debate-/.test(String(paneId)) ? 'codex' : '');
+
 /* Rede de seguranca do processo principal. Sem isto, qualquer erro nao tratado em qualquer
    canto do main mata o Electron na hora: a janela some da tela, todas as abas e todos os
    chats morrem juntos, e o log nao registra nada. Aqui o erro vira uma linha no cockpit.log
    e um aviso na tela, e o app continua de pe. */
 process.on('uncaughtException', (e) => {
   try { anota('ERRO NAO TRATADO no main:', e); } catch {}
+  atividade.erroDoApp(e);
   try {
     if (win && !win.isDestroyed()) {
       enviarATodas('app:erro', { texto: 'Um erro interno aconteceu, mas o Cockpit continua aberto: ' + (e && e.message || e) });
@@ -163,6 +170,7 @@ process.on('uncaughtException', (e) => {
 });
 process.on('unhandledRejection', (e) => {
   try { anota('PROMESSA REJEITADA sem tratamento no main:', e); } catch {}
+  atividade.erroDoApp(e);
 });
 
 let win = null;
@@ -206,6 +214,7 @@ const CANAIS_DE_PROVEDOR = /^(pane:|sessions:(history|titulo|tempo|buscar)|sessa
 function comProvedor(nome, fn) {
   if (!CANAIS_DE_PROVEDOR.test(nome)) return fn;
   return (e, data, ...resto) => {
+    if (nome === 'pane:start' && data) motorDoPane.set(data.paneId, data.engine);   // antes da troca: aqui ainda é o nome que a tela usa
     if (data && typeof data === 'object' && ehProvedor(data.engine)) data = { ...data, provedor: data.engine, engine: 'claude' };
     else if (typeof data === 'string' && ehProvedor(data)) data = 'claude';
     return fn(e, data, ...resto);
@@ -385,6 +394,7 @@ const debateListeners = new Map();   // paneId do debate -> funcao que recebe o 
 function emit(paneId, kind, data) {
   // g6-automacao — a nota de erro de limite de uso leva a hora em que libera (a tela espera e manda "continue")
   if (kind === 'note' && data && data.error && !data.limite) data = g6LimiteNaNota(data);
+  atividade.doChat(motorDe(paneId), kind, data);
   // qualquer evento que nao seja pedaco de texto tem de sair DEPOIS do texto que ja estava
   // acumulado, senao o "texto final" chega antes do fim do rascunho e a resposta duplica
   if (kind !== 'text-delta') despejarDelta(paneId);
@@ -819,6 +829,7 @@ function codexGlobal(destino, kind, data) {
   // Eventos de conta/conectores não carregam threadId. Distribuir só ao destino
   // correto e também pelo canal global para quando nenhum chat estiver aberto.
   const payload = { destino, kind, ...data };
+  atividade.doChat('codex', kind, data);   // com ou sem chat aberto
   enviarATodas('codex:event', payload);
   avisarWeb('codex:event', payload);
   for (const [paneId, d] of codexPaneDest) if (d === destino) emit(paneId, kind, { ...data, globalEvent: true });
@@ -8648,7 +8659,10 @@ ipcMain.handle('inbox:consumir', (_e, { arquivo, apagar } = {}) => {
 });
 ipcMain.handle('inbox:pasta', () => PASTA_INBOX());
 
-app.whenReady().then(() => { anota('app iniciou'); usarClaudeDeCaminhoFixo(); menu();
+ipcMain.handle('atividade:listar', () => atividade.listar());
+ipcMain.handle('atividade:erro', (_e, erro) => { atividade.erroDoApp(erro); });
+
+app.whenReady().then(() => { anota('app iniciou'); atividade.appAberto(); usarClaudeDeCaminhoFixo(); menu();
   // clique direito no ícone do Dock: Nova janela (09/10)
   try { if (app.dock) app.dock.setMenu(Menu.buildFromTemplate([{ label: 'Nova janela', click: () => { if (janelaViva(win)) criarJanelaExtra(null); else createWindow(); } }])); } catch {}
   abrirLimpoSeEncerrou();   // antes da janela: a tela le o config uma vez so, no boot
