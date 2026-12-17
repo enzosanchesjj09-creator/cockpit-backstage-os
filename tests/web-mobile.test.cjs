@@ -33,12 +33,12 @@ test('Tailscale userspace chega ao login por loopback, sem abrir uma porta na LA
   const { s, origin } = await servidor(t);
   assert.equal(s.servidor.address().address, '127.0.0.1');
   const r = await fetch(origin);
-  assert.equal(r.status, 200); assert.match(await r.text(), /Senha do Cockpit/);
+  assert.equal(r.status, 200); assert.match(await r.text(), /Senha do Backstage OS/);
   assert.equal(s.endereco, '', 'não inventar endereço da LAN quando o Tailscale estiver desligado');
   const manifest = await (await fetch(origin + '/manifest.json')).json();
   assert.equal(manifest.display, 'standalone'); assert.equal(manifest.start_url, '/');
   const protegido = await (await fetch(origin + '/app.js', { headers: { 'X-Forwarded-For': '100.64.0.1', 'Tailscale-User-Login': 'falso' } })).text();
-  assert.match(protegido, /Senha do Cockpit/);
+  assert.match(protegido, /Senha do Backstage OS/);
 });
 
 test('WebSocket exige sessão e mesma origem; desligar remove todos os telefones', async t => {
@@ -89,10 +89,10 @@ test('Login salvo sobrevive ao reinicio e ao tempo; disco nao guarda senha nem c
   const b = await servidor(t, { arquivoSessoes });
   t.mock.method(Date, 'now', () => 20000000000000);
   const r = await fetch(b.origin, { headers: { Cookie: cookie } });
-  assert.doesNotMatch(await r.text(), /Senha do Cockpit/);
+  assert.doesNotMatch(await r.text(), /Senha do Backstage OS/);
   assert.match(r.headers.get('set-cookie'), /Max-Age=34560000/);
   const roubado = 'ckbos=' + JSON.parse(gravado).sessoes[0];
-  assert.match(await (await fetch(b.origin, { headers: { Cookie: roubado } })).text(), /Senha do Cockpit/);
+  assert.match(await (await fetch(b.origin, { headers: { Cookie: roubado } })).text(), /Senha do Backstage OS/);
 });
 
 test('Sair revoga so este aparelho, fecha seu WebSocket e nao volta depois de reiniciar', async t => {
@@ -103,15 +103,15 @@ test('Sair revoga so este aparelho, fecha seu WebSocket e nao volta depois de re
   await once(ws, 'open');
   assert.equal((await fetch(a.origin + '/sair', { headers: { Cookie: cookie } })).status, 405);
   assert.equal((await fetch(a.origin + '/sair', { method: 'POST', headers: { Cookie: cookie, Origin: 'https://estranho.test' } })).status, 403);
-  assert.doesNotMatch(await (await fetch(a.origin, { headers: { Cookie: cookie } })).text(), /Senha do Cockpit/);
+  assert.doesNotMatch(await (await fetch(a.origin, { headers: { Cookie: cookie } })).text(), /Senha do Backstage OS/);
   const fechou = once(ws, 'close');
   const r = await fetch(a.origin + '/sair', { method: 'POST', redirect: 'manual', headers: { Cookie: cookie, Origin: a.origin } });
   assert.equal(r.status, 303); assert.match(r.headers.get('set-cookie'), /Max-Age=0/);
   assert.equal((await fechou)[0], 1008);
   a.s.fechar(); await once(a.s.servidor, 'close');
   const b = await servidor(t, { arquivoSessoes });
-  assert.match(await (await fetch(b.origin, { headers: { Cookie: cookie } })).text(), /Senha do Cockpit/);
-  assert.doesNotMatch(await (await fetch(b.origin, { headers: { Cookie: outro } })).text(), /Senha do Cockpit/);
+  assert.match(await (await fetch(b.origin, { headers: { Cookie: cookie } })).text(), /Senha do Backstage OS/);
+  assert.doesNotMatch(await (await fetch(b.origin, { headers: { Cookie: outro } })).text(), /Senha do Backstage OS/);
 });
 
 test('Trocar senha invalida login salvo e falha ao gravar nunca informa login concluido', async t => {
@@ -119,7 +119,7 @@ test('Trocar senha invalida login salvo e falha ao gravar nunca informa login co
   const a = await servidor(t, { arquivoSessoes }); const cookie = await a.login();
   a.s.fechar(); await once(a.s.servidor, 'close');
   const b = await servidor(t, { arquivoSessoes, senha: 'nova-senha-de-teste' });
-  assert.match(await (await fetch(b.origin, { headers: { Cookie: cookie } })).text(), /Senha do Cockpit/);
+  assert.match(await (await fetch(b.origin, { headers: { Cookie: cookie } })).text(), /Senha do Backstage OS/);
   const c = await servidor(t, { arquivoSessoes: dir }); // alvo e um diretorio: rename deve falhar
   const falhou = await c.tentar('senha-apenas-de-teste');
   assert.equal(falhou.status, 503); assert.equal(falhou.headers.get('set-cookie'), null);
@@ -129,7 +129,7 @@ test('Telefone só alcança os comandos da tela dele, e cookie de outro site nã
   const { origin, login, term } = await servidor(t);
   // 'xckbos=abc123' tem 'ckbos=' dentro: a busca solta lia esse valor e pedia senha de novo
   const cookie = 'xckbos=abc123; ' + await login();
-  assert.doesNotMatch(await (await fetch(origin, { headers: { Cookie: cookie } })).text(), /Senha do Cockpit/);
+  assert.doesNotMatch(await (await fetch(origin, { headers: { Cookie: cookie } })).text(), /Senha do Backstage OS/);
   const ws = new WebSocket(origin.replace('http:', 'ws:') + '/ws', { headers: { Origin: origin, Cookie: cookie } });
   await once(ws, 'open');
   const pedir = async (nome, arg) => {

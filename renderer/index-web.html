@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-8KLw7v3tIclts0srRHD7ucqvglGFHnVAZLyGUz3c9O0='; style-src 'self' 'unsafe-inline' https: http:; img-src 'self' data: blob: https: http:; font-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' ws: wss: file:;">
-<title>Cockpit</title>
+<title>Backstage OS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Cockpit">
+<meta name="apple-mobile-web-app-title" content="Backstage OS">
 <meta name="theme-color" content="#161617">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -117,12 +117,12 @@
 <div id="titlebar">
   <div class="tb-drag"></div>
   <button id="btnGaveta" class="tb-btn so-celular" aria-label="Conversas e históricos" aria-expanded="false"><svg viewBox="0 0 16 16" class="ic" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.75" width="12" height="10.5" rx="1.75"></rect><path d="M6.25 2.75v10.5"></path></g></svg></button>
-  <div class="tb-center" id="tbTitle">Cockpit</div>
+  <div class="tb-center" id="tbTitle">Backstage OS</div>
   <div class="tb-right"><button id="btnInstalar" class="tb-btn" title="Adicionar à Tela de Início">Instalar</button></div>
 </div>
 
 <dialog id="instalarApp" aria-labelledby="instalarTitulo">
-  <h2 id="instalarTitulo">Cockpit no iPhone</h2>
+  <h2 id="instalarTitulo">Backstage OS no iPhone</h2>
   <p>Suas conversas e históricos do Mac, em um app de tela cheia.</p>
   <ol><li>Abra este endereço no Safari.</li><li>Toque em Compartilhar e em <strong>Adicionar à Tela de Início</strong>.</li><li>Ative <strong>Abrir como App da Web</strong> e toque em Adicionar.</li></ol>
   <p>Mantenha o Tailscale conectado e o Mac ligado.</p>
@@ -213,7 +213,7 @@
           <div class="aj-gtit">Geral</div>
           <div class="aj-cartao">
             <section class="aj aj-aparencia">
-              <div class="aj-tit">Aparência<button class="info" type="button" aria-label="Como funciona" data-dica="Automática segue o claro e o escuro do iPhone. Com Aumentar contraste ligado no iPhone, o Cockpit reforça o contraste sozinho."></button></div>
+              <div class="aj-tit">Aparência<button class="info" type="button" aria-label="Como funciona" data-dica="Automática segue o claro e o escuro do iPhone. Com Aumentar contraste ligado no iPhone, o Backstage OS reforça o contraste sozinho."></button></div>
               <!-- pop-up (26/09, como no desenho): o <select> invisível por cima abre o menu do
                    sistema; o botão mostra a escolha (pintarAparencia no app.js) -->
               <label class="aj-pop aj-sel"><span class="path-box" id="aparenciaTxt">Automática</span><span class="aj-seta"><svg viewBox="0 0 16 16" class="ic" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6L8 3.5 10.5 6M5.5 10L8 12.5 10.5 10"></path></g></svg></span><select id="selAparencia" aria-label="Aparência"><option value="auto">Automática</option><option value="clara">Clara</option><option value="escura">Escura</option></select></label>
@@ -262,7 +262,7 @@
             </section>
             <section class="aj" title="Acesso total ligado: os chats enxergam o Mac inteiro. A pasta escolhida é só o ponto de partida. O Codex usa a sua conta do ChatGPT. O Claude usa o Claude Code já instalado, com suas skills e memória.">
               <div class="aj-tit">Versão</div>
-              <span class="aj-txt" id="verLine">Cockpit</span>
+              <span class="aj-txt" id="verLine">Backstage OS</span>
             </section>
             <!-- leva 6: o caminho MUDA entre rodar por npm start (pasta "cockpit") e o app
                  instalado (pasta "Cockpit"). Nenhum script pode cravar: é daqui que se copia.

@@ -68,7 +68,7 @@
     folha.append(c);
     return c;
   }
-  const nomeDoChat = (r) => [r && r.ia, r && r.titulo].filter(Boolean).join(' · ') || 'Cockpit';
+  const nomeDoChat = (r) => [r && r.ia, r && r.titulo].filter(Boolean).join(' · ') || 'Backstage OS';
 
   function pintarFim(r, titulo, texto) {
     const c = moldura(nomeDoChat(r), false);
@@ -235,12 +235,12 @@
   async function abrir(a) {
     fechar();
     alvo = a;
-    const c = moldura('Cockpit', false);
+    const c = moldura('Backstage OS', false);
     c.append(el('div', 'pp-por', 'Abrindo o pedido…'));
     const r = await ler();
     if (alvo !== a) return;
     if (!r || r.erro) {
-      const m = moldura('Cockpit', false);
+      const m = moldura('Backstage OS', false);
       m.append(el('div', 'longe-pede', 'Não consegui falar com o Mac'));
       m.append(el('div', 'pp-por', (r && r.erro) || 'Confira o Tailscale e tente de novo.'));
       const bts = el('div', 'pp-btns');

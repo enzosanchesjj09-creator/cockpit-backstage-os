@@ -158,11 +158,11 @@
       // ele ir reiniciar o Mac atras de um problema que e so da conexao.
       const msg = motivo === 'rede'
         ? 'A conexão caiu no meio do envio do vídeo. Tente de novo com uma rede mais estável.'
-        : 'Mandar vídeo daqui só funciona com o Cockpit do Mac atualizado. Reinicie o Cockpit no Mac e tente de novo.';
+        : 'Mandar vídeo daqui só funciona com o Backstage OS do Mac atualizado. Reinicie o Backstage OS no Mac e tente de novo.';
       return { error: msg };
     }
     if (f.size > TETO_CANO_ANTIGO) {
-      return { error: 'Este arquivo tem ' + Math.round(f.size / MB) + ' MB e por aqui só passam 5 MB. Reinicie o Cockpit no Mac para mandar arquivo grande.' };
+      return { error: 'Este arquivo tem ' + Math.round(f.size / MB) + ' MB e por aqui só passam 5 MB. Reinicie o Backstage OS no Mac para mandar arquivo grande.' };
     }
     const dados = await new Promise((ok, nao) => {
       const fr = new FileReader();

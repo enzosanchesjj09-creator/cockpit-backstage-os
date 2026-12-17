@@ -37,7 +37,7 @@ test('Arquivo grande e enviado por HTTP, com ranges, autenticacao e bytes intact
   const base = 'http://127.0.0.1:' + web.servidor.address().port;
   const login = await fetch(base + '/entrar', { method: 'POST', redirect: 'manual', body: new URLSearchParams({ s: 'teste' }) });
   const cookie = login.headers.get('set-cookie').split(';')[0], url = base + '/revisao/' + a.ticket + '/arquivo';
-  assert.match(await (await fetch(url)).text(), /Senha do Cockpit/);
+  assert.match(await (await fetch(url)).text(), /Senha do Backstage OS/);
   const r = await fetch(url, { headers: { Cookie: cookie, Range: 'bytes=0-7' } });
   assert.equal(r.status, 206); assert.equal(r.headers.get('content-range'), 'bytes 0-7/' + b.length); assert.equal(await r.text(), '%PDF-1.7');
   const inteiro = await fetch(url, { headers: { Cookie: cookie } }); assert.deepEqual(Buffer.from(await inteiro.arrayBuffer()), b);

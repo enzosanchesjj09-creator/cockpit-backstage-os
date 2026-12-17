@@ -200,7 +200,7 @@ function receberUpload(req, res, { temSessao, pasta, endereco }) {
   };
   // toda recusa fecha a conexao: o arquivo ja esta subindo e nao adianta deixar o resto chegar
   if (req.method !== 'POST') return responder(405, { error: 'use POST' }, true);
-  if (!temSessao) return responder(401, { error: 'sessão expirada, entre de novo no Cockpit' }, true);
+  if (!temSessao) return responder(401, { error: 'sessão expirada, entre de novo no Backstage OS' }, true);
   if (!mesmaOrigem(req, endereco)) return responder(403, { error: 'origem inválida' }, true);
 
   const grande = 'arquivo grande demais (o limite é 500 MB)';
@@ -290,7 +290,7 @@ function receberUpload(req, res, { temSessao, pasta, endereco }) {
 
 function criar({ pastaRenderer, handlers, ouvintes, rotas = {}, porta, senha, aoLog, somenteTailscale = false, endereco = '', pastaColados = '', arquivoSessoes }) {
   // com a chave geral desligada (identidade.js) nenhuma porta abre
-  if (!require('./identidade').RECURSOS.modoWeb) throw new Error('O acesso pelo celular está desligado neste Cockpit.');
+  if (!require('./identidade').RECURSOS.modoWeb) throw new Error('O acesso pelo celular está desligado neste Backstage OS.');
   const { WebSocketServer } = require('ws');
   // R2-041: o main.js sobe com endereco placeholder e troca depois (web.endereco = end),
   // ja que o tailscale responde so depois do boot. Antes esse valor ficava preso no
@@ -704,11 +704,11 @@ function paginaSenha(errou, detalhe = '') {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Cockpit">
+<meta name="apple-mobile-web-app-title" content="Backstage OS">
 <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icone-180.png">
-<title>Cockpit</title><style>
+<title>Backstage OS</title><style>
 /* As cores eram cravadas no escuro: quem usa o tema Claro tomava uma tela preta na cara e o
    app saltava para o branco logo depois. Agora a porta de entrada segue o aparelho, com a
    mesma paleta do app (os tokens do redesenho de 25/09, renderer/cockpit-tokens.css).
@@ -731,8 +731,8 @@ color:#fff;font-size:15px;font-weight:600}
 .erro{color:var(--erro);font-size:12.5px;margin-top:10px}
 details{margin-top:28px;color:var(--ajuda);font-size:13px;line-height:1.6}summary{cursor:pointer}details p{margin-top:10px}
 </style></head><body><form action="/entrar" method="post">
-<h1>Cockpit</h1><p>Digite a senha que aparece no Mac</p>
-<input name="s" type="password" autocomplete="current-password" aria-label="Senha do Cockpit" placeholder="senha mostrada no Mac" required>
+<h1>Backstage OS</h1><p>Digite a senha que aparece no Mac</p>
+<input name="s" type="password" autocomplete="current-password" aria-label="Senha do Backstage OS" placeholder="senha mostrada no Mac" required>
 <button>Entrar</button>${errou ? '<div class="erro">' + (detalhe || 'Senha errada') + '</div>' : ''}
 <details><summary>Instalar no iPhone</summary><p>No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Ative Abrir como App da Web e toque em Adicionar.</p><p>As conversas ficam no Mac. Mantenha o Mac ligado e o Tailscale conectado.</p></details>
 </form></body></html>`;
