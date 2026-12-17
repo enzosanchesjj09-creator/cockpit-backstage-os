@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="seguranca.css">  <!-- g4-seguranca -->
 <link rel="stylesheet" href="automacao.css">
 <link rel="stylesheet" href="atividade.css">
+<link rel="stylesheet" href="caixa-ferramentas.css">
 <link rel="stylesheet" href="redesign/ajustes.css">
 <link rel="stylesheet" href="redesign/apple.css">  <!-- acabamento Apple -->
 <link rel="stylesheet" href="redesign/backstage.css">  <!-- identidade Backstage OS: sempre o último; tirar esta linha desfaz -->
@@ -102,6 +103,10 @@
     <!-- Atividade: app aberto e erros (renderer/atividade.js) -->
     <button class="act" data-view="atividade" title="Atividade">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 8.5h2.6L6.4 3.25l3.2 9.5 2-4.25h2.65"></path></svg>
+    </button>
+    <!-- Caixa de Ferramentas: abre na área dos chats, não na coluna, por isso não tem data-view (renderer/caixa-ferramentas.js) -->
+    <button class="act" id="btnCaixaFerramentas" title="Caixa de Ferramentas" aria-pressed="false">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="12" height="8.5" rx="1.5"></rect><path d="M5.75 5V3.75A1.25 1.25 0 0 1 7 2.5h2a1.25 1.25 0 0 1 1.25 1.25V5M2 8.75h4.5M9.5 8.75H14M6.5 7.75h3v2h-3z"></path></svg>
     </button>
   </nav>
 
@@ -335,6 +340,36 @@
   <div id="dragbar"></div>
 
   <div id="panes"></div>
+  <!-- Caixa de Ferramentas: cobre o retângulo do #panes enquanto está aberta; as colunas são desenhadas pelo caixa-ferramentas.js -->
+  <div id="cf-caixa" class="hidden" role="region" aria-label="Caixa de Ferramentas" tabindex="-1">
+    <div class="cf-topo">
+      <h1 class="cf-tit">Caixa de Ferramentas</h1>
+      <p>Monte o pedido como Lego e abra o chat já com cliente, funil e cadeira certos. Não achou o que queria? Use o <b>Outro</b> da coluna e escreva: o chat lê e remonta a estrutura.</p>
+    </div>
+    <div id="cf-recentes"></div>
+    <div class="cf-colunas">
+      <div class="cf-cartao"><h2><b>01</b>Para quem</h2><p class="cf-sub">Cliente e lançamento.</p><div id="cf-c-cliente"></div></div>
+      <div class="cf-cartao"><h2><b>02</b>Qual funil</h2><p class="cf-sub">Puxa o método, os números e os cursos do funil.</p><div id="cf-c-funil"></div></div>
+      <div class="cf-cartao"><h2><b>03</b>O que fazer</h2><p class="cf-sub">Estrutura, performance ou debate.</p><div id="cf-c-modo"></div></div>
+      <div class="cf-cartao"><h2><b>04</b><span id="cf-t4">A peça</span></h2><p class="cf-sub" id="cf-p4">Escolha o que fazer primeiro.</p><div id="cf-c-quarto"></div></div>
+    </div>
+    <div class="cf-pedido"><div class="cf-cartao">
+      <p id="cf-frase">Monte o pedido acima.</p>
+      <p id="cf-falta"></p>
+      <label for="cf-detalhe" id="cf-rot-detalhe">Detalhe do pedido (opcional)</label>
+      <input type="text" id="cf-detalhe" autocomplete="off">
+      <ul id="cf-puxa"></ul>
+      <details id="cf-det-previa"><summary>Ver e ajustar o texto que vai para o chat</summary>
+        <textarea id="cf-previa" spellcheck="false" aria-label="Texto do pedido"></textarea></details>
+      <div class="cf-barra">
+        <button class="cf-acao" id="cf-abrir" type="button" disabled>Abrir no Cockpit Backstage OS</button>
+        <button class="cf-acao cf-sec" id="cf-copiar" type="button" disabled>Copiar pedido</button>
+        <span id="cf-conta"></span>
+      </div>
+      <p id="cf-aviso" role="status"></p>
+    </div></div>
+    <div id="cf-rodape"></div>
+  </div>
 </div>
 
 <!-- tela "Nova aba": sheet que desce do topo (redesenho 25/09). Cada grupo mora no seu
@@ -556,6 +591,8 @@
 <script src="app.js"></script>
 <script src="dica-icone.js"></script>
 <script src="atividade.js"></script>
+<script src="caixa-ferramentas-catalogo.js"></script>
+<script src="caixa-ferramentas.js"></script>
 <script src="funcionarios.js"></script>
 <script src="espelho.js"></script>
 <!-- g3-debate: debate entre Codex e Claude e concurso de agentes (depois do app.js: usam o que ele define) -->

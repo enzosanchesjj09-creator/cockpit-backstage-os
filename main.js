@@ -8681,6 +8681,8 @@ ipcMain.handle('inbox:consumir', (_e, { arquivo, apagar } = {}) => {
 ipcMain.handle('inbox:pasta', () => PASTA_INBOX());
 
 ipcMain.handle('atividade:listar', () => atividade.listar());
+// catálogo da Caixa de Ferramentas no disco: caminho fixo, só leitura, nunca executado (fora do HANDLERS: o celular não alcança)
+ipcMain.handle('caixa:catalogo', () => require('./caixa-catalogo').lerDoDisco({ fs, home: HOME }));
 ipcMain.handle('atividade:erro', (_e, erro) => { atividade.erroDoApp(erro); });
 
 app.whenReady().then(() => { anota('app iniciou'); atividade.appAberto(); usarClaudeDeCaminhoFixo(); menu();

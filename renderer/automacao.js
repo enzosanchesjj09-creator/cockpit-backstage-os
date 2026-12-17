@@ -1081,6 +1081,12 @@
     savePanes();
     setTimeout(() => { if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {} } }, 80);
   }
+  /* a Caixa de Ferramentas usa o mesmo caminho do link. Devolve se o chat abriu com o texto no campo */
+  raiz.CockpitAbrirPedido = (a) => {
+    abrirPastaDeFora(a);
+    const inp = focusPane && q('.p-input', focusPane.el);
+    return !!inp && inp.value === String(a.texto);
+  };
   if (!noCelular() && api().onDeFora) api().onDeFora((a) => { try { abrirPastaDeFora(a); } catch (e) { console.error('g6 de fora', e); } });
 
   /* ====================================================================== 6. Ajustes novos (grupo Automação) */

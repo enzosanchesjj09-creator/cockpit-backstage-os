@@ -1846,6 +1846,7 @@ function paintEngine(P) {
 }
 function setFocus(P) {
   if (!P) return;
+  if (window.CaixaFerramentas) window.CaixaFerramentas.fechar({ semFoco: true });   // foi para um chat: a Caixa sai da frente
   const A = abaDe(P);
   if (A && !P.estudo) { A.ativo = P.id; if (abaAtiva !== A) ativarAbaProjeto(A); }   // g2-estudar: guarda do estudo
   if (window.SEM_ELECTRON) window.dispatchEvent(new CustomEvent('cockpit:foco', { detail: { paneId: P.id } }));
@@ -7109,6 +7110,11 @@ document.addEventListener('keydown', (e) => {
   if (qdPainelAberto()) { if (window.Quadro) window.Quadro.fechar(); return; }
   // o painel dos agentes vem logo depois
   if (agPainelAberto()) { fecharPainelAgentes(); return; }
+  // a Caixa de Ferramentas tapa os chats: o Esc fecha ela e nunca chega ao chat escondido (negar pedido, parar a IA)
+  if (window.CaixaFerramentas && window.CaixaFerramentas.aberta()) {
+    if (!e.defaultPrevented) { e.preventDefault(); window.CaixaFerramentas.fechar(); }
+    return;
+  }
   // fecha so o painel que de fato esta com o visor aberto, nunca todos de uma vez
   const abertoEm = [...panes.values()].find(P => !$('.p-visor', P.el).classList.contains('hidden'));
   if (abertoEm) { fecharVisor(abertoEm); return; }
@@ -7134,7 +7140,7 @@ document.addEventListener('keydown', (e) => {
    qualquer coisa aberta por cima o Enter é da camada da frente. Menu, visor e janelinha moram no
    painel dono: só contam os da aba da frente (a mesma conta do anel da caixa, caixa.css). O visor
    esquecido numa aba de fundo está em display:none e não pode travar o ↩ da aba da frente. */
-const CAMADA_POR_CIMA = '#telaAtalhos:not(.hidden), #novaAba:not(.hidden), #qdPainel:not(.hidden), #agPainel:not(.hidden),'
+const CAMADA_POR_CIMA = '#cf-caixa:not(.hidden), #telaAtalhos:not(.hidden), #novaAba:not(.hidden), #qdPainel:not(.hidden), #agPainel:not(.hidden),'
   + ' #modalGrupo:not(.hidden), #modalModelosNovos:not(.hidden), #popGrupo:not(.hidden), .espaco:not(.oculta) .pane .p-modal:not(.hidden),'
   + ' .espaco:not(.oculta) .pane .p-visor:not(.hidden)';
 document.addEventListener('keydown', (e) => {
@@ -13301,13 +13307,14 @@ $('#btnDefCwd').addEventListener('click', async () => {
   cfg.defCwd = p; await window.api.setConfig(cfg); pintarCaminho($('#defCwd'), p);
 });
 
-document.querySelectorAll('.act').forEach(b => b.addEventListener('click', () => {
+// só os ícones que abrem uma vista da coluna (a Caixa de Ferramentas não tem data-view e cuida do dela)
+document.querySelectorAll('.act[data-view]').forEach(b => b.addEventListener('click', () => {
   const v = b.dataset.view;
   const fechada = $('#sidebar').classList.contains('hidden');
   // clicar no icone que ja esta aberto fecha a coluna; se estava fechada, abre e carrega
   if (b.classList.contains('active') && !fechada) return toggleSidebar();
   $('#sidebar').classList.remove('hidden'); $('#dragbar').classList.remove('hidden');
-  document.querySelectorAll('.act').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.act[data-view]').forEach(x => x.classList.toggle('active', x === b));
   document.querySelectorAll('.side-view').forEach(x => x.classList.toggle('hidden', x.dataset.view !== v));
   abrirVistaLateral(v);
 }));
@@ -13668,7 +13675,7 @@ function toggleSidebar() {
 function sincronizarIconesLaterais() {
   const fechada = $('#sidebar').classList.contains('hidden');
   const vista = fechada ? null : (($$('.side-view').find(v => !v.classList.contains('hidden')) || {}).dataset || {}).view;
-  $$('.act').forEach(x => x.classList.toggle('active', !!vista && x.dataset.view === vista));
+  $$('.act[data-view]').forEach(x => x.classList.toggle('active', !!vista && x.dataset.view === vista));
 }
 
 
@@ -14031,6 +14038,7 @@ function acaoDeMenu(a) {
   const ACOES_DO_PAINEL = ['newPane', 'newTab', 'closePane', 'reabrirFechado', 'pickFolder', 'clearPane',
     'buscarNaConversa', 'buscarConversa', 'perguntarAosDois', 'ditar', 'salvarVault', 'toggleSidebar', 'foco'];
   if (window.Quadro && window.Quadro.aberto && window.Quadro.aberto() && ACOES_DO_PAINEL.includes(a)) return;
+  if (window.CaixaFerramentas && window.CaixaFerramentas.noMenu(a)) return;   // a Caixa de Ferramentas também tapa o chat
   // g1-conversa — o Leitor em tela cheia e a mini página tapam o chat: ⌘W fecha só eles (porteiroDaConversa, no fim do arquivo)
   if (typeof porteiroDaConversa === 'function' && porteiroDaConversa(a)) return;
   if (a === 'atalhos') return alternarTelaAtalhos();
