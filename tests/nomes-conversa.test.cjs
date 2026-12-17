@@ -359,7 +359,9 @@ test('o título do próprio Claude não passa por cima do nome que o Cockpit est
 
 test('envio: a 1ª mensagem chama a IA na hora e as outras não (a revisão é no fim do turno)', () => {
   const send = func('send');
-  assert.match(send, /if \(!P\.titulo\) \{ P\.titulo = nomeDaConversa\(P, text, anexos\); pintarNome\(P\); nomearCurto\(P, 'comeco'\); \}/);
+  // C4: o nome sai do pedido sem o "/cadeira" que o seletor põe na frente
+  assert.match(send, /const semCadeira = text;\n/);
+  assert.match(send, /if \(!P\.titulo\) \{ P\.titulo = nomeDaConversa\(P, semCadeira, anexos\); pintarNome\(P\); nomearCurto\(P, 'comeco'\); \}/);
   assert.doesNotMatch(send, /\[2, 4, 8\]/, 'a revisao no envio nao via a resposta do assistente');
   assert.match(app, /salvarNomeCurto\(P\);\n\s+nomearNoFimDoTurno\(P\);/);
 });

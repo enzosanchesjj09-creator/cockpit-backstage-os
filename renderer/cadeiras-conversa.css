@@ -1,0 +1,43 @@
+/* Cadeiras na tela de nova conversa (cadeiras-conversa.js). Cores só dos tokens: segue todos os temas.
+   Com o seletor, a capa (logo, título e frase do backstage.css) deixa de ser posicionada pelo meio e
+   vira uma coluna: nada encosta em nada, qualquer que seja a largura do painel. */
+.pane-chat > .pane-empty.com-cadeiras{container-type:size;flex-direction:column;justify-content:center}
+.com-cadeiras > .pe-logo{flex:none;order:1}
+.cadeiras{order:4;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;max-width:660px;margin-top:28px;padding:2px}
+.cadeira{flex:none;padding:5px 12px;border:1px solid var(--separator);border-radius:999px;background:var(--bs-placa,var(--bg-elevated));
+  color:var(--label-2);font:500 12.5px/18px var(--font-sans);white-space:nowrap;cursor:default;
+  transition:background-color var(--dur-fast) ease-out,border-color var(--dur-fast) ease-out,color var(--dur-fast) ease-out}
+.cadeira:hover{border-color:var(--separator-strong);color:var(--label-1)}
+.cadeira:active{background:var(--fill-2)}
+.cadeira[aria-pressed=true]{border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--bs-realce-txt,var(--accent-text));font-weight:600;
+  background:var(--bs-realce,color-mix(in srgb,var(--accent) 14%,var(--bg-elevated)))}
+.cadeira:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Claro e Escuro: a capa tem as placas (104 px em volta do logo), o selo em cima, o título e a frase */
+html:is([data-theme="light"],[data-theme="dark"]){
+  & .espaco .pane-chat > .pane-empty.com-cadeiras{
+    & > .pe-logo{margin:34px 0 56px}
+    &::before,&::after{position:static;display:none;flex:none;width:100%}
+    &::before{order:2}
+    &::after{order:3;margin-top:10px}
+  }
+  @container (min-height:430px){
+    & .espaco .pane-chat > .pane-empty.com-cadeiras{
+      & > .pe-logo{margin:92px 0 74px}
+      &::before,&::after{display:block}
+      & > .cadeiras{margin-top:22px}
+    }
+  }
+  @container (max-height:429px){
+    & .espaco .pane-chat > .pane-empty.com-cadeiras > .pe-logo::after{display:none}
+  }
+}
+/* painel baixo (dividido na horizontal): sai o logo, depois a fileira rola de lado numa linha só */
+@container (max-height:260px){
+  html .espaco .pane-chat > .pane-empty.com-cadeiras > .pe-logo{display:none}
+  .com-cadeiras > .cadeiras{margin-top:0}
+}
+@container (max-height:150px){
+  .com-cadeiras > .cadeiras{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+}
+@media (prefers-reduced-motion:reduce){.cadeira{transition:none}}

@@ -35,7 +35,7 @@ function formatoOk(c) {
     && lista(c.lentes, lenteOk) && c.lentes.length > 0
     && lista(c.periodos, cheio) && c.periodos.length > 0
     && lista(c.pautas, (p) => obj(p) && cheio(p.cadeira) && lista(p.itens, txt))
-    && lista(c.clientes, clienteOk) && c.clientes.length > 0 && c.clientes[0].pasta.includes('/CLIENTES/')
+    && lista(c.clientes, clienteOk) && c.clientes.length > 0 && c.clientes.some((x) => x.pasta.includes('/CLIENTES/'))
     && opcional(c.cadeirasSemComando, (l) => lista(l, txt));
 }
 

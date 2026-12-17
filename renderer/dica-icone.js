@@ -17,6 +17,7 @@
     ['.act[data-view="atividade"]', 'Atividade', 'Aberturas do app e erros, por dia.'],
     ['#btnCaixaFerramentas', 'Caixa de Ferramentas', 'Monta o pedido e abre o chat na pasta do cliente, com o texto escrito.'],
     ['.act[data-view="settings"]', 'Ajustes', 'Contas das IAs, aparência e preferências do Cockpit.'],
+    ['#btnCliente', 'Clientes', 'Abre uma conversa na pasta de um cliente, já com o Cérebro e o Drive dele.'],
     ['#btnNovaAba', 'Nova aba', 'Abre uma aba para outra pasta ou projeto. ⌘⇧T'],
     ['.side-head .mini[data-reload]', 'Atualizar', 'Relê a lista de conversas agora.'],
     ['.side-lupa', 'Buscar', 'Procura em todas as conversas, de todas as IAs.'],

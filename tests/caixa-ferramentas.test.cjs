@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
 const { lerTexto, lerDoDisco, caminhoDoCatalogo, TETO_BYTES } = require('../caixa-catalogo');
+const { normalizarCatalogo } = require('../renderer/clientes-backstage');
 const { loadMain } = require('./main-harness.cjs');
 
 const raiz = path.join(__dirname, '..');
@@ -35,6 +36,22 @@ test('arquivo bom do disco é lido', (t) => {
   const c = catalogo(); c.gerado = '2027-01-02 08:00';
   const { home } = casa(t, emJs(c));
   assert.deepEqual(lerDoDisco({ fs, home }), c);
+});
+
+test('catálogo do disco com a agência em primeiro lugar continua aceito, e a Caixa fica só com os 7', (t) => {
+  const c = catalogo(), AG = '00. AGÊNCIA - BACKSTAGE', pasta = '~/Projetos-IA/' + AG;
+  c.gerado = '2027-01-02 08:00';
+  c.clientes.unshift({ id: AG, nome: 'Agência', pasta, projetos: [{ id: 'P', nome: 'P', tag: '', tipo: '', pasta: pasta + '/P', grupo: '' }] });
+  const lido = lerDoDisco({ fs, home: casa(t, emJs(c)).home });
+  assert.ok(lido); assert.equal(lido.clientes.length, 12);
+  const C = normalizarCatalogo(lido);
+  assert.deepEqual(C.clientes.map((x) => x.id), ['14. IGOR RIZO', '13. VINICIUS MELO', '18. ANDRÉ BOSSAY', '16. FRANCISCO AMARAL', '19. PEDRO QUADRADO', '22. ANA ESTEVES', AG]);
+  assert.ok(C.clientes.every((x) => x.principal && x.drive));
+  assert.ok(lerTexto(emJs(C)), 'o catálogo só com os 7 também passa no formato');
+  // a tela filtra nos dois caminhos (embutido e disco) e não tem mais "Mais clientes"
+  const js = ler('renderer/caixa-ferramentas.js');
+  assert.match(js, /let C = soOsSete\(window\.CATALOGO\)/); assert.match(js, /C = soOsSete\(novo\)/);
+  assert.doesNotMatch(js, /Mais clientes/); assert.match(js, /Google Drive do cliente \(só leitura sob demanda/);
 });
 
 test('lixo, formato torto e código são recusados sem executar nada', () => {

@@ -1,0 +1,40 @@
+/* Seletor de cliente na barra de cima (seletor-cliente.js). Mora na ilha das abas, antes delas.
+   A barra arrasta a janela: botão e menu precisam do no-drag, senão o clique não chega.
+   Os --bs-* só existem no Claro e no Escuro (backstage.css), por isso todos têm reserva. */
+#btnCliente{flex:none;display:flex;align-items:center;gap:6px;height:24px;margin-right:13px;padding:0 8px 0 4px;position:relative;
+  border:0;border-radius:var(--r-capsule);background:transparent;color:var(--label-2);font:500 12px/15px var(--font-sans);white-space:nowrap;
+  cursor:default;-webkit-app-region:no-drag;transition:background-color var(--dur-fast) ease-out,color var(--dur-fast) ease-out}
+#btnCliente::after{content:"";position:absolute;right:-7px;top:5px;width:1px;height:14px;background:var(--separator-strong);pointer-events:none}
+#btnCliente:hover,#btnCliente[aria-expanded=true]{background:var(--fill-2);color:var(--label-1)}
+#btnCliente:focus-visible{outline:none;box-shadow:var(--anel-foco)}
+#btnCliente .ic{flex:none;width:14px;height:14px;margin-left:3px}
+#btnCliente .sc-seta{width:10px;height:10px;margin-left:-1px;opacity:.7}
+#btnCliente .sc-nome{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+#btnCliente .sc-sigla{display:none}
+#btnCliente.tem{color:var(--label-1)}
+#btnCliente.tem .sc-sigla{display:grid}
+#btnCliente.tem .sc-pessoas{display:none}
+@media (max-width:1100px){#btnCliente .sc-nome{display:none}}
+
+.sc-sigla{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;
+  background:var(--bs-realce,color-mix(in srgb,var(--accent) 14%,transparent));color:var(--bs-realce-txt,var(--accent-text));
+  font:700 8.5px/1 var(--font-sans);letter-spacing:.01em}
+
+#menuClientes{position:fixed;z-index:9000;width:264px;max-height:calc(100vh - 60px);overflow-y:auto;box-sizing:border-box;padding:6px;border-radius:16px;
+  background:var(--glass-regular);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass);
+  box-shadow:var(--shadow-float),inset 0 0 0 1px var(--glass-edge),inset 0 1px 0 var(--bs-brilho,transparent);color:var(--label-1);
+  -webkit-app-region:no-drag;animation:menu-abre var(--dur-fast) ease-out;transform-origin:28px 0}
+#menuClientes .sc-cab{padding:7px 10px 5px;font:600 10.5px/14px var(--font-sans);letter-spacing:.09em;color:var(--label-2)}
+#menuClientes .sc-item{display:flex;align-items:center;gap:10px;width:100%;padding:5px 10px 5px 8px;border:0;border-radius:10px;background:transparent;
+  color:var(--label-1);font:400 13px/18px var(--font-sans);text-align:left;cursor:default}
+#menuClientes .sc-item:is(:hover,:focus){outline:none;background:var(--fill-2)}
+#menuClientes .sc-item:focus-visible{box-shadow:var(--anel-foco)}
+#menuClientes .sc-item[aria-current]{font-weight:600}
+#menuClientes .sc-item[aria-current]::after{content:"";flex:none;width:6px;height:6px;margin-left:auto;border-radius:50%;background:var(--accent)}
+#menuClientes .sc-sigla,#menuClientes .sc-ic{width:26px;height:26px;font-size:10.5px}
+#menuClientes .sc-ic{flex:none;display:grid;place-items:center;color:var(--label-2)}
+#menuClientes .sc-ic .ic{width:16px;height:16px}
+#menuClientes .sc-linha{height:1px;margin:6px 10px;background:var(--separator)}
+#menuClientes .sc-pe{margin-top:6px;padding:8px 10px 6px;border-top:1px solid var(--separator);font:400 11px/15px var(--font-sans);color:var(--label-2)}
+@media (prefers-reduced-motion:reduce){#menuClientes{animation:none}#btnCliente{transition:none}}
+@media (prefers-reduced-transparency:reduce){#menuClientes{background:var(--bg-elevated);-webkit-backdrop-filter:none;backdrop-filter:none}}

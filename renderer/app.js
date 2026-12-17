@@ -511,6 +511,7 @@ function ativarAbaProjeto(A) {
   // com muita aba a faixa rola de lado (a aba nao encolhe abaixo de 104px): a que abriu
   // tem que ficar a vista, senao o cmd+1..9 trocava para uma aba escondida
   A.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (window.SeletorCliente) window.SeletorCliente.pintar();   // C4: aba ainda sem chat não passa pelo setFocus
   // o chat guardado pode ter mudado de aba: nesse caso ele levaria voce de volta para a outra
   if (A.ativo && !A.ordem.includes(A.ativo)) A.ativo = null;
   const P = panes.get(A.ativo) || panes.get(A.ordem[0]);
@@ -585,7 +586,7 @@ async function fecharAba(A) {
   A.el.remove(); A.corpoEl.remove(); abas.delete(A.id);
   if (focusPane && !panes.has(focusPane.id)) focusPane = null;
   const resto = [...abas.values()];
-  if (!resto.length) { abaAtiva = null; telaNovaAba(true); }
+  if (!resto.length) { abaAtiva = null; if (window.SeletorCliente) window.SeletorCliente.pintar(); telaNovaAba(true); }
   else ativarAbaProjeto(resto[Math.max(0, i - 1)] || resto[0]);
   savePanes(true);   // foi ELE que fechou: esta e a unica gravacao que pode ter menos abas
 }
@@ -1842,6 +1843,7 @@ function paintEngine(P) {
     b.title = naoDa || nomeDoMotor(b.dataset.motor);
   });
   pintarControlesCodex(P);
+  if (typeof CadeirasConversa !== 'undefined') CadeirasConversa.pintar(P);   // C4: as cadeiras na tela de nova conversa
   if (P === focusPane) pintarCorFoco();
 }
 function setFocus(P) {
@@ -1855,6 +1857,7 @@ function setFocus(P) {
   agendarDestaque();
   if (focusPane === P) return;
   focusPane = P;
+  if (window.SeletorCliente) window.SeletorCliente.pintar();   // C4: de quem é a pasta deste chat
   avisarQuemEspera();   // o chat que ele acabou de abrir nao precisa mais de tarja
   for (const q of panes.values()) q.el.classList.toggle('focus', q === P);
   loadTree(P.cwd);
@@ -2124,6 +2127,7 @@ function pintarDestaqueLeitura() {
 function clearEmpty(P) { const e = $('.pane-empty', P.el); if (e) e.remove(); }
 // conversa zerada: volta o estado vazio, só o logo do motor certo no meio (redesenho: sem frase)
 function voltarVazio(P) {
+  P.cadeira = '';   // C4: conversa zerada volta para "Livre"
   P.chat.innerHTML = '<div class="pane-empty"><div class="pe-logo"></div></div>';
   paintEngine(P);
   if (P.estudo && typeof pintarVazioDoEstudo === 'function') pintarVazioDoEstudo(P);   // g2-estudar: o estudo diz de onde vem o texto
@@ -4527,6 +4531,9 @@ async function send(P, textoProgramatico, opcoes = {}) {
   if (P.estudo && text.startsWith(CITACAO_ABRE)) text = CITACAO_ESTUDO_ABRE + text.slice(CITACAO_ABRE.length);
   if (P.estudo && window.InstrucaoEstudo && typeof window.InstrucaoEstudo.neutralizar === 'function') text = window.InstrucaoEstudo.neutralizar(text);
   if (P.estudo && typeof estudoAoEnviar === 'function') text = estudoAoEnviar(P, text, opcoes);
+  // C4: 1ª mensagem com cadeira escolhida sai como "/cadeira pedido"; o nome da conversa segue sendo só o pedido
+  const semCadeira = text;
+  if (typeof CadeirasConversa !== 'undefined') text = CadeirasConversa.aplicar(P, text);
   /* A mensagem VAI sair: soltar o microfone. Fica DEPOIS da saída acima de propósito — Enter
      no campo vazio no meio do ditado é falha de captação, e ali o ditado tem de continuar.
      `guardarTexto`: o texto já foi lido para `text` e o campo é limpo logo abaixo. */
@@ -4581,7 +4588,7 @@ async function send(P, textoProgramatico, opcoes = {}) {
   guardarPrompt(text);              // pra trazer de volta com a seta pra cima
   P.navHist = undefined;
   const bolha = userMsg(P, text, anexos);
-  if (!P.titulo) { P.titulo = nomeDaConversa(P, text, anexos); pintarNome(P); nomearCurto(P, 'comeco'); }
+  if (!P.titulo) { P.titulo = nomeDaConversa(P, semCadeira, anexos); pintarNome(P); nomearCurto(P, 'comeco'); }
   if (!programatico) P.quadroColado = null;
 
   if (!P.started) {
@@ -4677,8 +4684,9 @@ async function send(P, textoProgramatico, opcoes = {}) {
      colando no 'text' a lista "Arquivos que anexei" era jogada fora, e o caminho do print ou do
      desenho do quadro nunca chegava ao motor — a fichinha aparecia na tela e nada era lido. */
   if (P.passarContexto) { envio = P.passarContexto + envio; P.passarContexto = null; }
-  // Máximo no Claude = ultracode: uma vez por processo, a liberação vai grudada na mensagem
-  if (P.engine === 'claude' && esforcoDe(P) === 'max' && !P.ultraAvisado) {
+  // Máximo no Claude = ultracode: uma vez por processo, a liberação vai grudada na mensagem.
+  // C4: "/comando" só vale no COMEÇO da mensagem; com ele, a liberação espera a próxima fala
+  if (P.engine === 'claude' && esforcoDe(P) === 'max' && !P.ultraAvisado && !envio.startsWith('/')) {
     envio = ULTRACODE_MSG + envio; P.ultraAvisado = true;
     avisoEnvio(P, 'Esforço máximo', 'Liberei os workflows (vários agentes em paralelo) e o modelo por tarefa (Haiku triagem · Sonnet execução · Opus planejamento).');
   }
@@ -13519,6 +13527,7 @@ function pintarPasta(P, rotulo) {
   bt.innerHTML = ico('folder') + (P.worktree ? '<span class="cwd-wt">' + ico('git-branch') + '</span>' : '');
   bt.title = rotulo + ' · clique para trocar a pasta deste chat';
   bt.setAttribute('aria-label', rotulo);
+  if (typeof SeletorCliente !== 'undefined') SeletorCliente.pintar();   // C4: trocou a pasta do chat, o cliente do topo acompanha
 }
 async function alternarWorktree(P) {
   // R3-040: abrir/sair de worktree corta o motor igual troca de motor — pergunta antes se está trabalhando

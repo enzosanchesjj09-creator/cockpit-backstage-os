@@ -6,9 +6,11 @@
 (function () {
 'use strict';
 const botao = document.getElementById('btnCaixaFerramentas'), caixa = document.getElementById('cf-caixa');
-if (!botao || !caixa || !window.CATALOGO || window.SEM_ELECTRON) return;
+if (!botao || !caixa || !window.CATALOGO || !window.ClientesBackstage || window.SEM_ELECTRON) return;
 
-let C = window.CATALOGO, origem = 'embutido no app';
+// C4: todo catálogo (embutido ou do disco) entra só com os 7 clientes de clientes-backstage.js
+const soOsSete = window.ClientesBackstage.normalizarCatalogo;
+let C = soOsSete(window.CATALOGO), origem = 'embutido no app';
 const $ = (id) => document.getElementById('cf-' + id);
 const TETO = 8000;
 const guarda = {
@@ -24,7 +26,7 @@ const S = { cliente: null, projeto: null, funil: undefined, modo: null, entrega:
 let mexeuNaPrevia = false;
 
 /* "Outro": o que não está no catálogo. A pessoa escreve na coluna; nada é cadastrado. O chat lê e remonta a estrutura. */
-const raizDe = (c) => c.clientes[0].pasta.split('/CLIENTES/')[0];
+const raizDe = (c) => { const x = c.clientes.find(k => k.pasta.includes('/CLIENTES/')); return x ? x.pasta.split('/CLIENTES/')[0] : '~/Projetos-IA'; };
 let RAIZ = raizDe(C);
 const o = (k) => S.outro[k].trim();
 const usa = {
@@ -76,12 +78,7 @@ function pintaCliente() {
     if (!proj()) S.projeto = c.projetos[0].id;
     aoTrocarProjeto(); pinta();
   });
-  raiz.append(el('div', { class: 'fichas' }, C.clientes.filter(c => c.principal).map(botao).concat(outro('quem', 'Outro', '', S.cliente === '*', () => { if (S.cliente !== '*') { limpaDetalhe(); S.cliente = '*'; S.projeto = '*'; S.funil = undefined; } pinta(); }, 'Qual cliente ou projeto? Escreva aqui'))));
-  const outros = C.clientes.filter(c => !c.principal);
-  if (outros.length) {
-    const d = el('details', outros.some(c => c.id === S.cliente) ? { open: '' } : {}, [el('summary', { text: 'Mais clientes (' + outros.length + ')' }), el('div', { class: 'fichas', style: 'margin-top:8px' }, outros.map(botao))]);
-    raiz.append(d);
-  }
+  raiz.append(el('div', { class: 'fichas' }, C.clientes.map(botao).concat(outro('quem', 'Outro', '', S.cliente === '*', () => { if (S.cliente !== '*') { limpaDetalhe(); S.cliente = '*'; S.projeto = '*'; S.funil = undefined; } pinta(); }, 'Qual cliente ou projeto? Escreva aqui'))));
   const c = cli(); if (!c || c.id === '*') return;
   const porGrupo = {};
   for (const p of c.projetos) (porGrupo[p.grupo] = porGrupo[p.grupo] || []).push(p);
@@ -168,6 +165,7 @@ function linhasContexto() {
   else {
     L.push('Cliente: ' + c.id + (c.cerebro ? ' (contexto: ' + c.cerebro + ')' : ' (pasta: ' + c.pasta + ')'));
     L.push(p.id === '*' ? 'Projeto fora do catálogo (Outro): ' + o('quem') + '. Procure a pasta dele dentro da pasta do cliente (' + c.pasta + '). Não achou: pergunte antes de criar pasta.' : p.id === '_geral' ? 'Projeto: cliente em geral, sem lançamento escolhido' : 'Projeto: ' + p.id.replace('PERPÉTUO/', 'Perpétuo, ') + ' (pasta: ' + p.pasta + ')');
+    if (c.drive) L.push('Google Drive do cliente (só leitura sob demanda — consulte/liste quando o pedido precisar, sem baixar tudo à toa): ' + c.drive);
   }
   if (p.leia) L.push('Antes de tudo, leia ' + p.leia + (f ? ' e confira se o funil escolhido (' + f.nome + ') bate com o que está lá. Divergiu: avise em 1 linha e pergunte qual vale antes de seguir.' : '.'));
   if (f && f.id === '*') L.push('Funil fora do catálogo (Outro): ' + o('funil') + '. A Caixa não tem método ligado a ele: procure o método que serve nas skills, nos agentes e nos cursos (~/Projetos-IA/CAPACITAÇÃO) e diga qual usou.');
@@ -332,7 +330,7 @@ async function buscarCatalogo() {
   let novo = null;
   try { novo = await window.api.caixaCatalogo(); } catch {}
   if (!novo || typeof novo.gerado !== 'string' || !Array.isArray(novo.clientes) || !(novo.gerado > C.gerado)) return;
-  C = novo; origem = 'arquivo do disco'; RAIZ = raizDe(C);
+  C = soOsSete(novo); origem = 'arquivo do disco'; RAIZ = raizDe(C);
   // o que estava escolhido e não existe mais no catálogo novo volta a ficar em aberto
   if (!cli() || !proj()) { S.cliente = S.projeto = null; S.funil = undefined; }
   if (S.funil && !fun()) S.funil = undefined;

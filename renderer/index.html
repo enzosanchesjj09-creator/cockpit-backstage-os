@@ -44,6 +44,8 @@
 <link rel="stylesheet" href="automacao.css">
 <link rel="stylesheet" href="atividade.css">
 <link rel="stylesheet" href="caixa-ferramentas.css">
+<link rel="stylesheet" href="seletor-cliente.css">
+<link rel="stylesheet" href="cadeiras-conversa.css">
 <link rel="stylesheet" href="redesign/ajustes.css">
 <link rel="stylesheet" href="redesign/apple.css">  <!-- acabamento Apple -->
 <link rel="stylesheet" href="redesign/backstage.css">  <!-- identidade Backstage OS: sempre o último; tirar esta linha desfaz -->
@@ -73,6 +75,8 @@
     <div class="bs-marca" hidden><span class="bs-nome">Backstage <i>OS</i></span></div>
   </div>
   <div id="abasCentro">
+    <!-- de quem é a pasta do chat em foco; abre o menu dos clientes (seletor-cliente.js) -->
+    <button id="btnCliente" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Clientes"><svg viewBox="0 0 16 16" class="ic sc-pessoas" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5.5" r="2.25"></circle><path d="M1.75 13c.3-2.4 2-3.75 4.25-3.75S9.95 10.6 10.25 13M10.5 3.5a2.1 2.1 0 0 1 0 4M12 9.6c1.3.5 2.05 1.7 2.25 3.4"></path></svg><span class="sc-sigla"></span><span class="sc-nome">Clientes</span><svg viewBox="0 0 16 16" class="ic sc-seta" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"></path></svg></button>
     <div class="abas-lista" id="abasLista"></div>
     <!-- a aba que está nascendo: só aparece com a sheet "Nova aba" aberta (janela.css) -->
     <span class="aba-provisoria" aria-hidden="true">Nova aba</span>
@@ -588,8 +592,12 @@
 <script src="estudar-marcas.js"></script>
 <script src="estudar-cartoes.js"></script>
 <script src="automacao.js"></script>
+<!-- C4: os 7 clientes (fonte única, também lida pelo main) e as cadeiras da nova conversa -->
+<script src="clientes-backstage.js"></script>
+<script src="cadeiras-conversa.js"></script>
 <script src="app.js"></script>
 <script src="dica-icone.js"></script>
+<script src="seletor-cliente.js"></script>
 <script src="atividade.js"></script>
 <script src="caixa-ferramentas-catalogo.js"></script>
 <script src="caixa-ferramentas.js"></script>

@@ -1,65 +1,27 @@
 'use strict';
 // Caixa de Ferramentas em navegador real, com o código real da tela e o Mac simulado. Nenhuma IA é iniciada.
 // Uso: COCKPIT_QA_OUT=/pasta node tests/caixa-ferramentas-ui.cjs
-const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
-const http = require('node:http');
 const { lerTexto } = require('../caixa-catalogo');
-const root = path.resolve(__dirname, '..');
-const output = process.env.COCKPIT_QA_OUT || fs.mkdtempSync(path.join(os.tmpdir(), 'cockpit-caixa-ui-'));
-fs.mkdirSync(output, { recursive: true });
-const mapping = [...fs.readFileSync(path.join(root, 'preload.js'), 'utf8').matchAll(/(\w+):[^\n]*ipcRenderer\.invoke\('([^']+)'/g)].map((m) => [m[1], m[2]]);
-const callbacks = ['onInbox', 'onTermEvent', 'onPaneEvent', 'onCodexEvent', 'onMenu', 'onErroApp', 'onMotoresAtualizado'];
+const { abrirTela, root } = require('./tela-real.cjs');
+
+const SETE = ['Igor Rizo', 'Vinícius Melo', 'André Bossay', 'Francisco Amaral', 'Pedro Quadrado', 'Ana Esteves', 'Agência Backstage'];
+const DRIVE = '~/Library/CloudStorage/GoogleDrive-enzosanchesjj09@gmail.com/My Drive/[BASTIDORES PÓS]/PROJETOS-IA/';
+// o catálogo mais novo do disco traz clientes de fora dos 7: nenhum pode aparecer
 const doDisco = lerTexto(fs.readFileSync(path.join(root, 'renderer/caixa-ferramentas-catalogo.js'), 'utf8'));
 doDisco.gerado = '2027-01-02 08:00';
-doDisco.clientes[0].nome = '<img src=x onerror=window.__furou=1>';
+doDisco.clientes[0].projetos[0].nome = '<img src=x onerror=window.__furou=1>';
+doDisco.clientes.unshift({ ...doDisco.clientes[5], id: '99. CLIENTE NOVO', nome: 'Cliente Novo', principal: true });
 
-const errors = [], chamadas = [];
-let disco = null, browser, server;
-function responder(ch, arg) {
-  chamadas.push({ ch, arg });
-  if (ch === 'caixa:catalogo') return disco;
-  if (ch === 'fs:list') return String(arg).includes('18. ANDRÉ BOSSAY') ? { error: "ENOENT: no such file or directory, scandir '" + arg + "'" } : [];
-  if (ch === 'sys:home') return '/qa';
-  if (ch === 'config:get') return { defCwd: '/qa/projeto', tema: 'escuro', autoAtualizarMotores: false };
-  if (ch === 'motores:disponiveis') return { claude: true, codex: true, gemini: true, grok: true, acp: true };
-  if (ch === 'web:estado') return { ligado: false };
-  if (ch === 'conta:ler') return { nome: 'QA', logado: true };
-  if (ch === 'uso:ler' || ch === 'ligacoes:ler') return {};
-  if (ch === 'sessions:titulo' || ch === 'sessao:nomeCurto') return '';
-  if (/sessions:|skills:|prompts:ler|contas:listar|codex:models|motores:versoes|rotinas:|torre:/.test(ch)) return [];
-  if (ch === 'git:status') return { branch: 'qa', arquivos: [] };
-  if (ch === 'quadro:rascunhoLer') return null;
-  if (ch === 'inbox:pasta') return '/qa/inbox';
-  return { ok: true };
-}
-
+let disco = null, tela;
 (async () => {
-  server = http.createServer((req, res) => {
-    const file = path.resolve(root, 'renderer', '.' + decodeURIComponent(req.url.split('?')[0]));
-    if (!file.startsWith(path.join(root, 'renderer') + path.sep)) { res.writeHead(403).end(); return; }
-    res.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' })[path.extname(file)] || 'application/octet-stream');
-    fs.readFile(file, (e, d) => (e ? res.writeHead(404).end() : res.end(d)));
-  });
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) errors.push(m.text()); });
-  await page.route('**/*', (r) => (new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort()));
-  await page.exposeFunction('__qaInvoke', responder);
-  await page.addInitScript(({ mapping, callbacks }) => {
-    const obs = {};
-    window.__qaMenu = (a) => { for (const f of obs.onMenu || []) f(a); };
-    window.api = Object.fromEntries(mapping.map(([nome, ch]) => [nome, (arg) => window.__qaInvoke(ch, arg)]));
-    for (const n of callbacks) window.api[n] = (f) => { (obs[n] ||= []).push(f); };
-  }, { mapping, callbacks });
-  await page.goto('http://127.0.0.1:' + server.address().port + '/index.html');
-  await page.locator('#naOk').click();
-  await page.locator('.p-input').first().waitFor();
+  tela = await abrirTela({ nome: 'caixa-ui', responder: (ch, arg) => {
+    if (ch === 'caixa:catalogo') return disco;
+    if (ch === 'fs:list' && String(arg).includes('18. ANDRÉ BOSSAY')) return { error: "ENOENT: no such file or directory, scandir '" + arg + "'" };
+  } });
+  const { page, chamadas, errors, output } = tela;
 
   const bt = page.locator('#btnCaixaFerramentas'), caixa = page.locator('#cf-caixa'), conversas = page.locator('.act[data-view=conversas]');
   const estado = () => page.evaluate(() => ({
@@ -71,6 +33,12 @@ function responder(ch, arg) {
   const confere = async (quer, msg) => { const e = await estado(); for (const k in quer) assert.equal(e[k], quer[k], msg + ': ' + k + ' ' + JSON.stringify(e)); };
   const op = (col, nome) => page.locator('#cf-c-' + col + ' .cf-op').filter({ hasText: nome }).first();
   const previa = () => page.locator('#cf-previa').inputValue();
+  // coluna 01: exatamente os 7 e o "Outro", sem nada escondido
+  const soOsSete = async (msg) => {
+    assert.deepEqual(await page.locator('#cf-c-cliente > .cf-fichas').first().locator('.cf-op').allInnerTexts(), [...SETE, 'Outro'], msg);
+    assert.doesNotMatch(await page.locator('#cf-c-cliente').textContent(), /Mais clientes|Presley|Rodrigo|Igreja|Impacta|Eliakim|Cliente Novo/, msg);
+    assert.match(await page.locator('#cf-rodape').textContent(), /\. 7 clientes, /, msg);
+  };
 
   // ---- abre e fecha ----
   if ((await estado()).coluna) await page.evaluate(() => toggleSidebar());
@@ -97,12 +65,14 @@ function responder(ch, arg) {
   await bt.click();
   assert.match(await page.locator('#cf-rodape').textContent(), /embutido no app, gerado em 2026-12-17 16:20/);
   assert.equal(await page.locator('#cf-abrir').isDisabled(), true);
+  await soOsSete('catálogo embutido');
   await op('cliente', 'Igor Rizo').click();
-  assert.match(await page.locator('#cf-c-cliente').textContent(), /Mais clientes \(7\)[\s\S]*Anteriores \(16\)/);
+  assert.match(await page.locator('#cf-c-cliente').textContent(), /Anteriores \(16\)/);
   await op('funil', 'CPL única').click(); await op('modo', 'Construir').click(); await op('quarto', 'Copy da página').click();
   await page.locator('#cf-detalhe').fill('página de captura');
   let t = await previa();
   assert.ok(t.startsWith('/copywriter Igor Rizo: Copy da página. página de captura (funil: CPL única (imersão gratuita))\n\n--- Montagem da Caixa de Ferramentas ---\nCliente: 14. IGOR RIZO (contexto: '), t.slice(0, 200));
+  assert.ok(t.includes('\nGoogle Drive do cliente (só leitura sob demanda — consulte/liste quando o pedido precisar, sem baixar tudo à toa): ' + DRIVE + 'CLIENTES/02 - INFOPRODUTOS/14. IGOR RIZO\n'));
   assert.match(t, /\nDestino da entrega: ~\/Projetos-IA\/CLIENTES\/14\. IGOR RIZO\/LANÇAMENTOS\/LANÇAMENTO 20 - \[LG\.PID0127\]\/PÁGINAS\/\n/);
   assert.match(t, /Registro: ao terminar, acrescente UMA linha em [^\n]+"peca":"copy-pagina","cadeira":"copywriter"/); assert.doesNotMatch(t, /REMONTAR/);
   assert.equal(await page.locator('#cf-conta').textContent(), t.length.toLocaleString('pt-BR') + ' de 8.000 caracteres');
@@ -123,12 +93,22 @@ function responder(ch, arg) {
   await op('quarto', /^Outra$/).click(); await page.locator('#cf-outro-quarto').fill('Nutricionista');
   t = await previa();
   assert.ok(t.startsWith('Cliente Zé: Organizar tudo (funil: Funil novo)\n'), t.slice(0, 100));
+  assert.match(t, /Este chat abriu na raiz \(~\/Projetos-IA\)/);
   assert.match(t, /REMONTAR: esta montagem saiu do catálogo em: para quem, funil, o que fazer, cadeira\. /);
+  assert.doesNotMatch(t, /Google Drive do cliente/, 'Outro não tem Drive');
   // performance e debate
-  await op('cliente', 'Vinicius Melo').click(); await op('funil', 'Sem funil definido').click(); await op('modo', 'Performance').click(); await op('quarto', 'Revisar tudo').click();
-  assert.match(await previa(), /^Revisão de performance: Vinicius Melo, Lançamento 13 \[LP\.PFB1126\]\. Período: este lançamento inteiro\.\n\nSÓ LEITURA[\s\S]*8\. Oferta e estratégia/);
+  await op('cliente', 'Vinícius Melo').click(); await op('funil', 'Sem funil definido').click(); await op('modo', 'Performance').click(); await op('quarto', 'Revisar tudo').click();
+  assert.match(await previa(), /^Revisão de performance: Vinícius Melo, Lançamento 13 \[LP\.PFB1126\]\. Período: este lançamento inteiro\.\n\nSÓ LEITURA[\s\S]*8\. Oferta e estratégia/);
   await op('modo', 'Debater').click(); await op('quarto', 'Advisor').click(); await op('quarto', 'Vale a pena este funil agora?').click();
   assert.match(await previa(), /^Quero debater com o Advisor: Vale a pena este funil agora\?\./);
+  // a agência não está no catálogo: entra com o projeto padrão
+  await op('cliente', 'Agência Backstage').click();
+  assert.match(await page.locator('#cf-c-cliente').textContent(), /Agência em geral/);
+  await op('funil', 'Sem funil definido').click(); await op('modo', 'Construir').click(); await op('quarto', 'Copy da página').click();
+  t = await previa();
+  assert.ok(t.startsWith('/copywriter Agência Backstage: Copy da página'), t.slice(0, 100));
+  assert.ok(t.includes('Cliente: 00. AGÊNCIA - BACKSTAGE (contexto: ~/Projetos-IA/Cérebro da Agência/2 - Clientes/Backstage)'));
+  assert.ok(t.includes(': ' + DRIVE + '00. AGÊNCIA - BACKSTAGE\n'));
 
   // ---- leva para o chat ----
   await op('cliente', 'André Bossay').click(); await op('funil', 'Meteórico raiz').click();
@@ -157,14 +137,12 @@ function responder(ch, arg) {
   disco = doDisco;
   await bt.click(); await bt.click();
   await page.waitForFunction(() => /arquivo do disco, gerado em 2027-01-02 08:00/.test(document.querySelector('#cf-rodape').textContent));
+  await soOsSete('catálogo mais novo do disco, com clientes de fora');
   assert.match(await page.locator('#cf-c-cliente').textContent(), /<img src=x/); assert.equal(await page.evaluate(() => window.__furou), undefined, 'catálogo nunca vira HTML');
   // janela estreita: uma ou duas colunas, sem vazar de lado
   await page.setViewportSize({ width: 900, height: 700 });
   assert.ok(await caixa.evaluate((e) => [...e.querySelectorAll('*')].every((x) => x.getBoundingClientRect().right <= e.getBoundingClientRect().right + 1)), 'nada vaza de lado');
   await caixa.evaluate((e) => { e.scrollTop = 0; }); await page.screenshot({ path: path.join(output, 'caixa-estreita.png') });
   assert.deepEqual(errors, []);
-  console.log('Caixa de Ferramentas: abrir, fechar, 4 colunas, Outro, limite, pasta que falta, chat novo, recentes e catálogo do disco OK.\nImagens: ' + output);
-})().catch((e) => { console.error(e, errors); process.exitCode = 1; }).finally(async () => {
-  if (browser) await browser.close();
-  if (server) server.close();
-});
+  console.log('Caixa de Ferramentas: abrir, fechar, 4 colunas, só os 7 clientes, Drive no pedido, Outro, limite, pasta que falta, chat novo, recentes e catálogo do disco OK.\nImagens: ' + output);
+})().catch((e) => { console.error(e, tela && tela.errors); process.exitCode = 1; }).finally(() => tela && tela.fechar());

@@ -1440,6 +1440,7 @@ function claudeStart(paneId, opts) {
   /* g1-conversa — respostas visuais: o aviso do que a tela desenha (gráfico, diagrama, mini página)
      vai junto do --append-system-prompt. IA de chave (modelo pequeno) não recebe. */
   if (!provedor) juntarInstrucaoVisual(args);
+  if (!provedor && !ehRemoto(opts.cwd)) juntarContextoCliente(args, opts.cwd);   // C4: pasta de cliente leva o Cérebro e o Drive dele
   g6NegarConectores(paneId, opts, args, provedor);   // g6-automacao (conectores por aba)
   let proc;
   let contaId = '';   // conta do Claude em que ESTE processo nasce (fica fixa até ele morrer)
@@ -8972,6 +8973,7 @@ ipcMain.handle('midia:chave', (e) => {
       com alguém no Mac (tela destravada e mexendo nos últimos 3 min: powerMonitor).
    6. sugestão do próximo passo (proximo-passo.js, o Haiku isolado), desligada por padrão. */
 const instrucaoVisual = require('./renderer/instrucao-visual');
+const clientesBackstage = require('./renderer/clientes-backstage');
 const vozResposta = require('./voz-resposta');
 const proximoPasso = require('./proximo-passo');
 const exportarRespostaMod = require('./exportar-resposta');
@@ -8992,6 +8994,18 @@ function juntarInstrucaoVisual(args) {
     if (i >= 0 && typeof args[i + 1] === 'string') args[i + 1] = args[i + 1] + '\n\n' + texto;
     else args.push('--append-system-prompt', texto);
   } catch (e) { anota('visual:claude', e); }
+  return args;
+}
+// C4: chat numa pasta dos 7 clientes (ou dentro dela) → o bloco com pasta, Cérebro e Drive, no mesmo texto de sistema
+function juntarContextoCliente(args, cwd) {
+  try {
+    const c = clientesBackstage.clienteDoCwd(cwd, HOME);
+    if (!c) return args;
+    const texto = clientesBackstage.blocoContexto(c, { home: HOME, existe: (f) => fs.existsSync(f) });
+    const i = args.indexOf('--append-system-prompt');
+    if (i >= 0 && typeof args[i + 1] === 'string') args[i + 1] += '\n\n' + texto;
+    else args.push('--append-system-prompt', texto);
+  } catch (e) { anota('cliente:claude', e); }
   return args;
 }
 {
