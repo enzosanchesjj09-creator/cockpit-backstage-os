@@ -95,22 +95,16 @@ let CLAUDE_BIN = EH_WIN ? acharBin('claude') : path.join(HOME, '.local/bin/claud
    Entao basta o CAMINHO parar de mudar: mantemos uma copia em ~/.cockpit-backstage-os/bin/claude, sempre
    igual a versao atual. Ele libera uma vez e acabou. A copia preserva a assinatura original. */
 const CLAUDE_FIXO = path.join(DADOS_HOME, 'bin', 'claude');
+/* C2: desde a 2.1.352 o Claude vem dentro de um claude.app, e a assinatura cobre o pacote todo.
+   Copiar so o executavel fazia o macOS matar o processo na largada. A copia (arquivo solto ou
+   pacote inteiro), a conferencia e a troca moram no claude-fixo.js. */
+const claudeFixo = require('./claude-fixo');
+const CLAUDE_ORIGINAL = path.join(HOME, '.local/bin/claude');
+const COPIA_DO_CLAUDE = { origem: CLAUDE_ORIGINAL, fixo: CLAUDE_FIXO, anota };
 function usarClaudeDeCaminhoFixo() {
   if (EH_WIN) return;
   try {
-    const real = fs.realpathSync(path.join(HOME, '.local/bin/claude'));
-    const nova = fs.statSync(real);
-    let atual = null;
-    try { atual = fs.statSync(CLAUDE_FIXO); } catch {}
-    if (!atual || atual.size !== nova.size || Math.round(atual.mtimeMs) !== Math.round(nova.mtimeMs)) {
-      fs.mkdirSync(path.dirname(CLAUDE_FIXO), { recursive: true });
-      const meio = CLAUDE_FIXO + '.novo';
-      fs.copyFileSync(real, meio);
-      fs.chmodSync(meio, 0o755);
-      fs.utimesSync(meio, nova.atime, nova.mtime);   // a data igual e o que diz "ja copiei esta"
-      fs.renameSync(meio, CLAUDE_FIXO);              // troca atomica: quem esta rodando nao cai
-      anota('copiei o Claude para o caminho fixo', real);
-    }
+    claudeFixo.garantirSync(COPIA_DO_CLAUDE);
     CLAUDE_BIN = CLAUDE_FIXO;
   } catch (e) {
     anota('nao consegui usar o caminho fixo do Claude', e.message);   // segue com o original
@@ -123,22 +117,11 @@ function usarClaudeDeCaminhoFixo() {
 async function usarClaudeDeCaminhoFixoAsync() {
   if (EH_WIN) return;
   try {
-    const real = await fs.promises.realpath(path.join(HOME, '.local/bin/claude'));
-    const nova = await fs.promises.stat(real);
-    let atual = null;
-    try { atual = await fs.promises.stat(CLAUDE_FIXO); } catch {}
-    if (!atual || atual.size !== nova.size || Math.round(atual.mtimeMs) !== Math.round(nova.mtimeMs)) {
-      await fs.promises.mkdir(path.dirname(CLAUDE_FIXO), { recursive: true });
-      const meio = CLAUDE_FIXO + '.novo';
-      await fs.promises.copyFile(real, meio);
-      await fs.promises.chmod(meio, 0o755);
-      await fs.promises.utimes(meio, nova.atime, nova.mtime);   // a data igual e o que diz "ja copiei esta"
-      await fs.promises.rename(meio, CLAUDE_FIXO);              // troca atomica: quem esta rodando nao cai
-      anota('copiei o Claude para o caminho fixo', real);
-    }
+    await claudeFixo.garantirAsync(COPIA_DO_CLAUDE);
     CLAUDE_BIN = CLAUDE_FIXO;
   } catch (e) {
-    anota('nao consegui usar o caminho fixo do Claude', e.message);   // segue com o original
+    anota('nao consegui usar o caminho fixo do Claude', e.message);
+    if (!fs.existsSync(CLAUDE_FIXO)) CLAUDE_BIN = CLAUDE_ORIGINAL;   // ficou sem copia: segue com o original
   }
 }
 const CONFIG_PATH = () => path.join(app.getPath('userData'), 'config.json');
@@ -7799,7 +7782,18 @@ async function versoesDosMotores(forcarNpm) {
     const bin = eng === 'claude' ? CLAUDE_BIN : eng;
     if (eng === 'claude') { if (!fs.existsSync(CLAUDE_BIN) && !temBin('claude')) continue; }
     else if (!temBin(bin)) continue;             // motor que nao esta na maquina nao entra
-    const instalada = soVersao(await rodar(bin, ['--version'], 15000).then((r) => r.out + ' ' + r.errout).catch(() => ''));
+    const lerVersao = (b) => rodar(b, ['--version'], 15000).then((r) => soVersao(r.out + ' ' + r.errout)).catch(() => '');
+    let instalada = await lerVersao(bin);
+    /* C2: copia do Claude que nao responde (o macOS a matou, por exemplo) e refeita aqui, com o
+       app aberto. Antes ela so saia da lista e ficava quebrada ate alguem reabrir o Cockpit. */
+    if (!instalada && eng === 'claude' && bin === CLAUDE_FIXO) {
+      await usarClaudeDeCaminhoFixoAsync();
+      instalada = await lerVersao(CLAUDE_BIN);
+      if (!instalada) {   // nem refeita ela responde: melhor o original do que chat nenhum
+        instalada = await lerVersao(CLAUDE_ORIGINAL);
+        if (instalada) { CLAUDE_BIN = CLAUDE_ORIGINAL; anota('a copia do Claude nao responde; usando o original'); }
+      }
+    }
     if (!instalada) continue;
     if (!fresco || !npmNovo[eng]) {
       npmNovo[eng] = soVersao(await rodar('npm', ['view', NPM_DOS_MOTORES[eng], 'version'], 20000).then((r) => r.out).catch(() => '')) || npmNovo[eng] || '';
@@ -10280,7 +10274,7 @@ function g6DepsRotinas() {
   const rc = g6Mod('rotinas-cockpit');
   let PATH = '';
   try { PATH = String(buildEnv().PATH || ''); } catch {}
-  const claude = [CLAUDE_FIXO, path.join(HOME, '.local/bin/claude'), CLAUDE_BIN].find((c) => { try { return fs.statSync(c).isFile(); } catch { return false; } }) || '';
+  const claude = [CLAUDE_BIN, CLAUDE_FIXO, CLAUDE_ORIGINAL].find((c) => { try { return fs.statSync(c).isFile(); } catch { return false; } }) || '';
   const simulado = g6RotinasSimulado();
   return {
     fs, home: HOME, uid: ROT_UID(),

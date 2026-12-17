@@ -59,9 +59,14 @@ test('R2-031: usarClaudeDeCaminhoFixoAsync existe e usa fs.promises (nao trava o
   const fim = SRC.indexOf('\n}\n', ini) + 3;
   assert.ok(ini > 0, 'a versao async precisa existir');
   const corpo = SRC.slice(ini, fim);
-  assert.match(corpo, /fs\.promises\.copyFile/, 'a copia do binario tem de usar fs.promises (assincrono)');
-  assert.doesNotMatch(corpo, /fs\.copyFileSync|fs\.chmodSync|fs\.utimesSync|fs\.renameSync/,
-    'a versao async nao pode ter sobrado nenhuma chamada sincrona');
+  assert.match(corpo, /await claudeFixo\.garantirAsync\(/, 'a copia do binario tem de usar a versao assincrona');
+  assert.doesNotMatch(corpo, /garantirSync/, 'a versao async nao pode chamar a sincrona');
+  // C2: a copia mudou para o claude-fixo.js; o lado async dele so pode tocar o disco por fs.promises
+  const FIXO = fs.readFileSync(path.join(__dirname, '..', 'claude-fixo.js'), 'utf8');
+  const io = FIXO.slice(FIXO.indexOf('function ioAsync('), FIXO.indexOf('\n}\n', FIXO.indexOf('function ioAsync(')));
+  assert.match(io, /const p = fs\.promises;/);
+  assert.match(io, /p\.cp\(/);
+  assert.doesNotMatch(io, /Sync\(/, 'a versao async nao pode ter sobrado nenhuma chamada sincrona');
   // a chamada de boot (antes da janela existir) continua com a versao sincrona, de proposito
   const chamadaBoot = SRC.slice(SRC.indexOf('app.whenReady()'), SRC.indexOf('app.whenReady()') + 200);
   assert.match(chamadaBoot, /usarClaudeDeCaminhoFixo\(\)/, 'o boot continua chamando a versao sincrona original');

@@ -41,6 +41,7 @@
       "aviso-telegram.js",
       "caixa-catalogo.js",
       "catalogo-modelos.js",
+      "claude-fixo.js",
       "cli-motors.js",
       "cockpit-debate-adapters.js",
       "cockpit-debate.js",
