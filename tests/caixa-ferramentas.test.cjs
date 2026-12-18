@@ -87,7 +87,8 @@ test('sem arquivo, ou com uma pasta no lugar dele, volta null', (t) => {
 test('no main: o canal só lê o caminho fixo, ignora o que vier da tela e não vai para o celular', () => {
   const h = loadMain();
   const c = catalogo(); c.gerado = '2027-01-02 08:00';
-  h.files.set(caminhoDoCatalogo(h.HOME), Buffer.from(emJs(c)));
+  // o caminho sai de dentro do main simulado (sempre com '/'): calculado aqui fora, no Windows viria com '\' e o arquivo não seria achado
+  h.files.set(h.evaluate("require('./caixa-catalogo').caminhoDoCatalogo(HOME)"), Buffer.from(emJs(c)));
   h.files.set('/outro.js', Buffer.from('segredo'));
   assert.equal(h.call('caixa:catalogo', '/outro.js').gerado, c.gerado);
   assert.equal(h.evaluate("'caixa:catalogo' in HANDLERS"), false);
