@@ -7,7 +7,7 @@ const path = require('path');
 const { loadMain } = require('./main-harness.cjs');
 
 const raiz = path.resolve(__dirname, '..');
-const PROIBIDO = /homero|motti|raissa|heitor|matheus|excel[eê]ncia prev|\/Users\/[a-z]|\/opt\/adsure|Adsure - (Copy|Sistemas)/i;
+const PROIBIDO = /homero|motti|raissa|heitor|matheus|excel[eê]ncia prev|\/Users\/[a-z]|\/opt\/adsure|Adsure - (Copy|Sistemas)|GoogleDrive-\w/i;
 
 function arquivosDoInstalador() {
   const lista = [];

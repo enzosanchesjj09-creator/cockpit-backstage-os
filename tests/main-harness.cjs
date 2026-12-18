@@ -22,7 +22,7 @@ function loadMain(options = {}) {
   const HOME = '/cockpit-test/home';
   // Pastas existem independentemente de arquivos. Só HOME e as fixtures
   // declaradas pelo teste começam válidas; um cwd qualquer continua ausente.
-  const directories = new Set();
+  const directories = new Set(), listagens = new Map();
   function mkdir(name) {
     let dir = String(name);
     while (dir && !directories.has(dir)) {
@@ -59,7 +59,8 @@ function loadMain(options = {}) {
       return { size: files.get(String(name)).length, isFile: () => true, isDirectory: () => false, mtimeMs: 1 };
     },
     realpathSync: name => String(name),
-    readdirSync: () => [],
+    // vazio por padrão; o teste que precisa de uma pasta listada declara em h.listagens (W1: achar o Drive)
+    readdirSync: name => listagens.get(String(name)) || [],
     mkdirSync: mkdir,
     writeFileSync(name, data) { mkdir(path.dirname(String(name))); files.set(String(name), Buffer.from(String(data))); },
     appendFileSync(name, data) { mkdir(path.dirname(String(name))); files.set(String(name), Buffer.concat([files.get(String(name)) || Buffer.alloc(0), Buffer.from(String(data))])); },
@@ -193,7 +194,7 @@ function loadMain(options = {}) {
   }
   ctx.__replyTransport = evaluate('codexIncoming');
   return {
-    HOME, files, directories, mkdir, ipc, events, wire, spawned, timers, violations, appEvents, nativeTheme,
+    HOME, files, directories, listagens, mkdir, ipc, events, wire, spawned, timers, violations, appEvents, nativeTheme,
     attachCodex, evaluate,
     onAgyUso(fn) { ctx.__agyUso = fn; },
     // `resto` leva os argumentos extras de um handler que recebe mais de um (ex.: o

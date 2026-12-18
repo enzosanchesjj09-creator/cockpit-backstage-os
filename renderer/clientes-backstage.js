@@ -10,7 +10,9 @@
   'use strict';
 
   const CASA = '~/Projetos-IA', CEREBRO = CASA + '/Cérebro da Agência/2 - Clientes/';
-  const DRIVE = '~/Library/CloudStorage/GoogleDrive-enzosanchesjj09@gmail.com/My Drive/[BASTIDORES PÓS]/PROJETOS-IA/';
+  // W1: o Drive é guardado como caminho DENTRO do Google Drive (igual em todo computador e sem a conta
+  // de ninguém). Onde ele está montado nesta máquina, o main descobre na hora (acharDrive).
+  const DRIVE = '[BASTIDORES PÓS]/PROJETOS-IA/';
   // no disco a pasta do Cérebro pode ter grafia própria (Vinicius sem acento): vem separada do nome
   const cliente = (id, nome, sigla, noCerebro) => Object.freeze({ id, nome, sigla,
     pasta: CASA + '/CLIENTES/' + id,
@@ -33,17 +35,53 @@
 
   // o macOS pode devolver "É" como letra + acento separado (NFD): toda comparação passa por aqui
   const nfc = (s) => String(s == null ? '' : s).normalize('NFC');
-  const expandir = (p, home) => (p === '~' || p.startsWith('~/') ? String(home || '') + p.slice(1) : p);
+
+  /* W1: Mac e Windows. Quem diz o sistema é o formato da pasta do usuário (C:\Users\..., \\servidor\...),
+     porque este arquivo também roda na tela, onde não há process.platform. */
+  const ehWin = (p) => /^[A-Za-z]:[\\/]|\\/.test(String(p == null ? '' : p));
+  const barra = (p) => (ehWin(p) ? '\\' : '/');
+  const semBarraFinal = (p) => String(p == null ? '' : p).replace(/[\\/]+$/, '');
+  // "~", "~/x" e "~\x" viram o caminho inteiro, com a barra do sistema da pasta do usuário
+  function expandir(p, home) {
+    p = String(p == null ? '' : p);
+    if (p !== '~' && !/^~[\\/]/.test(p)) return p;
+    const casa = String(home || ''), resto = p.slice(2);
+    if (!resto) return casa;
+    return ehWin(casa) ? (semBarraFinal(casa) + '\\' + resto).replace(/\//g, '\\') : semBarraFinal(casa) + '/' + resto;
+  }
+  // só para comparar: no Windows "\" e "/" valem igual e maiúscula não conta (c:\users = C:\Users)
+  const chave = (p, win) => semBarraFinal(win ? nfc(p).replace(/\\/g, '/').toLowerCase() : nfc(p));
 
   /* a pasta é de qual cliente? Vale a pasta dele e qualquer uma dentro dela. Fora disso, null. */
   function clienteDoCwd(cwd, home) {
-    const casa = nfc(home).replace(/\/+$/, '');
+    const casa = semBarraFinal(nfc(home));
     if (!cwd || !casa) return null;
-    const alvo = expandir(nfc(cwd), casa).replace(/\/+$/, '');
+    const win = ehWin(casa), alvo = chave(expandir(cwd, casa), win);
     return CLIENTES.find((c) => {
-      const pasta = nfc(expandir(c.pasta, casa));
+      const pasta = chave(expandir(c.pasta, casa), win);
       return alvo === pasta || alvo.startsWith(pasta + '/');
     }) || null;
+  }
+
+  /* W1: onde o Google Drive para Computador montou a PROJETOS-IA nesta máquina. '' = não está montado.
+     `existe` e `listar` são do main (fs); `perfil` é o %USERPROFILE% do Windows. */
+  const UNIDADES_WIN = ['G', 'H', 'D', 'E', 'F', 'I'], MEU_DRIVE = ['My Drive', 'Meu Drive'];
+  function acharDrive({ plataforma, home, perfil, existe, listar }) {
+    const dentro = DRIVE.replace(/\/$/, '').split('/');
+    const tenta = (s, ...partes) => { const f = partes.concat(dentro).join(s); return existe(f) ? f : ''; };
+    const primeiro = (lista) => { for (const fn of lista) { let f = ''; try { f = fn(); } catch {} if (f) return f; } return ''; };
+    if (plataforma === 'darwin') {
+      const nuvem = semBarraFinal(home) + '/Library/CloudStorage';
+      let contas = [];
+      try { contas = (listar(nuvem) || []).filter((n) => String(n).startsWith('GoogleDrive-')).sort(); } catch {}
+      return primeiro(contas.flatMap((conta) => MEU_DRIVE.map((m) => () => tenta('/', nuvem, conta, m))));
+    }
+    if (plataforma === 'win32') {
+      const pasta = semBarraFinal(perfil || home).replace(/\//g, '\\') + '\\Google Drive';
+      return primeiro(UNIDADES_WIN.flatMap((u) => MEU_DRIVE.map((m) => () => tenta('\\', u + ':', m)))
+        .concat(MEU_DRIVE.map((m) => () => tenta('\\', pasta, m)), () => tenta('\\', pasta)));
+    }
+    return '';
   }
 
   /* catálogo da Caixa (embutido ou do disco) → o mesmo catálogo, só com os 7, nesta ordem.
@@ -58,19 +96,24 @@
     return Object.assign({}, C, { clientes });
   }
 
-  /* o que o Claude recebe ao abrir numa pasta de cliente. `existe(caminho)` é do main (fs). */
-  function blocoContexto(c, { home, existe }) {
-    const pasta = expandir(c.pasta, home);
-    const guias = ['CLAUDE.md', 'ESTADO.md', 'PAINEL.md'].filter((f) => existe(pasta + '/' + f));
+  /* o que o Claude recebe ao abrir numa pasta de cliente. `existe(caminho)` é do main (fs).
+     `driveBase` = a PROJETOS-IA do Drive montada nesta máquina (acharDrive); sem ela, vai o caminho
+     dentro do Google Drive, nunca um caminho de disco que não existe. */
+  function blocoContexto(c, { home, existe, driveBase }) {
+    const s = barra(home), pasta = expandir(c.pasta, home);
+    const guias = ['CLAUDE.md', 'ESTADO.md', 'PAINEL.md'].filter((f) => existe(pasta + s + f));
+    const base = semBarraFinal(driveBase), noDrive = c.drive.slice(DRIVE.length);
+    const leitura = 'Somente leitura, sob demanda: consulte ou liste os arquivos quando o pedido precisar, sem baixar tudo à toa.';
     return [
       'CLIENTE DESTA CONVERSA: ' + c.nome + ' (' + c.id + ')',
       '- Pasta local: ' + pasta + (guias.length ? ' (na raiz dela: ' + guias.join(', ') + '; são grandes, busque só o que o pedido precisar)' : ''),
       '- Cérebro no Obsidian (contexto do cliente, leia antes de produzir): ' + expandir(c.cerebro, home),
-      '- Google Drive do cliente: ' + expandir(c.drive, home) + '. Somente leitura, sob demanda: consulte ou liste os arquivos quando o pedido precisar, sem baixar tudo à toa. O caminho tem espaços e colchetes: use entre aspas.',
+      base ? '- Google Drive do cliente: ' + base + barra(base) + noDrive.split('/').join(barra(base)) + '. ' + leitura + ' O caminho tem espaços e colchetes: use entre aspas.'
+        : '- Google Drive do cliente (não está montado como pasta neste computador; este é o caminho dentro do Google Drive): ' + c.drive + '. ' + leitura,
     ].join('\n');
   }
 
-  const API = { CLIENTES, nfc, expandir, clienteDoCwd, normalizarCatalogo, blocoContexto };
+  const API = { CLIENTES, DRIVE, nfc, ehWin, expandir, clienteDoCwd, acharDrive, normalizarCatalogo, blocoContexto };
   if (typeof module === 'object' && module && module.exports) module.exports = API;   // o main
   else if (raiz) raiz.ClientesBackstage = API;                                         // a tela
 })(typeof window !== 'undefined' ? window : null);

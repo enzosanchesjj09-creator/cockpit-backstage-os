@@ -9001,7 +9001,11 @@ function juntarContextoCliente(args, cwd) {
   try {
     const c = clientesBackstage.clienteDoCwd(cwd, HOME);
     if (!c) return args;
-    const texto = clientesBackstage.blocoContexto(c, { home: HOME, existe: (f) => fs.existsSync(f) });
+    const existe = (f) => fs.existsSync(f);
+    // W1: o Drive é procurado a cada conversa (pode ter sido montado depois de abrir o Cockpit)
+    const driveBase = clientesBackstage.acharDrive({ plataforma: process.platform, home: HOME, perfil: process.env.USERPROFILE,
+      existe, listar: (d) => { try { return fs.readdirSync(d); } catch { return []; } } });
+    const texto = clientesBackstage.blocoContexto(c, { home: HOME, existe, driveBase });
     const i = args.indexOf('--append-system-prompt');
     if (i >= 0 && typeof args[i + 1] === 'string') args[i + 1] += '\n\n' + texto;
     else args.push('--append-system-prompt', texto);

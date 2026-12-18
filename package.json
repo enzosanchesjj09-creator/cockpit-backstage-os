@@ -1,7 +1,8 @@
 {
   "name": "cockpit-backstage-os",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Codex e Claude lado a lado, com acesso a tudo no Mac",
+  "repository": "https://github.com/enzosanchesjj09-creator/cockpit-backstage-os",
   "main": "main.js",
   "author": "Cliente",
   "license": "MIT",

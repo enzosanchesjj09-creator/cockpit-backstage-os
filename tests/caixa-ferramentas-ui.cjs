@@ -8,7 +8,7 @@ const { lerTexto } = require('../caixa-catalogo');
 const { abrirTela, root } = require('./tela-real.cjs');
 
 const SETE = ['Igor Rizo', 'Vinícius Melo', 'André Bossay', 'Francisco Amaral', 'Pedro Quadrado', 'Ana Esteves', 'Agência Backstage'];
-const DRIVE = '~/Library/CloudStorage/GoogleDrive-enzosanchesjj09@gmail.com/My Drive/[BASTIDORES PÓS]/PROJETOS-IA/';
+const DRIVE = '[BASTIDORES PÓS]/PROJETOS-IA/';   // W1: na Caixa vai o caminho dentro do Google Drive
 // o catálogo mais novo do disco traz clientes de fora dos 7: nenhum pode aparecer
 const doDisco = lerTexto(fs.readFileSync(path.join(root, 'renderer/caixa-ferramentas-catalogo.js'), 'utf8'));
 doDisco.gerado = '2027-01-02 08:00';
@@ -72,7 +72,7 @@ let disco = null, tela;
   await page.locator('#cf-detalhe').fill('página de captura');
   let t = await previa();
   assert.ok(t.startsWith('/copywriter Igor Rizo: Copy da página. página de captura (funil: CPL única (imersão gratuita))\n\n--- Montagem da Caixa de Ferramentas ---\nCliente: 14. IGOR RIZO (contexto: '), t.slice(0, 200));
-  assert.ok(t.includes('\nGoogle Drive do cliente (só leitura sob demanda — consulte/liste quando o pedido precisar, sem baixar tudo à toa): ' + DRIVE + 'CLIENTES/02 - INFOPRODUTOS/14. IGOR RIZO\n'));
+  assert.ok(t.includes('\nGoogle Drive do cliente (só leitura sob demanda — consulte/liste quando o pedido precisar, sem baixar tudo à toa; este é o caminho dentro do Google Drive):' + DRIVE + 'CLIENTES/02 - INFOPRODUTOS/14. IGOR RIZO\n'));
   assert.match(t, /\nDestino da entrega: ~\/Projetos-IA\/CLIENTES\/14\. IGOR RIZO\/LANÇAMENTOS\/LANÇAMENTO 20 - \[LG\.PID0127\]\/PÁGINAS\/\n/);
   assert.match(t, /Registro: ao terminar, acrescente UMA linha em [^\n]+"peca":"copy-pagina","cadeira":"copywriter"/); assert.doesNotMatch(t, /REMONTAR/);
   assert.equal(await page.locator('#cf-conta').textContent(), t.length.toLocaleString('pt-BR') + ' de 8.000 caracteres');
@@ -108,7 +108,7 @@ let disco = null, tela;
   t = await previa();
   assert.ok(t.startsWith('/copywriter Agência Backstage: Copy da página'), t.slice(0, 100));
   assert.ok(t.includes('Cliente: 00. AGÊNCIA - BACKSTAGE (contexto: ~/Projetos-IA/Cérebro da Agência/2 - Clientes/Backstage)'));
-  assert.ok(t.includes(': ' + DRIVE + '00. AGÊNCIA - BACKSTAGE\n'));
+  assert.ok(t.includes('):' + DRIVE + '00. AGÊNCIA - BACKSTAGE\n'));
 
   // ---- leva para o chat ----
   await op('cliente', 'André Bossay').click(); await op('funil', 'Meteórico raiz').click();

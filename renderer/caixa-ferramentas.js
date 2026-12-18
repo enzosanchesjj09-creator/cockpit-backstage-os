@@ -165,7 +165,7 @@ function linhasContexto() {
   else {
     L.push('Cliente: ' + c.id + (c.cerebro ? ' (contexto: ' + c.cerebro + ')' : ' (pasta: ' + c.pasta + ')'));
     L.push(p.id === '*' ? 'Projeto fora do catálogo (Outro): ' + o('quem') + '. Procure a pasta dele dentro da pasta do cliente (' + c.pasta + '). Não achou: pergunte antes de criar pasta.' : p.id === '_geral' ? 'Projeto: cliente em geral, sem lançamento escolhido' : 'Projeto: ' + p.id.replace('PERPÉTUO/', 'Perpétuo, ') + ' (pasta: ' + p.pasta + ')');
-    if (c.drive) L.push('Google Drive do cliente (só leitura sob demanda — consulte/liste quando o pedido precisar, sem baixar tudo à toa): ' + c.drive);
+    if (c.drive) L.push('Google Drive do cliente (só leitura sob demanda — consulte/liste quando o pedido precisar, sem baixar tudo à toa; este é o caminho dentro do Google Drive):' + c.drive);
   }
   if (p.leia) L.push('Antes de tudo, leia ' + p.leia + (f ? ' e confira se o funil escolhido (' + f.nome + ') bate com o que está lá. Divergiu: avise em 1 linha e pergunte qual vale antes de seguir.' : '.'));
   if (f && f.id === '*') L.push('Funil fora do catálogo (Outro): ' + o('funil') + '. A Caixa não tem método ligado a ele: procure o método que serve nas skills, nos agentes e nos cursos (~/Projetos-IA/CAPACITAÇÃO) e diga qual usou.');
@@ -357,9 +357,10 @@ async function abrirNoChat() {
     lembrar();
     let home = '';
     if (pasta.startsWith('~')) { try { home = await window.api.home(); } catch {} }
-    const inteira = pasta.startsWith('~') ? (home ? home + pasta.slice(1) : '') : pasta;
+    // W1: no Windows a pasta inteira é C:\Users\...\Projetos-IA\..., com a barra do sistema
+    const inteira = pasta.startsWith('~') ? (home ? window.ClientesBackstage.expandir(pasta, home) : '') : pasta;
     let r = null;
-    if (inteira.startsWith('/')) { try { r = await window.api.listDir(inteira); } catch {} }
+    if (/^(\/|[A-Za-z]:[\\/]|\\\\)/.test(inteira)) { try { r = await window.api.listDir(inteira); } catch {} }
     if (!aberta()) return;   // fechou a Caixa enquanto a pasta era conferida: desistiu
     if (!r || r.error) {
       aviso(r && /ENOENT|ENOTDIR/.test(r.error) ? 'A pasta não existe neste Mac: ' + pasta + '. Confira o nome ou use "Copiar pedido".' : 'Não consegui ler a pasta ' + pasta + '. Confira a permissão ou use "Copiar pedido".', 'erro');
